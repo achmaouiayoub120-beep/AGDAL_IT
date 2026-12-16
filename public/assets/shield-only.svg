@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" fill="none">
+  <defs>
+    <linearGradient id="goldMain" x1="60" y1="22" x2="108" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE08C" />
+      <stop offset="50%" stop-color="#F0BE5C" />
+      <stop offset="100%" stop-color="#C98722" />
+    </linearGradient>
+    <linearGradient id="goldRim" x1="12" y1="28" x2="108" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF0B8" />
+      <stop offset="50%" stop-color="#E6A64B" />
+      <stop offset="100%" stop-color="#A86D14" />
+    </linearGradient>
+  </defs>
+  <!-- Fortress battlements -->
+  <path d="M12 22 L12 36 L60 22 L108 36 L108 22 L97 22 L97 27 L87 27 L87 19 L75 19 L75 24 L66 24 L66 14 L54 14 L54 24 L45 24 L45 19 L33 19 L33 27 L23 27 L23 22 Z" fill="#051731" stroke="url(#goldRim)" stroke-width="1.6" stroke-linejoin="round" />
+  <!-- Shield Left Half (Navy) -->
+  <path d="M60 27 L16 40 L16 74 C16 102 36 122 60 132 Z" fill="#04152D" stroke="url(#goldRim)" stroke-width="2" />
+  <!-- Shield Right Half (Gold) -->
+  <path d="M60 27 L104 40 L104 74 C104 102 84 122 60 132 Z" fill="url(#goldMain)" stroke="url(#goldRim)" stroke-width="2" />
+  <!-- Moroccan Arch (Bab) -->
+  <path d="M60 44 C41 53 29 70 29 88 C29 104 43 116 60 124 C77 116 91 104 91 88 C91 70 79 53 60 44 Z" fill="#F5F7FA" stroke="#051731" stroke-width="2" />
+  <!-- Circuit Tree -->
+  <g stroke="#051731" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="60" y1="123" x2="60" y2="62" />
+    <polyline points="55,119 55,95 47,87 47,72" />
+    <polyline points="65,119 65,95 73,87 73,72" />
+    <polyline points="50,114 50,101 40,92 40,80" />
+    <polyline points="70,114 70,101 80,92 80,80" />
+    <line x1="53" y1="115" x2="53" y2="85" />
+    <line x1="67" y1="115" x2="67" y2="85" />
+    <polyline points="45,109 45,102 36,96" />
+    <polyline points="75,109 75,102 84,96" />
+  </g>
+  <g fill="#F5F7FA" stroke="#051731" stroke-width="2.4">
+    <circle cx="60" cy="57" r="4.2" />
+    <circle cx="47" cy="68" r="3.4" />
+    <circle cx="73" cy="68" r="3.4" />
+    <circle cx="40" cy="76" r="3" />
+    <circle cx="80" cy="76" r="3" />
+    <circle cx="53" cy="81" r="2.8" />
+    <circle cx="67" cy="81" r="2.8" />
+    <circle cx="35" cy="94" r="2.5" />
+    <circle cx="85" cy="94" r="2.5" />
+  </g>
+</svg>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>AGDAL IT — Rapport Diff Visuel</title>
+<style>
+  body { margin: 0; padding: 24px; background: #020b1d; color: #f5f7fa; font-family: system-ui, sans-serif; }
+  h1 { margin: 0 0 8px; color: #ffd879; }
+  .summary { margin-bottom: 24px; color: #b9c5e3; }
+  .card { background: #081528; border: 1px solid rgba(214,168,73,0.35); border-radius: 16px; padding: 16px; margin-bottom: 28px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 12px; font-size: 14px; }
+  .badge { padding: 4px 10px; border-radius: 999px; background: rgba(242,181,68,0.16); color: #ffd879; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid img { width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); display: block; }
+  .label { font-size: 12px; color: #b9c5e3; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <h1>AGDAL IT — Comparaison Visuelle (Référence vs Rendu vs Diff)</h1>
+  <p class="summary">Généré le 2026-12-16T20:53:23.082Z sur http://localhost:3000</p>
+  <section class="card">
+      <div class="meta">
+        <strong>01-home</strong> (<code>/</code> · 1536×1024)
+        <span class="badge">SSIM: 0.1484</span>
+        <span class="badge">Pixel diff: 34.93%</span>
+        <span>Overflow horizontal: Non</span>
+        <span>Erreurs console: 0</span>
+      </div>
+      <div class="grid">
+        <div><div class="label">Référence (ref-01-home.png)</div><img src="../ref-01-home.png" alt="Référence 01-home" /></div>
+        <div><div class="label">Rendu</div><img src="./render-01-home.png" alt="Rendu 01-home" /></div>
+        <div><div class="label">Diff (pixelmatch)</div><img src="./diff-01-home.png" alt="Diff 01-home" /></div>
+      </div>
+    </section>
+<section class="card">
+      <div class="meta">
+        <strong>02-a-propos</strong> (<code>/a-propos</code> · 1672×941)
+        <span class="badge">SSIM: 0.1531</span>
+        <span class="badge">Pixel diff: 29.77%</span>
+        <span>Overflow horizontal: Non</span>
+        <span>Erreurs console: 0</span>
+      </div>
+      <div class="grid">
+        <div><div class="label">Référence (ref-02-a-propos.png)</div><img src="../ref-02-a-propos.png" alt="Référence 02-a-propos" /></div>
+        <div><div class="label">Rendu</div><img src="./render-02-a-propos.png" alt="Rendu 02-a-propos" /></div>
+        <div><div class="label">Diff (pixelmatch)</div><img src="./diff-02-a-propos.png" alt="Diff 02-a-propos" /></div>
+      </div>
+    </section>
+<section class="card">
+      <div class="meta">
+        <strong>03-solutions</strong> (<code>/solutions</code> · 1672×941)
+        <span class="badge">SSIM: 0.1287</span>
+        <span class="badge">Pixel diff: 30.68%</span>
+        <span>Overflow horizontal: Non</span>
+        <span>Erreurs console: 0</span>
+      </div>
+      <div class="grid">
+        <div><div class="label">Référence (ref-03-solutions.png)</div><img src="../ref-03-solutions.png" alt="Référence 03-solutions" /></div>
+        <div><div class="label">Rendu</div><img src="./render-03-solutions.png" alt="Rendu 03-solutions" /></div>
+        <div><div class="label">Diff (pixelmatch)</div><img src="./diff-03-solutions.png" alt="Diff 03-solutions" /></div>
+      </div>
+    </section>
+<section class="card">
+      <div class="meta">
+        <strong>04-expertises</strong> (<code>/expertises</code> · 1672×941)
+        <span class="badge">SSIM: 0.1042</span>
+        <span class="badge">Pixel diff: 34.44%</span>
+        <span>Overflow horizontal: Non</span>
+        <span>Erreurs console: 0</span>
+      </div>
+      <div class="grid">
+        <div><div class="label">Référence (ref-04-expertises.png)</div><img src="../ref-04-expertises.png" alt="Référence 04-expertises" /></div>
+        <div><div class="label">Rendu</div><img src="./render-04-expertises.png" alt="Rendu 04-expertises" /></div>
+        <div><div class="label">Diff (pixelmatch)</div><img src="./diff-04-expertises.png" alt="Diff 04-expertises" /></div>
+      </div>
+    </section>
+<section class="card">
+      <div class="meta">
+        <strong>05-etudes-conseils</strong> (<code>/etudes-conseils</code> · 1672×941)
+        <span class="badge">SSIM: 0.1269</span>
+        <span class="badge">Pixel diff: 33.04%</span>
+        <span>Overflow horizontal: Non</span>
+        <span>Erreurs console: 0</span>
+      </div>
+      <div class="grid">
+        <div><div class="label">Référence (ref-05-etudes-conseils.png)</div><img src="../ref-05-etudes-conseils.png" alt="Référence 05-etudes-conseils" /></div>
+        <div><div class="label">Rendu</div><img src="./render-05-etudes-conseils.png" alt="Rendu 05-etudes-conseils" /></div>
+        <div><div class="label">Diff (pixelmatch)</div><img src="./diff-05-etudes-conseils.png" alt="Diff 05-etudes-conseils" /></div>
+      </div>
+    </section>
+<section class="card">
+      <div class="meta">
+        <strong>06-contact</strong> (<code>/contact</code> · 1672×941)
+        <span class="badge">SSIM: 0.1459</span>
+        <span class="badge">Pixel diff: 32.74%</span>
+        <span>Overflow horizontal: Non</span>
+        <span>Erreurs console: 0</span>
+      </div>
+      <div class="grid">
+        <div><div class="label">Référence (ref-06-contact.png)</div><img src="../ref-06-contact.png" alt="Référence 06-contact" /></div>
+        <div><div class="label">Rendu</div><img src="./render-06-contact.png" alt="Rendu 06-contact" /></div>
+        <div><div class="label">Diff (pixelmatch)</div><img src="./diff-06-contact.png" alt="Diff 06-contact" /></div>
+      </div>
+    </section>
+<section class="card">
+      <div class="meta">
+        <strong>07-login</strong> (<code>/espace-client/login</code> · 1672×941)
+        <span class="badge">SSIM: 0.2083</span>
+        <span class="badge">Pixel diff: 28.6%</span>
+        <span>Overflow horizontal: Non</span>
+        <span>Erreurs console: 0</span>
+      </div>
+      <div class="grid">
+        <div><div class="label">Référence (ref-07-login.png)</div><img src="../ref-07-login.png" alt="Référence 07-login" /></div>
+        <div><div class="label">Rendu</div><img src="./render-07-login.png" alt="Rendu 07-login" /></div>
+        <div><div class="label">Diff (pixelmatch)</div><img src="./diff-07-login.png" alt="Diff 07-login" /></div>
+      </div>
+    </section>
+<section class="card">
+      <div class="meta">
+        <strong>08-dashboard</strong> (<code>/espace-client</code> · 1672×941)
+        <span class="badge">SSIM: 0.2105</span>
+        <span class="badge">Pixel diff: 21.56%</span>
+        <span>Overflow horizontal: Non</span>
+        <span>Erreurs console: 0</span>
+      </div>
+      <div class="grid">
+        <div><div class="label">Référence (ref-08-dashboard.png)</div><img src="../ref-08-dashboard.png" alt="Référence 08-dashboard" /></div>
+        <div><div class="label">Rendu</div><img src="./render-08-dashboard.png" alt="Rendu 08-dashboard" /></div>
+        <div><div class="label">Diff (pixelmatch)</div><img src="./diff-08-dashboard.png" alt="Diff 08-dashboard" /></div>
+      </div>
+    </section>
+</body>
+</html>

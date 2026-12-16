@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" fill="none">
+  <g stroke="#D6A849" stroke-opacity="0.32" stroke-width="1">
+    <polyline points="480,150 380,150 340,110 240,110" />
+    <polyline points="480,130 410,130 365,85 275,85" />
+    <polyline points="480,95 430,95 390,55 310,55" />
+    <polyline points="480,168 330,168 295,134 185,134" />
+    <circle cx="240" cy="110" r="3" fill="#071426" />
+    <circle cx="275" cy="85" r="2.8" fill="#071426" />
+    <circle cx="310" cy="55" r="2.5" fill="#071426" />
+    <circle cx="185" cy="134" r="3" fill="#071426" />
+  </g>
+</svg>

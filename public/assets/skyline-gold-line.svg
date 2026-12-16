@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 90" fill="none">
+  <defs>
+    <linearGradient id="skyGold" x1="0" y1="45" x2="900" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D6A849" stop-opacity="0.1" />
+      <stop offset="30%" stop-color="#F2B544" stop-opacity="0.6" />
+      <stop offset="70%" stop-color="#FFD986" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#D6A849" stop-opacity="0.15" />
+    </linearGradient>
+  </defs>
+  <!-- Moroccan skyline silhouette line: Kasbah towers, Hassan Tower minaret, arches, modern buildings -->
+  <path d="M0 84 L55 84 L55 58 L62 58 L62 52 L67 52 L67 58 L74 58 L74 52 L79 52 L79 58 L86 58 L86 84 L120 84 L120 42 L134 36 L148 42 L148 84 L172 84 L172 64 L184 64 C184 54 196 54 196 64 L212 64 L212 84 L250 84 L250 22 L254 22 L254 16 L262 16 L262 10 L265 6 L268 10 L268 16 L276 16 L276 22 L280 22 L280 84 L320 84 L320 48 L330 48 L330 42 L338 42 L338 48 L346 48 L346 42 L354 42 L354 48 L364 48 L364 84 L398 84 L398 34 L424 34 L424 84 L452 84 L452 56 L474 44 L496 56 L496 84 L535 84 L535 30 L552 30 L552 24 L568 24 L568 30 L584 30 L584 84 L620 84 L620 48 L636 48 L636 18 L644 12 L652 18 L652 48 L668 48 L668 84 L710 84 L710 40 L735 40 L735 60 L760 60 L760 32 L788 32 L788 84 L824 84 L824 54 L848 54 L848 84 L900 84" stroke="url(#skyGold)" stroke-width="1.25" stroke-linejoin="round" />
+  <!-- Subtle interior details -->
+  <path d="M258 34 L258 72 M272 34 L272 72 M406 46 L416 46 M406 56 L416 56 M406 66 L416 66 M544 42 L575 42 M544 54 L575 54 M768 44 L780 44 M768 54 L780 54" stroke="url(#skyGold)" stroke-width="0.8" opacity="0.7" />
+</svg>
