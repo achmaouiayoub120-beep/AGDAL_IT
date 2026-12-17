@@ -203,13 +203,13 @@ export default function HomePage() {
                         src={item.cardImage}
                         alt={item.name}
                         fill
-                        className="object-cover object-right-top opacity-85 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                        className="object-cover object-right opacity-90 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                       />
                       <div
                         className="absolute inset-0"
                         style={{
                           background:
-                            "radial-gradient(circle at 75% 18%, rgba(8,21,40,0.08) 0%, rgba(7,19,38,0.82) 52%, rgba(5,14,32,0.97) 84%)",
+                            "radial-gradient(circle at 78% 32%, rgba(8,21,40,0.06) 0%, rgba(7,19,38,0.78) 54%, rgba(5,14,32,0.96) 86%)",
                         }}
                       />
                     </div>

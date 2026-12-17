@@ -119,7 +119,7 @@ export default function SolutionsPage() {
                       className="absolute inset-0"
                       style={{
                         background:
-                          "linear-gradient(90deg, #061326 0%, rgba(6,19,38,0.82) 44%, rgba(6,19,38,0.14) 100%), linear-gradient(180deg, rgba(6,19,38,0.12) 0%, rgba(5,14,32,0.88) 90%)",
+                          "linear-gradient(90deg, #061326 0%, rgba(6,19,38,0.84) 44%, rgba(6,19,38,0.10) 100%), linear-gradient(180deg, rgba(6,19,38,0.08) 0%, rgba(5,14,32,0.84) 94%)",
                       }}
                     />
                   </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  ArrowLeft,
   ArrowRight,
   BarChart3,
   Bell,
@@ -212,7 +213,16 @@ export function PortalShell({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 md:gap-4">
+          <div className="flex items-center gap-2.5 md:gap-3.5">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#F2B544]/60 bg-[#061326] text-xs font-medium text-[#FFD879] hover:bg-[#F2B544]/15 hover:border-[#FFD879] active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] whitespace-nowrap"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Retour au site</span>
+              <span className="sm:hidden">Site</span>
+            </Link>
+
             <span className="hidden xl:inline-flex items-center px-2.5 py-1 rounded-full bg-[#168BFF]/15 border border-[#168BFF]/40 text-[10.5px] text-[#5BB8FF]">
               Environnement de démonstration
             </span>
