@@ -126,3 +126,27 @@ Légende : « priv. » = liens vers `/presentation`, `/dossier`, `/feuille-de-ro
 7. Technologies réellement pratiquées (au-delà de Linux · Docker · VMware · Git/GitHub).
 8. Décision sur le dépôt : passage en privé ou purge de l'historique (`git filter-repo`) pour les PDF, maquettes et références internes.
 9. Clés de production : `AUTH_SECRET`, `RESEND_API_KEY`, `JURY_ACCESS_TOKEN`, `CAL_COM_LINK` (optionnel).
+
+## 7. Statut des constats : confirmés / non vérifiés
+
+### Confirmés par mesure ou inspection directe
+
+- 27 routes visitées en HTTP 200 sur le build V2 local, 0 erreur console, 0 débordement horizontal.
+- Incohérences de métadonnées : `title` ≠ `og:title` sur 27/27, canonical vers `agdal-it.ma` sur 24/27, `meta keywords` sur 27/27, `og:image` absent sur 6 routes.
+- Présence de lexique interdit et de liens internes dans la navigation/footer sur les pages publiques (mesures du §3).
+- En-têtes HTTP live : CSP sans nonce (`script-src 'unsafe-inline'`), absence de `/.well-known/security.txt` et `/api/health`.
+- Code : `ENABLE_DEMO_AUTH = true`, identifiants de démo dans `src/content/site.ts`, `src/lib/auth/session.ts` et le README, secret de repli `AUTH_SECRET`, `FEATURE_FLAGS` non relié à l'environnement.
+- Fichiers suivis par Git : PDF Business Plan public, PDF et image à la racine, `maquette/` (34 fichiers avec `reference/`), docs internes.
+- Poids JS transféré et durées `load` mesurés localement (§2) ; images sans dimensions/sizes sur `/contact` et `/espace-client`.
+- Sources S2 et S13 sourcées sur le Business Plan interne (§4).
+
+### Non vérifiés à ce stade (aucune valeur inventée)
+
+- **Lighthouse 12** (performance, accessibilité, bonnes pratiques, SEO) : non exécuté sur la V3 ; les seules valeurs Lighthouse disponibles sont celles de la V2 (accueil 77 desktop / 55 mobile, accessibilité 96). Un rapport avant/après sera produit en phase 10 dans `docs/PERF-REPORT.md`.
+- **axe-core** : non exécuté par route à ce stade ; prévu en phase 10.
+- **Web Vitals terrain** (LCP, CLS, INP réels) : non mesurés ; les seuils V3 restent des objectifs à vérifier en phase 9–10.
+- **Disponibilité et exactitude des informations légales** (RC, ICE, IF, capital, adresse, téléphone) : non fournies par l'équipe ; à masquer tant qu'elles ne sont pas confirmées.
+- **Comptes et réseaux sociaux**, **photos définitives**, **accords de genre**, **technologies réellement pratiquées** : non confirmés.
+- **Variables Vercel** : `AUTH_SECRET` présente en Production/Preview au moment de l'audit ; `JURY_ACCESS_TOKEN`, `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`, `CAL_COM_LINK` non vérifiées ou absentes.
+- **Domaine `agdal-it.ma`** : non résolu au moment de l'audit ; ne pas l'utiliser comme canonical tant qu'il n'est pas actif.
+- **Accès / indexation réels** : non vérifiés via Search Console (non connectée).
