@@ -1,144 +1,128 @@
-# Audit de référence — AGDAL IT V2 « Awwwards »
+# Audit V3 — AGDAL IT · Site d'entreprise officiel
 
-> Phase 0 du chantier V2. Réalisée le 19 décembre 2026 sur la branche `v2-awwwards`, avant toute modification de contenu ou de design.
+> **Phase 0** — réalisée le 20 décembre 2026 sur la branche `v3-officiel`, à partir du commit `08741cb` (branche `main`, déployé sur https://agdal-it.vercel.app).
+> Objet : vérifier page par page le diagnostic du prompt V3 avant toute modification.
 
 ## 1. Méthode et périmètre
 
-- **Code** : revue statique de `src/` (33 composants/pages, 9 routes publiques, 8 routes portail, 9 routes API).
-- **Build** : `npm run build` (Next.js 16.5.2, Turbopack), `npm run lint`, `npm run typecheck`.
-- **Runtime** : serveur de production `next start` sur `http://localhost:3000`, visites Playwright des 12 routes publiques + 8 routes portail après connexion démo.
-- **Lighthouse 12** : accueil `/` en desktop et mobile (catégories Performance, Accessibilité, Bonnes pratiques, SEO).
-- **En-têtes HTTP** : inspection de la réponse de `/`.
-- **Non mesuré à ce stade** : Lighthouse des autres routes, axe-core automatisé, WebPageTest, liens externes. Ces mesures seront ajoutées au fil des étapes (`docs/PERF-REPORT.md`).
+- **Statique** : revue de `src/app`, `src/components`, `src/content`, `src/lib`, `next.config.ts`, `src/proxy.ts`, fichiers suivis par Git, taille et dimensions des images de `public/`.
+- **Runtime** : build de production local (`next start` sur `http://localhost:3000`), visite Playwright des **27 routes publiques et portail** en desktop 1440×1000 (`reducedMotion: reduce`).
+- **En-têtes** : inspection HTTP de `https://agdal-it.vercel.app/`.
+- **Mesures collectées par route** : statut HTTP, `<title>`, `meta description`, `og:title`, `og:url`, `og:image`, `canonical`, `keywords`, nombre de `<h1>`, occurrences de lexique interdit dans le texte visible, liens vers les pages internes, erreurs console, débordement horizontal (`scrollWidth - innerWidth`), poids JavaScript transféré (`transferSize`), durée `load` locale.
+- **Non mesuré à ce stade** : Lighthouse 12 complet et axe-core automatisé par route (prévus en phase 10, rapport `docs/PERF-REPORT.md`). Les mesures V2 de référence (Lighthouse accueil 77 desktop / 55 mobile, accessibilité 96) restent la seule base Lighthouse disponible.
 
-## 2. Mesures de référence (avant)
+## 2. Synthèse chiffrée
 
-### 2.1 Qualité du code
-
-| Contrôle | Résultat |
+| Indicateur | Constat V2 vérifié |
 |---|---|
-| `npm run lint` | OK, 0 erreur / 0 avertissement |
-| `npm run typecheck` | OK, 0 erreur |
-| `npm run build` | OK, 40 pages générées |
-| Avertissement Next.js | `middleware.ts` déprécié au profit de `proxy.ts` |
+| Routes publiques visitées | 27 / 27 en HTTP 200 |
+| Erreurs console / débordement horizontal | 0 / 0 sur les 27 routes |
+| `<h1>` par page | 1 par page (hors portail) |
+| Correspondance `<title>` = `og:title` | **0 / 27** |
+| Canonical vers `https://agdal-it.ma` (domaine non résolu) | **24 / 27** (absent sur mentions légales, confidentialité, conditions) |
+| `og:image` absent | 6 routes : 4 détails solutions + 2 articles |
+| Balise `meta keywords` présente | 27 / 27 (obsolète) |
+| Liens vers pages internes dans chaque page publique | **7 à 16 par page** (nav + footer) |
+| Poids JS transféré (build local) | 159–196 Ko sur les pages publiques, **273 Ko** sur `/contact` |
+| Durée `load` locale | 338–964 ms (hors pics réseau), `/contact` 541 ms |
+| Images < 14 px / textes trop petits | à vérifier en phase design (nombreux `text-[10px]`/`text-[11px]` dans le code) |
+| Fichiers internes suivis par Git | **34** fichiers `maquette/` + `reference/`, 2 PDF racine, 1 PDF dans `public/docs/`, 1 image WhatsApp racine |
+| Portraits équipe | 6 fichiers `104×103 px`, 4–5 Ko — qualité insuffisante pour un affichage ≥ 190 px |
+| Grandes images | 500–772 Ko (JPG non optimisés à la source) |
 
-### 2.2 Runtime et routes
+### En-têtes de sécurité constatés (Vercel)
 
-| Route | Statut HTTP | Erreurs console | Observations |
+Présents : `Content-Security-Policy` (mais `script-src 'unsafe-inline'`, sans nonce), `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `X-Frame-Options`, `Server: Vercel`.
+
+Absents : `/.well-known/security.txt`, `/api/health`, analytics sans cookie, monitoring d'erreurs, limitation de débit sur `/api/auth/login`.
+
+## 3. Vérification page par page
+
+Légende : « priv. » = liens vers `/presentation`, `/dossier`, `/feuille-de-route`, `/sources` ou `/marche` (navigation/footer inclus). « Lexique » = termes du §2 du prompt V3 détectés dans le texte visible.
+
+| Route | `<title>` | `<h1>` | priv. | Lexique interdit détecté | Constats spécifiques |
+|---|---|---|---|---:|---|---|
+| `/` | AGDAL IT — La confiance comme infrastructure. | Votre entreprise a un angle mort. Nous l'éclairons. | 13 | Mode Jury ×2, Business Plan ×2, Pr Mehdi ×1, étudiants ×1, filière ×1, N+2 ×1, données fictives ×2, en cours de validation ×1, avant lancement ×1, objectif ×1, 24/7 ×1, Projet entrepreneurial ×1 | `og:title` différent du title ; stats « 6. / 4. / 1. » ; répétition « Cybersécurité & cloud · Sidi Bennour » ; carte Business Plan et CTA « Voir le dossier complet » ; 59 images dans le DOM (marquee logos) ; `canonical` vers `agdal-it.ma`. |
+| `/solutions` | Nos solutions \| AGDAL IT | Quatre briques, un seul interlocuteur. | 7 | Mode Jury ×2, Business Plan ×1, N+2 ×1, objectif ×1, 24/7 ×1 | `ogUrl` absent ; `og:title` = title layout ; mention 24/7 en disclaimer (négation) mais à reformuler sans le terme. |
+| `/solutions/babscan` | BabScan — Diagnostic \| AGDAL IT | Voir clair en 60 minutes, sans rien casser. | 7 | Mode Jury ×2, Business Plan ×1 | `og:image` absent ; `ogUrl` vers `agdal-it.ma`. |
+| `/solutions/babinfra` | BabInfra — Matériel & intégration \| AGDAL IT | Un socle solide, documenté, prêt à grandir. | 7 | Mode Jury ×2, Business Plan ×1 | `og:image` absent ; parcours en 3 étapes au lieu des 8 étapes V3. |
+| `/solutions/agdal-care` | AGDAL Care — Suivi contractuel \| AGDAL IT | Un socle maintenu, des délais écrits. | 7 | Mode Jury ×2, Business Plan ×1, 24/7 ×1 | `og:image` absent ; comparatif 3 formules présent, à enrichir (supervision, sauvegarde testée, Bulletin du Gardien). |
+| `/solutions/agdal-academy` | AGDAL Academy — Formation & sensibilisation \| AGDAL IT | Des réflexes simples, ancrés dans l'équipe. | 7 | Mode Jury ×2, Business Plan ×1, N+2 ×7, objectif ×7 | `og:image` absent ; « N+2 » et « objectif » omniprésents ; remplacer par liste d'attente sans date. |
+| `/tarifs` | Tarifs & engagements \| AGDAL IT | Des prix clairs, des délais écrits. | 7 | Mode Jury ×2, Business Plan ×4, N+2 ×1, objectif ×1 | Références Business Plan dans le contenu ; `og:title` = title layout. |
+| `/demo` | Simulateurs de résilience et de coût d'incident \| AGDAL IT | Quelle est votre résilience cyber aujourd'hui ? | 8 | Mode Jury ×2, Business Plan ×1, hypothèse ×1 | Pas de `ogTitle` propre ; `hypothèse` à reformuler. |
+| `/methode` | Notre méthode en 5 étapes \| AGDAL IT | Un parcours clair, du premier échange à la décision. | 7 | Mode Jury ×2, Business Plan ×1 | Page publique à conserver mais à aligner sur la méthode en 3 rendez-vous V3. |
+| `/faq` | Questions fréquentes \| AGDAL IT | Des réponses directes, sans jargon. | 8 | Mode Jury ×2, Business Plan ×1, certifié ×1 | « certifié » en négation (Q&R) ; à reformuler sans le mot. |
+| `/trust-center` | Trust Center \| AGDAL IT | Ce que nous avons fait. Ce qu'il reste à faire. | 7 | Mode Jury ×2, Business Plan ×1, 24/7 ×1 | États à séparer En place / En cours / Planifié ; « 24/7 » en négation à retirer. |
+| `/a-propos` | À propos \| AGDAL IT | Six associés, une même exigence. | 9 | Mode Jury ×2, Business Plan ×1, Pr Mehdi ×2, étudiants ×1, étudiants/filière ×10, Promotion ×1, en cours de validation ×1, avant lancement ×1, objectif ×1 | Hero et récit académiques ; portraits 104×103 ; bios inégales (Ayoub détaillé, 5 autres génériques) ; accord « Membre cofondateur » pour Widad ; mentions provisoires visibles ; `og:url` absent. |
+| `/expertises` | Expertises \| AGDAL IT | Une expertise complète pour un numérique sécurisé. | 7 | Mode Jury ×2, Business Plan ×1 | Mur de 14 logos affichés (dont marques tierces) + disclaimer long ; à remplacer par une ligne textuelle `techPracticed`. |
+| `/contact` | Contact & demande de devis \| AGDAL IT | Parlons de votre projet, sans jargon. | 7 | Mode Jury ×2, Business Plan ×1 | 4 images sans `sizes` ; `AUTH_SECRET` etc. hors sujet ici ; JS 273 Ko ; coordonnées adresse = « EST Sidi Bennour », e-mail `verified.email = true` alors que le domaine n'est pas résolu ; `ogUrl` absent. |
+| `/etudes-conseils` | Études & Conseils \| AGDAL IT | Informez-vous. Anticipez. Décidez mieux. | 8 | Mode Jury ×2, Business Plan ×1 | Design sombre, à passer sur papier ivoire ; articles probablement < 700 mots ; pas de sommaire collant ni notes de bas de page. |
+| `/etudes-conseils/10-bonnes-pratiques-securiser-pme` | Les 10 bonnes pratiques pour sécuriser votre PME \| AGDAL IT | Les 10 bonnes pratiques pour sécuriser votre PME | 7 | Mode Jury ×2, Business Plan ×1 | `og:image` absent ; auteur non nommé « Équipe AGDAL IT » ; date à vérifier par rapport à la création 2026. |
+| `/etudes-conseils/bulletin-du-gardien-1` | Bulletin du Gardien #1 \| AGDAL IT | Bulletin du Gardien #1 | 7 | Mode Jury ×2, Business Plan ×1 | `og:image` absent. |
+| `/marche` | Marché & opportunité \| AGDAL IT | Un marché immense. Une approche de proximité. | 16 | Mode Jury ×2, Business Plan ×3, objectif ×5 | Page à retirer du public → redirection `/chiffres-cles` ; chiffres de marché présentés comme indicateurs entreprise. |
+| `/feuille-de-route` | Feuille de route 2026–2031 \| AGDAL IT | De la salle de classe au 160+ projets par an. | 12 | Mode Jury ×2, Business Plan ×4, N+1 ×2, N+2 ×1, objectif ×15 | Contenu académique/projectif à déplacer dans `/jury`. |
+| `/dossier` | Dossier & Business Plan \| AGDAL IT | Le projet, sans filtre. | 9 | Mode Jury ×3, Business Plan ×4, Pr Mehdi ×1, étudiants ×1, N+2 ×1, objectif ×5, Projet entrepreneurial ×2 | À retirer du public → redirection `/a-propos` ; PDF Business Plan actuellement public dans `public/docs/`. |
+| `/presentation` | Mode jury — Présentation \| AGDAL IT | La confiance comme infrastructure. | 1 | Mode Jury ×2 | À retirer du public → redirection `/a-propos` ; déplacer sous `/jury`. |
+| `/sources` | Sources & références \| AGDAL IT | Chaque chiffre a une origine. | 7 | Mode Jury ×2, Business Plan ×6, objectif ×1, Projet entrepreneurial ×2 | À retirer du public ; S2 et S13 sourcées sur le Business Plan interne, à remplacer par sources d'origine dans les pages concernées. |
+| `/mentions-legales` | Mentions légales \| AGDAL IT | Mentions légales | 7 | Mode Jury ×2, Business Plan ×2, objectif ×1, Projet entrepreneurial ×2 | Aucun `canonical` ; entité « projet entrepreneurial EST Sidi Bennour » ; statut juridique non structuré. |
+| `/confidentialite` | Politique de confidentialité \| AGDAL IT | Politique de confidentialité | 7 | Mode Jury ×2, Business Plan ×1, Projet entrepreneurial ×1 | Aucun `canonical` ; mentions projet. |
+| `/conditions` | Conditions d'utilisation \| AGDAL IT | Conditions d'utilisation | 7 | Mode Jury ×2, Business Plan ×1, données fictives ×1, Projet entrepreneurial ×1 | Aucun `canonical` ; mention « données fictives » visible. |
+| `/espace-client` | Connexion — Espace client (démo) \| AGDAL IT | Espace Client | 0 | — | Redirige vers `/espace-client/login` ; identifiants démo publiés dans README ; `ENABLE_DEMO_AUTH = true` ; titre « (démo) ». |
+| `/espace-client/login` | Connexion — Espace client (démo) \| AGDAL IT | Espace Client | 0 | — | `AUTH_SECRET` a un secret de repli codé en dur ; pas de limitation de débit visible. |
+
+## 4. Backlog V3 vérifié (13 points)
+
+| # | Constat confirmé | Preuve | Phase cible |
 |---|---|---|---|
-| `/` | 200 | 0 | — |
-| `/a-propos` | 200 | 0 | Titre `À propos — AGDAL IT \| AGDAL IT` (marque dupliquée) |
-| `/solutions` | 200 | 0 | Titre marque dupliquée |
-| `/solutions/babscan` | 200 | 0 | Description centrée sur BabScan |
-| `/expertises` | 200 | 0 | Metadata par défaut (page entièrement `"use client"`) |
-| `/etudes-conseils` | 200 | 0 | Titre marque dupliquée |
-| `/etudes-conseils/bulletin-du-gardien-1` | 200 | 0 | Description tronquée par `...` |
-| `/contact` | 200 | 0 | Titre marque dupliquée |
-| `/mentions-legales` | 200 | 0 | Titre marque dupliquée |
-| `/confidentialite` | 200 | 0 | Titre marque dupliquée |
-| `/conditions` | 200 | 0 | Titre marque dupliquée |
-| `/espace-client/login` | 200 | 0 | Metadata par défaut (page `"use client"`) |
-| `/espace-client` + 7 sous-pages | 200 | 0 | Connexion démo fonctionnelle, 0 erreur console |
+| 1 | Navigation et footer académiques | 7 à 16 liens internes/page ; entrées « Mode Jury », « Marché & preuves », footer « Projet entrepreneurial » | 1 |
+| 2 | Ton de projet scolaire | Lexique détecté sur `/`, `/a-propos`, `/dossier`, `/marche`, `/feuille-de-route`, `/sources`, pages légales | 1–2 |
+| 3 | Texte provisoire visible | `/` et `/a-propos` : « en cours de validation », « avant lancement » | 1–2 |
+| 4 | Équipe inégale | `ABOUT_CONTENT.teamSection.members` : bio Ayoub détaillée, 5 bios génériques, « Membre cofondateur » pour Widad ; accueil sans rôles | 2 / 8 |
+| 5 | Mur de logos | `/expertises` : 14 logos ; accueil : marquee 24 logos + avertissement long ; libellé EN « Technology Ecosystem · Non partenaires officiels » | 2 / 6 |
+| 6 | Méta incohérentes | 0/27 `title` = `og:title` ; 24/27 canonical vers `agdal-it.ma` (3 pages légales sans canonical) ; keywords présent partout ; 6 routes sans `og:image` | 9 |
+| 7 | Visuel trompeur | `/a-propos` : `building-night.jpg` légendé « Bâtiment de l'EST Sidi Bennour de nuit » (visuel généré) ; image 1344×756 | 2 / 8 |
+| 8 | Sources internes | `src/content/sources.ts` : S13 = Business Plan AGDAL IT ; S2 = synthèse sectorielle interne | 2 / 6 |
+| 9 | Chiffres de marché en ouverture | `/` et `/marche` ; à déplacer vers `/chiffres-cles` | 1 / 6 |
+| 10 | Images | Portraits 104×103 px ; JPG 500–772 Ko ; 4 images sans `sizes` sur `/contact` | 3 / 7 |
+| 11 | Hygiène dépôt | 2 PDF racine + 1 PDF public + image WhatsApp + 34 fichiers `maquette/`/`reference/` suivis ; README avec identifiants démo ; `AUTH_SECRET` avec repli codé en dur ; pas de LICENSE/SECURITY/CODEOWNERS/CI | 1 |
+| 12 | Coordonnées | Adresse « EST Sidi Bennour » ; e-mail `contact@agdal-it.ma` marqué vérifié ; téléphone masqué ; réseaux masqués (`verified.social=false`) | 1 / 10 |
+| 13 | Détails de rendu | Stats accueil « 6. / 4. / 1. » ; répétition « Cybersécurité & cloud · Sidi Bennour » | 2 / 5 |
 
-`og:title` et `og:description` sont identiques sur toutes les pages (valeurs du layout racine). Aucune `og:image` ni carte Twitter avec image.
+## 5. Dette technique et sécurité constatées
 
-### 2.3 Lighthouse — accueil `/`
+- **Tests / CI** : aucun test Vitest, aucun Playwright de parcours, aucun workflow GitHub Actions, pas de Lighthouse CI, pas de Prettier.
+- **Contenus** : textes en dur dans les pages/composants, pas de schémas zod sur `/content`; `SITE_CONFIG` contient des données non vérifiées (téléphone factice, réseaux génériques, coordonnées « à confirmer »).
+- **Auth** : `ENABLE_DEMO_AUTH` non branché sur l'environnement ; `getJwtSecret()` retombe sur `"agdal-it-local-demo-secret-key-2026-change-in-prod"` ; mot de passe démo hashé avec bcrypt mais en clair dans le code source et le README ; pas de rate limit ; `forgot-password` à vérifier.
+- **CSP** : `script-src 'self' 'unsafe-inline'` sans nonce ; objectif A+ securityheaders nécessite nonces et politique `style-src` revue.
+- **SEO** : `metadataBase` figé sur `https://agdal-it.ma` (non résolu), `Organization.url` idem, adresse `El Jadida` au lieu de « Sidi Bennour, province d'El Jadida », pas de JSON-LD `WebSite`, `BreadcrumbList`, `Service`, `FAQPage`, `Article` (à vérifier/compléter), `keywords` présent.
+- **Performance** : JS 159–273 Ko transférés ; pas de budget CI ; images sources lourdes ; polices Poppins (8 fichiers) + Caveat (2 fichiers) au lieu de 2 variables max.
+- **Dépendances** : pas de Dependabot / secret scanning / protection de branche documentée.
+- **Accessibilité** : `motion`/reduced-motion déjà traités en V2, mais à re-vérifier après refonte (textes < 14 px nombreux, cibles tactiles, alternatives tabulaires simulateurs, `aria-live`).
 
-| Catégorie | Desktop | Mobile | Cible V2 |
-|---|---|---|---|
-| Performance | **77** | **55** | ≥ 95 desktop / ≥ 85 mobile |
-| Accessibilité | **96** | **96** | 100 |
-| Bonnes pratiques | 100 | 100 | ≥ 95 |
-| SEO | 100 | 100 | 100 |
+## 6. Plan d'exécution V3
 
-| Métrique | Desktop | Mobile |
+| Phase | Contenu | Livrable principal |
 |---|---|---|
-| FCP | 0,3 s | 1,2 s |
-| LCP | 1,1 s | **4,4 s** |
-| TBT | **460 ms** | **2 160 ms** |
-| CLS | 0 | 0 |
-| Speed Index | 1,1 s | 3,5 s |
+| 0 | Audit chiffré et vérifié | ce document (commit dédié) |
+| 1 | Séparation public/privé : retrait nav/footer/CTA internes, redirections 301, `/jury` protégé par `JURY_ACCESS_TOKEN` + `noindex`, nettoyage README/identifiants, `AUTH_SECRET` obligatoire en production, en-têtes/CSP renforcés, `/api/health`, `security.txt` | commits atomiques `v3-officiel` |
+| 2 | Réécriture éditoriale « entreprise » : `content/legal.ts`, `content/team.ts`, `content/tech.ts`, nettoyage lexique interdit dans toutes les pages publiques, sources d'origine | `docs/CONTENT-DECK.md` |
+| 3 | Design system V3 « Lumière » : palette papier/sombre, typographies auto-hébergées, logo SVG, illustrations isométriques, composants | composants + `docs/MOTION.md` |
+| 4 | Hero « Projecteur » (SVG + masque radial, 5 angles morts, indice 22→72, liste équivalente accessible) | accueil |
+| 5 | Home storyboard V3 : manifeste, livrable, offres épinglées, secteurs, comparateur, méthode, confiance, pilotes, équipe, ressources, CTA aube | accueil |
+| 6 | Pages Secteurs ×4, Tarifs, Partenaires, Pilotes, Carrières, Presse, Chiffres clés, Trust Center, Technologies | pages publiques |
+| 7 | Rendez-vous (`/rendez-vous`) + e-mails (Resend, confirmation, `.ics`), formulaires avec échec explicite | parcours Scan |
+| 8 | À propos / Équipe (6 fiches identiques) / Contact / Espace Client « Accès sur invitation » | pages |
+| 9 | SEO, OG par page, JSON-LD, domaine, perf, a11y, sécurité | metadata + `docs/PERF-REPORT.md` |
+| 10 | Vitest, Playwright, axe-core, Lighthouse CI, captures, rapport avant/après | CI + rapport |
 
-- Seul audit d'accessibilité en échec : `aria-prohibited-attr` (attribut ARIA interdit sur un élément sans rôle compatible).
-- Poste principal de performance mobile : JavaScript excessif et TBT élevé.
-- Opportunités Lighthouse : `unused-javascript` (~28 Kio), `legacy-javascript` (~13 Kio), `offscreen-images` (~3 Kio).
+### Éléments à fournir par l'équipe (bloquants ou à confirmer)
 
-### 2.4 Poids des ressources
-
-| Ressource | Mesure |
-|---|---|
-| Chunks JS de production (`.next/static/chunks`) | 22 fichiers, **1 470 Ko brut** |
-| Plus gros chunk | 400 Ko brut |
-| Assets publics (`public/assets`) | 33 fichiers, **7,2 Mo** |
-| Images les plus lourdes | `lobby.jpg` 754 Ko, `building-night.jpg` 747 Ko, `bg-kasbah-dusk.jpg` 611 Ko, `bg-server-room.jpg` 570 Ko, `card-babinfra.jpg` 548 Ko, `operator-desk.jpg` 540 Ko |
-| Polices | 10 fichiers woff2 (Poppins 400/500/600/700 + extended, Caveat 600/700) |
-
-### 2.5 En-têtes de sécurité
-
-En-têtes présents sur `/` : `Vary`, `Link` (préchargement polices), `Cache-Control`, `Content-Type`, `X-Powered-By: Next.js`.
-
-**Absents** : `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `X-Frame-Options`. `X-Powered-By` est exposé.
-
-## 3. Défauts constatés et corrections attendues
-
-| # | Défaut | Emplacement actuel | Correction V2 |
-|---|---|---|---|
-| 1 | Contradiction « diagnostic non intrusif » vs « Tests d'intrusion » / « Audit & Pentest » | `src/content/site.ts:206`, `:424` ; `Footer.tsx:13` | Aligner : scan non intrusif ; tests d'intrusion uniquement sur autorisation écrite et périmètre défini |
-| 2 | Promesses « Support 24/7 », « Performance garantie », « 100 % Engagement », « Conseils certifiés » | `site.ts:117,155-157,398,467,500,609,611` ; `login/page.tsx:377` ; `PortalShell.tsx:143` ; `DashboardClient.tsx:197-198` | Remplacer selon le garde-fou §3 du master prompt |
-| 3 | « +5 ans d'expertise », « 5+ années d'expérience », « Développeur Senior » | `site.ts:355,400,499` | Remplacer par « 6 associés · 4 offres · 1 contrat unique » et « Développement & Intégration » |
-| 4 | 8 logos technologiques présentés comme maîtrisés | `site.ts:480-489`, `TechBrandLogos.tsx` | Afficher seulement les technologies `practiced: true` (défaut : Linux, VMware, Docker) |
-| 5 | Téléphone de maquette et réseaux sociaux factices | `site.ts:28,39-44` ; `Footer.tsx`, `contact/page.tsx` | Drapeaux `verified.phone` / `verified.social` à `false` par défaut, blocs masqués |
-| 6 | Marqueur carte sur El Jadida alors que l'adresse est l'EST Sidi Bennour ; formulaire non vérifié | `site.ts:23-37`, `ContactMap.tsx` | Marqueur configurable « Sidi Bennour, province d'El Jadida » ; branchement réel ou message explicite |
-| 7 | Modèle hybride matériel + installation absent | `site.ts` (`BabInfra`) | Ajouter section équipements, packs Sour/Borj/Qasr Infra et parcours en étapes |
-| 8 | Pages détail et articles trop minces ; article « 10 bonnes pratiques » n'en liste que 3 ; description tronquée | `site.ts:520-581` ; `etudes-conseils/[slug]/page.tsx` | Contenus complets sourcés, sommaire, auteur, articles liés ; descriptions sans `...` |
-| 9 | Espace Client démo non signalé | `DashboardClient.tsx`, `PortalShell.tsx` | Bandeau permanent « Environnement de démonstration — données fictives » |
-| 10 | `og:title` / `og:description` identiques ; titres `AGDAL IT \| AGDAL IT` ; pas d'`og:image` ; Twitter sans image ; metadata par défaut sur pages client | `layout.tsx:29-59`, pages `"use client"` | Metadata par page, titres sans doublon, images OG dynamiques, Twitter `summary_large_image` |
-| 11 | Images demandées en grande taille pour des vignettes | `next.config.ts`, composants `next/image` | `sizes`corrects, AVIF/WebP, sources ≤ 2400 px, `priority` uniquement sur le LCP |
-| 12 | Phrases manuscrites sans espaces dans le DOM | `TaglineReveal` / `site.ts:160` | Motif accessible de découpage (`aria-label` parent, `aria-hidden` fragments, espaces conservés) |
-| 13 | Boutons « Voir la vidéo / présentation / tous les articles » sans destination ; « Rencontrer l'équipe » → `/contact` | `site.ts`, pages home/about/solutions | Brancher ou retirer ; ancres internes correctes |
-| 14 | Le modèle hybride, le Business Plan, le Trust Center, le mode Jury et les pages Tarifs/Méthode/Marché/FAQ n'existent pas | arborescence `src/app` | Nouvelle architecture d'information (§5 du master prompt) |
-| 15 | Stockage en mémoire volatile, auth démo activée par défaut, secret JWT de secours, coût bcrypt 8 | `portal-repo.ts`, `session.ts`, `login/route.ts` | À traiter au volet sécurité (étape 9) et persistance |
-
-## 4. Plan par étapes
-
-| Étape | Contenu | Livrable |
-|---|---|---|
-| 0 | Audit et mesures de référence | `docs/AUDIT.md` (ce document) |
-| 1 | Corrections de vérité et de contenu : garde-fous §3, drapeaux `verified` / `practiced`, coordonnées masquées, bandeau démo portail, alignement non intrusif | `src/content/site.ts` + composants concernés |
-| 2 | Design system V2 : tokens aube/menace, typographies auto-hébergées, textures, grille | `globals.css`, `layout.tsx`, `docs/MOTION.md` |
-| 3 | Socle d'animation : Lenis, GSAP, curseur, transitions, découpage de texte accessible, `prefers-reduced-motion` | `src/components/motion/*` |
-| 4 | Nouvelles pages et contenus : `/tarifs`, `/demo`, `/methode`, `/marche`, `/trust-center`, `/faq`, `/feuille-de-route`, `/dossier`, `/presentation`, articles complets, sources | routes + `src/content/*` |
-| 5 | Accueil « De la nuit à l'aube » : préloader, hero, manifeste, nuit, quatre portes, preuve, marché, équipe, feuille de route, CTA aube | `src/app/page.tsx` + sections |
-| 6 | Bouclier WebGL (React Three Fiber) avec replis device/reduced-motion | `src/components/three/*` |
-| 7 | Simulateurs tarifs et résilience, carte du Maroc, mode Jury | composants interactifs testés |
-| 8 | Espace Client démo : bandeau démo, palette Ctrl+K, tiroir tickets, graphiques animés, états vides, toasts | `src/components/portal/*` |
-| 9 | Performance, accessibilité, sécurité, SEO : en-têtes, CSP, OG images, metadata, `security.txt`, analytics sans cookie | `next.config.ts`, `proxy.ts`, `docs/PERF-REPORT.md` |
-| 10 | Tests, CI, captures et vidéo de démonstration | Vitest, Playwright, GitHub Actions, `README.md` |
-
-## 5. Décisions de vérité appliquées dès l'étape 1
-
-- Toute promesse absolue ou non vérifiable est retirée du contenu affiché.
-- Les coordonnées et réseaux sociaux non confirmés sont masqués via `verified: false`.
-- Les technologies affichées sont limitées à `practiced: true` (Linux, VMware, Docker).
-- Le portail client affiche un bandeau de démonstration permanent.
-- Les chiffres de projection sont étiquetés « objectif » ; les estimations de presse « ordre de grandeur ».
-
-## 6. Avancement
-
-| Étape | Statut | Vérifications |
-|---|---|---|
-| 0 — Audit | Terminé | `docs/AUDIT.md` |
-| 1 — Corrections de vérité et de contenu | Terminé | `npm run lint` OK, `npm run typecheck` OK, `npm run build` OK, 0 erreur console Playwright, contenus non conformes absents des pages vérifiées |
-| 2 — Design system V2 | Terminé (socle) | Tokens aube/menace, utilités typographiques et texture, `lang="fr-MA"`, viewport, `docs/MOTION.md` |
-| 3 — Socle d'animation | Terminé (socle) | Lenis + GSAP en import dynamique, barre de progression, `SplitText` accessible, `Magnetic`, menu Accessibilité persisté, correctif ARIA de `TaglineReveal` |
-| 4 — Nouvelles pages & contenus | Réalisé pour 10 pages | `/tarifs`, `/demo`, `/methode`, `/faq`, `/trust-center`, `/sources`, `/feuille-de-route`, `/marche`, `/dossier`, `/presentation` ; contenus dans `src/content/v2.ts` et `sources.ts` ; navigation et footer mis à jour ; sitemap complété |
-| 5 — Refonte accueil (storyboard, nouveau hero) | À faire | — |
-| 6 — Bouclier WebGL + repli | À faire | — |
-| 7 — Simulateurs avancés | Partiel | Simulateurs résilience et budget Care livrés ; reste le simulateur de coût d'incident |
-| 8 — Portail (command palette, toasts, nouveaux écrans) | À faire | — |
-| 9 — Performance, accessibilité, sécurité, SEO | Partiel | En-têtes de sécurité et CSP en place, `X-Powered-By` retiré, titres dédupliqués, metadata `/expertises` et `/espace-client/login`, migration `proxy.ts` ; à faire : OG image, audit axe-core, Lighthouse de toutes les routes, optimisation des images et du JS |
-| 10 — Tests & CI | À faire | — |
-
-Vérifications après les étapes 2 à 4 : `npm run lint` OK, `npm run typecheck` OK, `npm run build` OK (**50 pages**), Playwright sur 13 routes (0 erreur console, aucun débordement horizontal à 390 px, 1024 px, 1280 px, 1440 px et 1920 px), simulateurs démo et Care validés, mode jury validé, préférences d'accessibilité persistées, connexion portail démo et redirections protégées OK.
-
-Détail des corrections de l'étape 1 : `docs/CONTENT-FLAGS.md`. Architecture et motion : `docs/ARCHITECTURE.md`, `docs/MOTION.md`.
+1. Adresse du siège ou de domiciliation (et non l'établissement scolaire).
+2. Téléphone professionnel réel et e-mail réel sur domaine actif.
+3. Réseaux sociaux réels (LinkedIn, GitHub, etc.).
+4. Vraies photos des six membres (≥ 1200 px) et accords de genre / rôles définitifs.
+5. Statut juridique exact (RC, ICE, IF, capital, forme) une fois la société constituée.
+6. Domaine `agdal-it.ma` enregistré et branché (sinon `NEXT_PUBLIC_SITE_URL` par défaut = URL Vercel).
+7. Technologies réellement pratiquées (au-delà de Linux · Docker · VMware · Git/GitHub).
+8. Décision sur le dépôt : passage en privé ou purge de l'historique (`git filter-repo`) pour les PDF, maquettes et références internes.
+9. Clés de production : `AUTH_SECRET`, `RESEND_API_KEY`, `JURY_ACCESS_TOKEN`, `CAL_COM_LINK` (optionnel).
