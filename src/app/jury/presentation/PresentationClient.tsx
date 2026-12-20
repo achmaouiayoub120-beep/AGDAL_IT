@@ -80,7 +80,7 @@ export function PresentationClient() {
             {fullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
           <Link
-            href="/dossier"
+            href="/jury/dossier"
             className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#F2B544]/55 bg-[#F2B544]/10 px-4 py-2 text-xs font-medium text-[#FFD879] hover:bg-[#F2B544]/20 transition-colors"
           >
             Ouvrir le dossier

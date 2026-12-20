@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_URL } from "@/lib/site-url";
 
 export const alt =
   "AGDAL IT — Votre entreprise a un angle mort. Nous l'éclairons. Scan BabScan gratuit de 60 minutes.";
@@ -105,7 +106,7 @@ export default function OpengraphImage() {
               textTransform: "uppercase",
             }}
           >
-            agdal-it.ma
+            {new URL(SITE_URL).host}
           </div>
         </div>
 

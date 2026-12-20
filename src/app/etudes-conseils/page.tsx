@@ -35,7 +35,7 @@ export default function EtudesConseilsPage() {
         meta="Articles rédigés par l'équipe AGDAL IT, sourcés et vérifiés avant publication."
       >
         <GoldButton href="#articles">Explorer les ressources</GoldButton>
-        <OutlineGoldButton href="/sources">Voir nos sources</OutlineGoldButton>
+        <OutlineGoldButton href="/chiffres-cles">Voir nos repères sourcés</OutlineGoldButton>
       </PageHero>
 
       <ResourcesInteractive />

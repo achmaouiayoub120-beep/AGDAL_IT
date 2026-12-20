@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { ChevronDown } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { PageHero } from "@/components/ui/PageHero";
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/faq" },
 };
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -25,7 +27,7 @@ export default function FaqPage() {
 
   return (
     <SiteShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <PageHero
         eyebrow="Questions fréquentes"
         title="Des réponses directes, sans jargon."
@@ -33,7 +35,7 @@ export default function FaqPage() {
         description="Nous préférons dire ce que nous faisons, ce que nous ne faisons pas encore et ce qui reste à confirmer. Si votre question n'est pas ici, écrivez-nous."
       >
         <GoldButton href="/contact">Poser une question</GoldButton>
-        <OutlineGoldButton href="/sources">Voir nos sources</OutlineGoldButton>
+        <OutlineGoldButton href="/chiffres-cles">Voir nos repères sourcés</OutlineGoldButton>
       </PageHero>
 
       <section className="bg-[#020817] py-14 md:py-20">

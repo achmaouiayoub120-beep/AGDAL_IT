@@ -2,9 +2,9 @@
 // Les contenus marqués // TODO(legal) correspondent exactement aux maquettes mais nécessitent une validation juridique/métier avant mise en production.
 
 export const FEATURE_FLAGS = {
-  // TODO(legal): Afficher les logos de technologies tierces à titre purement indicatif (aucun partenariat officiel revendiqué).
-  SHOW_PARTNER_LOGOS: true,
-  ENABLE_DEMO_AUTH: true,
+  SHOW_PARTNER_LOGOS: false,
+  // La démo publique est désactivée en V3 : l'espace client est sur invitation.
+  ENABLE_DEMO_AUTH: false,
 } as const;
 
 export interface NavItem {
@@ -18,26 +18,21 @@ export const SITE_CONFIG = {
   brandSuffix: "IT",
   slogan: "La confiance comme infrastructure.",
   videoUrl: "/assets/bg-kasbah-dusk.jpg", // Modale présentation interactive (remplaçable par URL vidéo MP4/YouTube)
-  // Coordonnées issues des maquettes : masquées tant qu'elles n'ont pas été confirmées par l'équipe.
+  // Coordonnées masquées tant qu'elles n'ont pas été confirmées par l'équipe.
   contact: {
-    addressLines: [
-      "EST Sidi Bennour",
-      "Sidi Bennour, province d'El Jadida",
-      "Maroc",
-    ],
-    phone: "+212 6 12 34 56 78",
+    addressLines: ["Sidi Bennour, province d'El Jadida", "Maroc"],
+    phone: "",
     email: "contact@agdal-it.ma",
     hours: "Lun – Ven : 9h00 – 18h00",
     verified: {
       phone: false,
-      email: true,
+      email: false,
       social: false,
     },
-    // Marqueur carte à confirmer : Sidi Bennour, province d'El Jadida
     coordinates: {
       lat: 32.6547,
       lng: -8.4286,
-      label: "AGDAL IT — Sidi Bennour (à confirmer)",
+      label: "AGDAL IT — Sidi Bennour, province d'El Jadida",
       googleMapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Sidi+Bennour,+Maroc",
     },
@@ -81,38 +76,6 @@ export const SITE_CONFIG = {
       ],
     },
     { label: "Tarifs", href: "/tarifs" },
-    { label: "Méthode", href: "/methode" },
-    {
-      label: "Marché & preuves",
-      href: "/marche",
-      dropdown: [
-        {
-          label: "Marché & opportunité",
-          description: "Chiffres clés, TAM/SAM/SOM et zone de lancement",
-          href: "/marche",
-        },
-        {
-          label: "Feuille de route",
-          description: "De 2026 à 2031 : jalons et objectifs",
-          href: "/feuille-de-route",
-        },
-        {
-          label: "Dossier & Business Plan",
-          description: "Lecture guidée et PDF complet",
-          href: "/dossier",
-        },
-        {
-          label: "Trust Center",
-          description: "Ce qui est en place, en cours, planifié",
-          href: "/trust-center",
-        },
-        {
-          label: "Mode jury",
-          description: "Présentation en 8 slides, plein écran",
-          href: "/presentation",
-        },
-      ],
-    },
     {
       label: "Ressources",
       href: "/etudes-conseils",
@@ -133,14 +96,43 @@ export const SITE_CONFIG = {
           href: "/faq",
         },
         {
-          label: "Sources & références",
-          description: "Chaque chiffre a une origine",
-          href: "/sources",
+          label: "Chiffres clés",
+          description: "Repères sourcés et leurs limites",
+          href: "/chiffres-cles",
         },
       ],
     },
-    { label: "À propos", href: "/a-propos" },
-    { label: "Contact", href: "/contact" },
+    {
+      label: "Entreprise",
+      href: "/a-propos",
+      dropdown: [
+        {
+          label: "À propos",
+          description: "Notre mission, notre vision et nos engagements",
+          href: "/a-propos",
+        },
+        {
+          label: "Notre méthode",
+          description: "Du premier échange à la décision",
+          href: "/methode",
+        },
+        {
+          label: "Trust Center",
+          description: "Ce qui est en place, en cours, planifié",
+          href: "/trust-center",
+        },
+        {
+          label: "Expertises",
+          description: "Cybersécurité, cloud, réseaux et services managés",
+          href: "/expertises",
+        },
+        {
+          label: "Contact",
+          description: "Parlons de votre projet, sans jargon",
+          href: "/contact",
+        },
+      ],
+    },
   ] satisfies NavItem[],
 } as const;
 

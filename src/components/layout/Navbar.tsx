@@ -146,21 +146,18 @@ export function Navbar() {
         {/* Right CTA + Animated Burger Toggle */}
         <div className="flex items-center gap-2.5">
           <Link
-            href="/presentation"
-            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-medium text-white/85 hover:text-[#FFD879] transition-colors duration-300 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] whitespace-nowrap"
+            href="/contact?solution=BabScan"
+            className="btn-gold hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-[14px] whitespace-nowrap"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FFD879] animate-pulse" aria-hidden="true" />
-            Mode Jury
+            <span>Réserver un Scan</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
           <Link
             href="/espace-client/login"
-            className="hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#F2B544]/75 bg-[#071529]/75 text-white text-[14px] font-medium hover:bg-[#F2B544]/14 hover:border-[#FFD879] active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_0_22px_rgba(242,181,68,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] group whitespace-nowrap"
+            className="hidden lg:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full text-[13.5px] font-medium text-white/85 hover:text-[#FFD879] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] whitespace-nowrap"
           >
-            <span className="w-5 h-5 rounded-full bg-[#F2B544]/15 flex items-center justify-center text-[#F2B544]">
-              <Headphones className="w-3.5 h-3.5" />
-            </span>
+            <Headphones className="w-4 h-4 text-[#F2B544]" aria-hidden="true" />
             <span>Espace Client</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#F2B544] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
           </Link>
 
           <button
@@ -229,21 +226,17 @@ export function Navbar() {
               </div>
             ))}
             <Link
-              href="/presentation"
-              className="mt-3 py-2.5 px-5 text-center inline-flex items-center justify-center gap-2 rounded-full border border-[#F2B544]/55 text-sm font-medium text-[#FFD879]"
+              href="/contact?solution=BabScan"
+              className="btn-gold mt-3 py-4 px-6 text-center inline-flex items-center justify-center gap-2 text-base"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FFD879]" aria-hidden="true" />
-              Mode Jury — Présentation
+              <span>Réserver un Scan</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               href="/espace-client/login"
-              style={{
-                animation: "mobileNavEnter 450ms cubic-bezier(0.22,1,0.36,1) 360ms both",
-              }}
-              className="btn-gold mt-2 py-3.5 px-6 text-center inline-flex items-center justify-center gap-2"
+              className="btn-gold-outline mt-2 py-3.5 px-6 text-center inline-flex items-center justify-center gap-2 text-sm font-medium"
             >
               <span>Espace Client</span>
-              <ArrowRight className="w-4 h-4" />
             </Link>
           </nav>
           <style>{`@keyframes mobileNavEnter { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }`}</style>

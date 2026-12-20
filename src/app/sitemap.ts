@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { ARTICLES_DATA } from "@/content/site";
 import { SOLUTIONS_V2 } from "@/content/solutions-v2";
+import { SITE_URL } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://agdal-it.ma";
+  const baseUrl = SITE_URL;
   const staticRoutes = [
     "",
     "/a-propos",
@@ -12,12 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tarifs",
     "/methode",
     "/demo",
-    "/marche",
-    "/feuille-de-route",
-    "/dossier",
+    "/chiffres-cles",
     "/trust-center",
     "/faq",
-    "/sources",
     "/etudes-conseils",
     "/contact",
     "/mentions-legales",

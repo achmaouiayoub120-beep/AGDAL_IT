@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Sources & références",
   description:
     "Toutes les sources citées par AGDAL IT : référentiels cyber, données macroéconomiques, Business Plan et entretiens terrain.",
-  alternates: { canonical: "/sources" },
+  alternates: { canonical: "/jury/sources" },
 };
 
 export default function SourcesPage() {

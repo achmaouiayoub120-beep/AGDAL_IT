@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Feuille de route 2026–2031",
   description:
     "Les étapes du projet AGDAL IT : préparation en 2026, lancement en 2027, AGDAL Academy à N+2, couverture nationale et objectif 160+ projets/an en 2031.",
-  alternates: { canonical: "/feuille-de-route" },
+  alternates: { canonical: "/jury/feuille-de-route" },
 };
 
 export default function FeuilleDeRoutePage() {
@@ -22,8 +22,8 @@ export default function FeuilleDeRoutePage() {
         description="Voici le scénario de développement d'AGDAL IT, année après année. Les chiffres sont des objectifs issus du Business Plan, pas des réalisés."
         meta="Projections prévisionnelles (Business Plan 2026–2027). Elles ne constituent ni une garantie ni une promesse de résultat. N = 2027."
       >
-        <GoldButton href="/dossier">Lire le dossier</GoldButton>
-        <OutlineGoldButton href="/sources#S13">Source : Business Plan</OutlineGoldButton>
+        <GoldButton href="/jury/dossier">Lire le dossier</GoldButton>
+        <OutlineGoldButton href="/jury/sources#S13">Source : Business Plan</OutlineGoldButton>
       </PageHero>
 
       <section className="bg-[#020817] py-14 md:py-20">
@@ -78,7 +78,7 @@ export default function FeuilleDeRoutePage() {
           </ol>
 
           <p className="mt-8 text-xs text-[#B9C5E3]/70 border-l-2 border-[#F2B544]/40 pl-3 max-w-3xl">
-            Les jalons N+1 à N+4 sont des objectifs. La trajectoire dépend de la conversion des diagnostics, du recrutement et du maintien de la qualité de service. Consultez aussi le <a href="/marche" className="text-[#FFD879] hover:underline">marché</a> et les <a href="/sources" className="text-[#FFD879] hover:underline">sources</a>.
+            Les jalons N+1 à N+4 sont des objectifs. La trajectoire dépend de la conversion des diagnostics, du recrutement et du maintien de la qualité de service. Consultez aussi le <a href="/jury/marche" className="text-[#FFD879] hover:underline">marché</a> et les <a href="/jury/sources" className="text-[#FFD879] hover:underline">sources</a>.
           </p>
         </div>
       </section>

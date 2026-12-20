@@ -688,13 +688,13 @@ export default function HomePage() {
               </span>
             </Link>
             <Link
-              href="/dossier"
+              href="/trust-center"
               className="group inline-flex items-center gap-2.5 border-t border-white/[0.07] pt-3 text-[13px] text-[#B9C5E3] transition-colors hover:text-white sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0"
             >
               <FileText className="h-4 w-4 shrink-0 text-[#FFD879]" aria-hidden="true" />
-              <span>Business Plan 2026–2027</span>
+              <span>Trust Center</span>
               <span className="ml-auto inline-flex items-center gap-1 font-medium text-[#FFD879]">
-                Lire le dossier <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                Consulter <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>
           </div>
@@ -729,7 +729,7 @@ export default function HomePage() {
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <GoldButton href="/contact?solution=BabScan">{finalCta.primary}</GoldButton>
-            <OutlineGoldButton href="/dossier">{finalCta.secondary}</OutlineGoldButton>
+            <OutlineGoldButton href="/trust-center">Voir le Trust Center</OutlineGoldButton>
           </div>
           <p className="mt-6 text-xs text-[#B9C5E3]/70">
             Vous préférez écrire ?{" "}

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import localFont from "next/font/local";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const poppins = localFont({
@@ -34,7 +36,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://agdal-it.ma"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "AGDAL IT — La confiance comme infrastructure.",
     template: "%s | AGDAL IT",
@@ -65,20 +67,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const organizationLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "AGDAL IT",
     slogan: "La confiance comme infrastructure.",
-    url: "https://agdal-it.ma",
+    url: SITE_URL,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "El Jadida",
+      addressLocality: "Sidi Bennour",
+      addressRegion: "Province d'El Jadida",
       addressCountry: "MA",
     },
   };
@@ -88,6 +92,7 @@ export default function RootLayout({
       <body className="antialiased selection:bg-[#F2B544]/30 selection:text-[#FFD879]">
         <script
           type="application/ld+json"
+          nonce={nonce}
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
         />
         {children}

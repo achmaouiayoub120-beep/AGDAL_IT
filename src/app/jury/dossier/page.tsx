@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Dossier & Business Plan",
   description:
     "Lecture guidée du Business Plan AGDAL IT 2026–2027 : offre, marché, modèle, équipe, objectifs financiers et risques.",
-  alternates: { canonical: "/dossier" },
+  alternates: { canonical: "/jury/dossier" },
 };
 
 export default function DossierPage() {
@@ -22,10 +22,10 @@ export default function DossierPage() {
         description="Huit fiches pour comprendre AGDAL IT en cinq minutes, et le Business Plan complet à consulter ou télécharger."
         meta="Document de travail. Les prévisions sont des objectifs, pas des garanties. Les données de marché non vérifiées sont signalées."
       >
-        <GoldButton href="/docs/AGDAL_IT_Business_Plan.pdf" icon={<Download className="w-4 h-4" />}>
+        <GoldButton href="/api/jury/business-plan" icon={<Download className="w-4 h-4" />}>
           Télécharger le Business Plan
         </GoldButton>
-        <OutlineGoldButton href="/presentation">Ouvrir le mode jury</OutlineGoldButton>
+        <OutlineGoldButton href="/jury/presentation">Ouvrir le mode jury</OutlineGoldButton>
       </PageHero>
 
       <section className="bg-[#020817] py-14 md:py-20">
@@ -56,7 +56,7 @@ export default function DossierPage() {
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
-                  href="/docs/AGDAL_IT_Business_Plan.pdf"
+                  href="/api/jury/business-plan"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-gold-outline inline-flex items-center gap-2 px-5 py-2.5 text-sm"
@@ -64,7 +64,7 @@ export default function DossierPage() {
                   <ExternalLink className="w-4 h-4" /> Ouvrir dans un onglet
                 </a>
                 <a
-                  href="/docs/AGDAL_IT_Business_Plan.pdf"
+                  href="/api/jury/business-plan"
                   download
                   className="btn-gold-outline inline-flex items-center gap-2 px-5 py-2.5 text-sm"
                 >
@@ -74,7 +74,7 @@ export default function DossierPage() {
               <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] p-4">
                 <FileText className="w-4 h-4 text-[#FFD879] mt-0.5 shrink-0" />
                 <p className="text-xs leading-relaxed text-[#B9C5E3]/85">
-                  Format PDF · version de travail 2026–2027. Pour toute citation publique, référez-vous aux fiches de cette page et à la page <a href="/sources" className="text-[#FFD879] hover:underline">Sources</a>.
+                  Format PDF · version de travail 2026–2027. Pour toute citation publique, référez-vous aux fiches de cette page et à la page <a href="/jury/sources" className="text-[#FFD879] hover:underline">Sources</a>.
                 </p>
               </div>
             </div>
@@ -82,12 +82,12 @@ export default function DossierPage() {
             <div className="rounded-2xl border border-[#F2B544]/30 bg-[#03102A] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
               <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#061326]">
                 <span className="mono-label text-[#B9C5E3]">AGDAL_IT_Business_Plan.pdf</span>
-                <a href="/docs/AGDAL_IT_Business_Plan.pdf" className="text-xs text-[#FFD879] hover:underline">
+                <a href="/api/jury/business-plan" className="text-xs text-[#FFD879] hover:underline">
                   Plein écran
                 </a>
               </div>
               <iframe
-                src="/docs/AGDAL_IT_Business_Plan.pdf#view=FitH"
+                src="/api/jury/business-plan"
                 title="Business Plan AGDAL IT 2026–2027 (PDF)"
                 className="w-full h-[560px] md:h-[680px] bg-[#020817]"
                 loading="lazy"

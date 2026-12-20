@@ -1,12 +1,15 @@
 import { SignJWT, jwtVerify } from "jose";
-import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 
 export const SESSION_COOKIE_NAME = "agdal_client_session";
 
 function getJwtSecret(): Uint8Array {
-  const secret =
-    process.env.AUTH_SECRET || "agdal-it-local-demo-secret-key-2026-change-in-prod";
+  const secret = process.env.AUTH_SECRET;
+  if (!secret || secret.trim().length < 32) {
+    throw new Error(
+      "AUTH_SECRET est obligatoire (32 caractères minimum) pour signer les sessions."
+    );
+  }
   return new TextEncoder().encode(secret);
 }
 
@@ -16,29 +19,6 @@ export interface SessionUser {
   name: string;
   roleLabel: string;
   isDemo: boolean;
-}
-
-// Hash précalculé de "Demo#2026" via bcrypt (10 rounds) — vérifié côté serveur uniquement
-const DEMO_EMAIL = "demo@agdal-it.ma";
-const DEMO_PASSWORD_HASH = bcrypt.hashSync("Demo#2026", 8);
-
-export async function verifyDemoCredentials(
-  email: string,
-  password: string
-): Promise<SessionUser | null> {
-  if (email.trim().toLowerCase() !== DEMO_EMAIL) {
-    return null;
-  }
-  const ok = await bcrypt.compare(password, DEMO_PASSWORD_HASH);
-  if (!ok) return null;
-
-  return {
-    id: "usr-demo-01",
-    email: DEMO_EMAIL,
-    name: "Ayoub Achmaoui",
-    roleLabel: "Client PME",
-    isDemo: true,
-  };
 }
 
 export async function createSessionToken(
@@ -69,7 +49,8 @@ export async function verifySessionToken(
       id: payload.sub,
       email: payload.email,
       name: typeof payload.name === "string" ? payload.name : "Client AGDAL IT",
-      roleLabel: typeof payload.roleLabel === "string" ? payload.roleLabel : "Client PME",
+      roleLabel:
+        typeof payload.roleLabel === "string" ? payload.roleLabel : "Client PME",
       isDemo: Boolean(payload.isDemo),
     };
   } catch {

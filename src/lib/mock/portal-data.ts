@@ -87,12 +87,12 @@ export interface AnalyticsPoint {
 }
 
 export const DEMO_USER = {
-  id: "usr-demo-01",
-  name: "Ayoub Achmaoui",
+  id: "usr-client-01",
+  name: "Client AGDAL IT",
   roleLabel: "Client PME",
-  company: "PME Démo — El Jadida",
-  email: "demo@agdal-it.ma",
-  phone: "+212 6 12 34 56 78",
+  company: "Entreprise cliente",
+  email: "client@example.invalid",
+  phone: "",
   avatar: "/assets/team-01.jpg",
 };
 

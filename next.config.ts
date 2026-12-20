@@ -1,25 +1,15 @@
 import type { NextConfig } from "next";
 
-const isDev = process.env.NODE_ENV === "development";
-
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.tile.openstreetmap.org",
-  "font-src 'self' data:",
-  "connect-src 'self' https://*.tile.openstreetmap.org",
-  "media-src 'self' blob:",
-  "frame-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'self'",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
-].join("; ");
+if (process.env.NODE_ENV === "production") {
+  const secret = process.env.AUTH_SECRET;
+  if (!secret || secret.trim().length < 32) {
+    throw new Error(
+      "AUTH_SECRET est obligatoire au build de production (32 caractères minimum)."
+    );
+  }
+}
 
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -30,12 +20,17 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "X-DNS-Prefetch-Control", value: "off" },
+  { key: "Origin-Agent-Cluster", value: "?1" },
 ];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+  },
+  outputFileTracingIncludes: {
+    "/api/jury/business-plan": ["./private/**/*"],
   },
   async headers() {
     return [
@@ -55,6 +50,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/dossier", destination: "/a-propos", statusCode: 301 },
+      { source: "/presentation", destination: "/a-propos", statusCode: 301 },
+      { source: "/feuille-de-route", destination: "/a-propos", statusCode: 301 },
+      { source: "/marche", destination: "/chiffres-cles", statusCode: 301 },
+      { source: "/sources", destination: "/chiffres-cles", statusCode: 301 },
       { source: "/about", destination: "/a-propos", permanent: false },
       { source: "/ressources", destination: "/etudes-conseils", permanent: false },
       { source: "/client/login", destination: "/espace-client/login", permanent: false },

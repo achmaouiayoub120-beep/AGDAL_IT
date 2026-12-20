@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Marché & opportunité",
   description:
     "380 230 entreprises actives au Maroc, marché cyber estimé à 144 M$ en 2025 : lecture prudente du marché et zone de lancement Sidi Bennour – El Jadida.",
-  alternates: { canonical: "/marche" },
+  alternates: { canonical: "/jury/marche" },
 };
 
 export default function MarchePage() {
@@ -22,8 +22,8 @@ export default function MarchePage() {
         description="Les PME marocaines se digitalisent plus vite qu'elles ne se sécurisent. Nous commençons par une zone que nous connaissons, avec un diagnostic accessible et des preuves locales."
         meta="Les données de marché sont des ordres de grandeur ou des estimations. Elles sont citées avec leur source et leur niveau de vérification."
       >
-        <GoldButton href="/sources">Consulter les sources</GoldButton>
-        <OutlineGoldButton href="/feuille-de-route">Voir la feuille de route</OutlineGoldButton>
+        <GoldButton href="/jury/sources">Consulter les sources</GoldButton>
+        <OutlineGoldButton href="/jury/feuille-de-route">Voir la feuille de route</OutlineGoldButton>
       </PageHero>
 
       <section className="bg-[#020817] py-14 md:py-20">

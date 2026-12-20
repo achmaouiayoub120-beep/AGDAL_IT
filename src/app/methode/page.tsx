@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { CheckCircle2, FileText, ShieldCheck, Users } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { PageHero } from "@/components/ui/PageHero";
@@ -35,7 +36,8 @@ const PRINCIPLES = [
   },
 ];
 
-export default function MethodePage() {
+export default async function MethodePage() {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const howToLd = {
     "@context": "https://schema.org",
     "@type": "HowTo",
@@ -52,7 +54,7 @@ export default function MethodePage() {
 
   return (
     <SiteShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToLd) }} />
+      <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToLd) }} />
       <PageHero
         eyebrow="Méthode"
         title="Un parcours clair, du premier échange à la recette signée."

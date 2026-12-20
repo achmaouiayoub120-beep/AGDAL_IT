@@ -67,7 +67,7 @@ export default function AboutPage() {
         meta="Projet porté par six étudiants de la filière Cybersécurité et Technologies Cloud (CSTC) de l'EST Sidi Bennour, encadrés par Pr Mehdi GHARRAFI."
       >
         <GoldButton href="#equipe">Rencontrer l&apos;équipe</GoldButton>
-        <OutlineGoldButton href="/dossier">Lire le dossier</OutlineGoldButton>
+        <OutlineGoldButton href="/trust-center">Voir le Trust Center</OutlineGoldButton>
       </PageHero>
 
       {/* HISTOIRE & MISSION */}

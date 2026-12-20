@@ -166,6 +166,6 @@ export const HOME_V2 = {
     description:
       "Aucun engagement. Un rapport clair sous 24 h ouvrées. Si tout va bien, nous vous le dirons aussi.",
     primary: "Réserver mon Scan gratuit",
-    secondary: "Voir le dossier complet",
+    secondary: "Voir le Trust Center",
   },
 } as const;

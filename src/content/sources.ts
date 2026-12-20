@@ -120,7 +120,7 @@ export const SOURCES: SourceEntry[] = [
     title: "Business Plan AGDAL IT 2026–2027",
     publisher: "AGDAL IT — projet entrepreneurial EST Sidi Bennour",
     year: "2026",
-    url: "/docs/AGDAL_IT_Business_Plan.pdf",
+    url: "/api/jury/business-plan",
     scope: "Offre, modèle économique, prévisions N → N+4 et objectifs. Document de travail.",
     verified: true,
   },
