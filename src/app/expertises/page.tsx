@@ -1,280 +1,263 @@
-"use client";
-
-import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
-  CheckCircle2,
+  Check,
   Cloud,
   Handshake,
+  Info,
   MapPin,
   Network,
   Rocket,
   Settings,
   ShieldCheck,
   Star,
-  X,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
-import {
-  ChecklistItem,
-  Eyebrow,
-  GoldButton,
-  IconTile,
-  PlayVideoButton,
-  ZelligeCorner,
-} from "@/components/ui/Primitives";
+import { PageHero } from "@/components/ui/PageHero";
+import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
 import { MotionReveal } from "@/components/sections/MotionReveal";
-import { TechBrandLogo } from "@/components/ui/TechBrandLogos";
-import { EXPERTISES_CONTENT, FEATURE_FLAGS } from "@/content/site";
+import { SplitText } from "@/components/motion/SplitText";
+import { EXPERTISES_CONTENT } from "@/content/site";
+import {
+  TECHNOLOGY_TRACK_1,
+  TECHNOLOGY_TRACK_2,
+  type TechnologyLogo,
+} from "@/content/technology-ecosystem";
 
-const pillarIcons = {
+const PILLAR_ICONS = {
   shield: ShieldCheck,
   cloud: Cloud,
   network: Network,
   settings: Settings,
+} as const;
+
+const LOGO_LOOKUP: Record<string, string> = {
+  "Microsoft Azure": "Microsoft Azure",
+  AWS: "Amazon Web Services",
+  VMware: "VMware",
+  Docker: "Docker",
+  Linux: "Linux",
+  Fortinet: "Fortinet",
+  Cisco: "Cisco",
+  "Palo Alto": "Palo Alto Networks",
 };
 
+const ALL_LOGOS: readonly TechnologyLogo[] = [...TECHNOLOGY_TRACK_1, ...TECHNOLOGY_TRACK_2];
+
+const WHY_STATS = [
+  { icon: Rocket, value: "6", label: "associés" },
+  { icon: Handshake, value: "4", label: "offres" },
+  { icon: MapPin, value: "Maroc", label: "Proximité locale" },
+  { icon: Star, value: "1", label: "contrat unique" },
+];
+
 export default function ExpertisesPage() {
-  const { hero, pillars, technologies, whyUs } = EXPERTISES_CONTENT;
-  const [activePillarId, setActivePillarId] = useState<string | null>(null);
-  const activePillar = pillars.find((p) => p.id === activePillarId) ?? null;
+  const { pillars, technologies, whyUs } = EXPERTISES_CONTENT;
+
+  const techItems = technologies.items
+    .map((label) => {
+      const logoName = LOGO_LOOKUP[label];
+      const logo = ALL_LOGOS.find((item) => item.name === logoName);
+      return logo ? { label, logo, practiced: technologies.practiced.includes(label) } : null;
+    })
+    .filter((item): item is { label: string; logo: TechnologyLogo; practiced: boolean } => item !== null);
 
   return (
     <SiteShell>
-      {/* HERO (ref-04 0-385px) */}
-      <section className="relative overflow-hidden pt-[88px] pb-5 bg-[#021328] min-h-[330px] flex items-center">
-        <div className="absolute inset-0">
-          <Image
-            src="/assets/engineer-holo.jpg"
-            alt="Ingénieur cybersécurité AGDAL IT"
-            fill
-            priority
-            className="object-cover object-right brightness-110 contrast-105"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, #021328 0%, #021328 34%, rgba(2,19,40,0.48) 50%, rgba(2,19,40,0) 74%)",
-            }}
-          />
-          <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#000814] to-transparent" />
-        </div>
+      <PageHero
+        eyebrow="Expertises & technologies"
+        title="Une expertise complète pour un numérique sécurisé."
+        highlightWords={["sécurisé."]}
+        description="Chez AGDAL IT, nous concevons, sécurisons et maintenons des infrastructures lisibles et évolutives. Nous pratiquons principalement Linux, VMware et Docker, et intégrons les technologies adaptées à votre socle."
+        meta="Les marques citées le sont à titre indicatif pour désigner les environnements techniques pratiqués ou intégrables — sans partenariat officiel ni certification éditeur implicite."
+      >
+        <GoldButton href="/contact">Échanger sur votre socle</GoldButton>
+        <OutlineGoldButton href="#piliers">Explorer les quatre piliers</OutlineGoldButton>
+      </PageHero>
 
-        <ZelligeCorner position="top-left" className="opacity-55" />
-
-        <div className="relative z-20 max-w-[1440px] mx-auto w-full px-6 md:px-12">
-          <div className="max-w-[650px] space-y-4">
-            <Eyebrow>{hero.eyebrow}</Eyebrow>
-            <h1 className="text-4xl md:text-[50px] font-bold text-white leading-[1.08] tracking-[-0.02em]">
-              {hero.titleBefore}
-              <span className="gold-text">{hero.titleHighlight}</span>
-            </h1>
-            <p className="text-[15px] md:text-[16px] text-[#D7E0F1]/90 max-w-xl leading-relaxed">
-              {hero.subtitle}
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <GoldButton href="#piliers">{hero.primaryCta}</GoldButton>
-              <PlayVideoButton
-                label={hero.videoCta}
-                title="Notre savoir-faire technique"
-              />
-            </div>
+      {/* PILIERS */}
+      <section id="piliers" className="relative scroll-mt-24 bg-[#020817] py-16 md:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_500px_at_5%_10%,rgba(47,128,255,0.08),transparent_60%)]"
+        />
+        <div className="relative mx-auto max-w-[1240px] px-6 md:px-10">
+          <div className="max-w-2xl">
+            <p className="mono-label text-[#F2B544]">Nos domaines d&apos;intervention</p>
+            <SplitText
+              as="h2"
+              text="Quatre piliers, une continuité."
+              highlightWords={["continuité."]}
+              className="mt-3 display-section font-bold text-white"
+            />
           </div>
-        </div>
-      </section>
 
-      {/* 4 PILLARS (ref-04 387-649px) */}
-      <section id="piliers" className="py-4 bg-[#000814]">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-          {pillars.map((pillar, idx) => {
-            const Icon = pillarIcons[pillar.iconKey];
-            return (
-              <MotionReveal key={pillar.id} delay={idx * 0.06}>
-                <article
-                  id={pillar.id}
-                  className="glass-card glass-card-interactive group relative overflow-hidden p-4 flex flex-col justify-between min-h-[240px] h-full"
-                >
-                  <div className="absolute inset-0 pointer-events-none">
-                    <Image
-                      src={pillar.image}
-                      alt={pillar.title}
-                      fill
-                      className="object-cover object-right opacity-85 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                    />
-                    <div
-                      className="absolute inset-0"
-                      style={{
-                        background:
-                          "radial-gradient(circle at 78% 22%, rgba(8,21,40,0.14) 0%, rgba(7,19,38,0.84) 52%, rgba(5,14,32,0.96) 86%)",
-                      }}
-                    />
-                  </div>
-
-                  <div className="relative z-10 space-y-2.5">
-                    <IconTile size="md" className="rounded-[12px]">
-                      <Icon className="w-6 h-6" />
-                    </IconTile>
-
-                    <div className="pt-2">
-                      <h2 className="text-[19px] font-bold text-white">
-                        {pillar.title}
-                      </h2>
-                      <p className="text-[12.5px] font-medium text-[#D7E0F1]">
-                        {pillar.tagline}
-                      </p>
+          <div className="mt-11 grid gap-5 md:grid-cols-2">
+            {pillars.map((pillar, index) => {
+              const Icon = PILLAR_ICONS[pillar.iconKey];
+              return (
+                <div key={pillar.id} id={pillar.id} className="h-full scroll-mt-28">
+                  <MotionReveal delay={index * 0.05} className="h-full">
+                  <article className="group card-bento relative flex h-full flex-col overflow-hidden p-6 md:p-8">
+                    <div className="absolute right-6 top-6 font-mono text-[10.5px] tracking-[0.2em] text-[#B9C5E3]/40">
+                      0{index + 1} / 04
+                    </div>
+                    <div className="relative h-28 overflow-hidden rounded-2xl border border-white/10">
+                      <Image
+                        src={pillar.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover opacity-45 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#061326] via-[#061326]/30 to-transparent" />
+                      <span className="icon-tile absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-2xl">
+                        <Icon className="h-5 w-5 text-[#FFD879]" aria-hidden="true" />
+                      </span>
                     </div>
 
-                    <ul className="space-y-1.5 pt-2">
-                      {pillar.bullets.map((b) => (
-                        <ChecklistItem key={b}>{b}</ChecklistItem>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="relative z-10 pt-4">
-                    <button
-                      type="button"
-                      onClick={() => setActivePillarId(pillar.id)}
-                      className="group inline-flex items-center gap-2 text-[13px] font-medium text-[#F2B544] hover:text-[#FFD879] cursor-pointer"
-                    >
-                      <span>En savoir plus</span>
-                      <span className="w-5 h-5 rounded-full border border-[#F2B544]/70 flex items-center justify-center transition-transform group-hover:translate-x-1">
-                        →
-                      </span>
-                    </button>
-                  </div>
-                </article>
-              </MotionReveal>
-            );
-          })}
+                    <div className="mt-6">
+                      <h3 className="text-xl font-semibold tracking-[-0.02em] text-white md:text-2xl">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-1.5 text-[13px] font-medium text-[#FFD879]">{pillar.tagline}</p>
+                      <p className="mt-3 text-[13.5px] leading-relaxed text-[#B9C5E3]">
+                        {pillar.detail}
+                      </p>
+                      <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2.5">
+                        {pillar.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="inline-flex items-center gap-2 text-[12.5px] text-[#D7E0F1]"
+                          >
+                            <Check className="h-3.5 w-3.5 shrink-0 text-[#FFD879]" aria-hidden="true" />
+                            {bullet}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                  </MotionReveal>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Expandable Pillar Detail Modal */}
-      {activePillar && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
-          onClick={() => setActivePillarId(null)}
-        >
-          <div
-            className="glass-card-gold max-w-lg w-full p-6 relative space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              aria-label="Fermer"
-              onClick={() => setActivePillarId(null)}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <Eyebrow>{activePillar.tagline}</Eyebrow>
-            <h3 className="text-2xl font-bold text-white">{activePillar.title}</h3>
-            <p className="text-sm text-[#B9C5E3] leading-relaxed">
-              {activePillar.detail}
-            </p>
-            <ul className="space-y-2">
-              {activePillar.bullets.map((b) => (
-                <ChecklistItem key={b}>{b}</ChecklistItem>
-              ))}
-            </ul>
-            <div className="pt-2">
-              <GoldButton href="/contact" onClick={() => setActivePillarId(null)}>
-                Échanger sur ce domaine
-              </GoldButton>
+      {/* TECHNOLOGIES */}
+      <section className="relative border-y border-white/[0.06] bg-[#030B1E] py-16 md:py-24">
+        <div className="mx-auto max-w-[1240px] px-6 md:px-10">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <p className="mono-label text-[#F2B544]">Écosystème technologique</p>
+              <SplitText
+                as="h2"
+                text={technologies.label}
+                highlightWords={["pratiquons"]}
+                className="mt-3 display-section font-bold text-white"
+              />
+              <p className="mt-4 text-[14.5px] leading-relaxed text-[#B9C5E3]">
+                Nous choisissons les technologies pour leur robustesse et leur pertinence, pas pour
+                remplir un catalogue. Les environnements que nous ne maîtrisons pas sont signalés
+                honnêtement.
+              </p>
             </div>
+            <Link
+              href="/etudes-conseils"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-[#FFD879] transition-colors hover:text-white"
+            >
+              Lire nos guides pratiques
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {techItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.logo.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F2B544]/35 hover:bg-white/[0.05]"
+              >
+                <span className="flex h-12 items-center justify-center">
+                  <Image
+                    src={item.logo.src}
+                    alt=""
+                    width={item.logo.width}
+                    height={item.logo.height}
+                    unoptimized
+                    className="h-9 w-auto max-w-[110px] object-contain"
+                  />
+                </span>
+                <span>
+                  <span className="block text-[12.5px] font-medium text-white">{item.label}</span>
+                  <span
+                    className={`mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${
+                      item.practiced
+                        ? "border-[#25B26B]/45 bg-[#25B26B]/10 text-[#8FF0C0]"
+                        : "border-white/12 bg-white/[0.03] text-[#B9C5E3]"
+                    }`}
+                  >
+                    {item.practiced ? "Pratiqué régulièrement" : "Pratiqué ou intégré"}
+                  </span>
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD879]" aria-hidden="true" />
+            <p className="text-[11.5px] leading-relaxed text-[#B9C5E3]/75">
+              {technologies.disclaimer} Les logos et marques appartiennent à leurs propriétaires
+              respectifs.
+            </p>
           </div>
         </div>
-      )}
+      </section>
 
-      {/* TECHNOLOGIES REFERENCE BAND (ref-04 662-738px) */}
-      {FEATURE_FLAGS.SHOW_PARTNER_LOGOS && (
-        <section
-          aria-label="Technologies de référence"
-          className="py-2.5 bg-[#030D1F] border-y border-[#D6A849]/30"
-        >
-          <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-wrap items-center justify-between gap-4">
-            <div className="text-[13px] font-semibold text-[#F2B544] leading-tight pr-4 border-r border-white/15">
-              Nos technologies
-              <br />
-              de référence
-            </div>
-
+      {/* POURQUOI AGDAL IT */}
+      <section className="relative bg-[#020817] py-16 md:py-24">
+        <div className="mx-auto max-w-[1240px] px-6 md:px-10">
+          <div className="card-bento relative overflow-hidden p-7 md:p-10">
             <div
-              className="flex flex-wrap items-center justify-center gap-6 md:gap-8 flex-1"
-              title={technologies.disclaimer}
-            >
-              {technologies.items.map((tech) => (
-                <TechBrandLogo key={tech} name={tech} />
-              ))}
-            </div>
-
-            <div
-              title={technologies.disclaimer}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#F2B544]/40 bg-[#081528]/80 text-xs text-white/90"
-            >
-              <CheckCircle2 className="w-4 h-4 text-[#F2B544]" />
-              <span>{technologies.badge}</span>
-            </div>
-          </div>
-          <p className="max-w-[1440px] mx-auto px-6 md:px-12 mt-1.5 text-[10.5px] text-[#B9C5E3]/65 text-center md:text-right">
-            {technologies.disclaimer}
-          </p>
-        </section>
-      )}
-
-      {/* WHY CHOOSE AGDAL IT (ref-04 738-941px) */}
-      <section className="relative overflow-hidden bg-[#000814] py-4 md:py-0">
-        <ZelligeCorner position="bottom-right" className="opacity-55" />
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
-          <div className="lg:col-span-4 relative h-[175px] md:h-[188px] overflow-hidden lg:rounded-r-[160px] border-r-2 border-y border-[#F2B544]/55">
-            <Image
-              src="/assets/building-night.jpg"
-              alt="Siège AGDAL IT"
-              fill
-              className="object-cover"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(242,181,68,0.10),transparent_48%),radial-gradient(circle_at_0%_100%,rgba(47,128,255,0.12),transparent_50%)]"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#000814]/40 to-[#000814]/25" />
-          </div>
-
-          <div className="lg:col-span-4 px-6 lg:px-2 py-4 space-y-2.5">
-            <Eyebrow withRule={false}>{whyUs.eyebrow}</Eyebrow>
-            <h2 className="text-2xl md:text-[28px] font-bold text-white leading-[1.15]">
-              {whyUs.titleBefore}
-              <span className="gold-text">{whyUs.titleHighlight}</span>
-            </h2>
-            <p className="text-[13px] text-[#B9C5E3] leading-relaxed">
-              {whyUs.description}
-            </p>
-          </div>
-
-          <div className="lg:col-span-4 px-6 lg:pr-12 pb-8 lg:pb-0 flex flex-col items-start lg:items-end gap-5 relative z-10">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full sm:divide-x sm:divide-[#F2B544]/25">
-              <div className="text-center space-y-1 sm:px-2">
-                <Rocket className="w-6 h-6 text-[#F2B544] mx-auto" />
-                <div className="tabular-nums text-base font-bold text-white">{whyUs.stats[0].value}</div>
-                <div className="text-[11px] text-[#B9C5E3]">{whyUs.stats[0].label}</div>
+            <div className="relative grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+              <div>
+                <p className="mono-label text-[#F2B544]">{whyUs.eyebrow}</p>
+                <SplitText
+                  as="h2"
+                  text="Une approche globale, un partenaire de confiance."
+                  highlightWords={["confiance."]}
+                  className="mt-3 display-section font-bold text-white"
+                />
+                <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#B9C5E3]">
+                  {whyUs.description}
+                </p>
+                <div className="mt-7">
+                  <GoldButton href="/contact">{whyUs.cta}</GoldButton>
+                </div>
               </div>
-              <div className="text-center space-y-1 sm:px-2">
-                <Handshake className="w-6 h-6 text-[#F2B544] mx-auto" />
-                <div className="tabular-nums text-base font-bold text-white">{whyUs.stats[1].value}</div>
-                <div className="text-[11px] text-[#B9C5E3]">{whyUs.stats[1].label}</div>
-              </div>
-              <div className="text-center space-y-1 sm:px-2">
-                <MapPin className="w-6 h-6 text-[#F2B544] mx-auto" />
-                <div className="tabular-nums text-base font-bold text-white">{whyUs.stats[2].value}</div>
-                <div className="text-[11px] text-[#B9C5E3]">{whyUs.stats[2].label}</div>
-              </div>
-              <div className="text-center space-y-1 sm:px-2">
-                <Star className="w-6 h-6 text-[#F2B544] mx-auto" />
-                <div className="tabular-nums text-base font-bold text-white">{whyUs.stats[3].value}</div>
-                <div className="text-[11px] text-[#B9C5E3]">{whyUs.stats[3].label}</div>
+              <div className="grid grid-cols-2 gap-3">
+                {WHY_STATS.map((stat) => {
+                  const StatIcon = stat.icon;
+                  return (
+                    <div
+                      key={stat.label}
+                      className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                    >
+                      <StatIcon className="h-5 w-5 text-[#FFD879]" aria-hidden="true" />
+                      <p className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white tabular-nums">
+                        {stat.value}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#B9C5E3]">{stat.label}</p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
-            <GoldButton href="/contact">{whyUs.cta}</GoldButton>
           </div>
         </div>
       </section>

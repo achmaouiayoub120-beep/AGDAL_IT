@@ -4,7 +4,7 @@ import { Eyebrow } from "@/components/ui/Primitives";
 import { SITE_CONFIG } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Mentions légales — AGDAL IT",
+  title: "Mentions légales",
   description: "Informations légales, sources statistiques et mentions relatives aux marques citées sur le site AGDAL IT.",
 };
 
@@ -23,7 +23,10 @@ export default function MentionsLegalesPage() {
                 <strong>AGDAL IT</strong> — Projet entrepreneurial en cours de structuration juridique (forme SARL envisagée), porté par l&apos;équipe fondatrice (EST Sidi Bennour, Université Chouaïb Doukkali, El Jadida, Maroc).
               </p>
               <p className="mt-1">
-                Contact indicatif : {SITE_CONFIG.contact.email} · {SITE_CONFIG.contact.phone}
+                Contact indicatif : {SITE_CONFIG.contact.email}
+                {SITE_CONFIG.contact.verified.phone
+                  ? ` · ${SITE_CONFIG.contact.phone}`
+                  : " — téléphone à confirmer"}
               </p>
             </div>
 
@@ -39,7 +42,7 @@ export default function MentionsLegalesPage() {
             <div>
               <h2 className="text-base font-semibold text-[#FFD879] mb-1">3. Marques & technologies citées</h2>
               <p>
-                Les noms et marques Microsoft Azure, AWS, VMware, Docker, Linux, Fortinet, Cisco et Palo Alto sont cités à titre purement indicatif pour désigner des environnements techniques maîtrisés ou intégrables. Ils n&apos;impliquent aucun partenariat officiel ni certification éditeur sans mention explicite.
+                Les noms et marques Microsoft Azure, AWS, VMware, Docker, Linux, Fortinet, Cisco et Palo Alto sont cités à titre purement indicatif pour désigner des environnements techniques pratiqués ou intégrables. À ce stade, AGDAL IT pratique principalement Linux, VMware et Docker. Ces mentions n&apos;impliquent aucun partenariat officiel ni certification éditeur sans mention explicite.
               </p>
             </div>
 

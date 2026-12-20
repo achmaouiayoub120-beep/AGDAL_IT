@@ -3,7 +3,7 @@ import { requirePortalContext } from "@/lib/portal-server";
 import { SettingsClient } from "@/components/portal/SettingsClient";
 
 export const metadata: Metadata = {
-  title: "Paramètres — Espace Client AGDAL IT",
+  title: "Paramètres — Espace client",
 };
 
 export default async function ParametresPage() {

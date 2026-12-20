@@ -1,16 +1,57 @@
 # Contenus à valider avant mise en ligne (`CONTENT-FLAGS`)
 
-Ce document recense tous les éléments repris fidèlement depuis les 8 maquettes visuelles qui nécessitent une validation juridique, commerciale ou factuelle avant la mise en production publique (repérés par `// TODO(legal)` dans [site.ts](file:///c:/Users/ayoub/OneDrive/Bureau/entreprenaria/src/content/site.ts)).
+> Mis à jour le 19 décembre 2026 après l'étape 1 du chantier V2 (corrections de vérité et de contenu).
 
-| Élément affiché (fidèle à la maquette) | Pages concernées | Point d'attention (Business Plan 2026–2027) | Action recommandée avant prod |
-|---|---|---|---|
-| **« +5 ans d'expertise » / « 5+ Années d'expérience »** | `/a-propos`, `/expertises` | Le Business Plan présente un lancement prévu en 2026–2027. | Remplacer par une mention vérifiable (ex. formation & projets académiques/stages) ou documenter l'expérience cumulée de l'équipe. |
-| **« Support 24/7 » / « Support réactif 24/7 »** | `/expertises`, `/etudes-conseils`, `/espace-client/login`, `/espace-client` | Le Business Plan s'interdit toute promesse de SOC 24/7 permanent au démarrage (délais visés : 4h ouvrées Essentiel, 1h Premium). | Aligner le libellé sur les plages ouvrées contractuelles ou activer une astreinte dédiée avant mise en prod. |
-| **« 100% Conformité & Sécurité » / « 100% Engagement Qualité » / « Performance garantie »** | `/`, `/a-propos`, `/solutions`, `/expertises`, `/espace-client` | Le Business Plan interdit toute promesse de « sécurité absolue » ou à 100 %. | Conserver pour le rendu fidèle avec infobulle explicative et préciser dans les CGU/Mentions légales qu'il s'agit d'un engagement de moyens. |
-| **« Audit & Pentest » / « Tests d'intrusion »** | `/solutions`, `/expertises` | BabScan est un diagnostic non intrusif ; tout test d'intrusion exige une autorisation écrite explicite du client. | Mentionner systématiquement « sur périmètre autorisé par écrit » dans les contrats et fiches détaillées. |
-| **Logos Microsoft Azure, AWS, VMware, Docker, Linux, Fortinet, Cisco, Palo Alto** | `/expertises` | Ne constituent pas des partenariats ou certifications officielles d'AGDAL IT. | Drapeau `FEATURE_FLAGS.SHOW_PARTNER_LOGOS` + mention « Marques citées à titre indicatif » affichée sous le bandeau. |
-| **« Conseils certifiés et fiables » / « Leader de la confiance numérique au Maroc »** | `/etudes-conseils`, `/a-propos` | Revendications d'ambition / de positionnement à étayer (pas de certification ISO ni PASSI détenue à ce stade). | Reformuler en vision/objectif ou obtenir les certifications visées avant lancement. |
-| **Chiffres : `380K+`, `144M$`, `160+ Projets annuels (2031)`** | `/`, `/solutions` | `380K+` = personnes morales actives OMTPME 2024 ; `144M$` = estimation presse 2025 ; `160+` = objectif prévisionnel 2031 (H16–H18), pas un réalisé. | Infobulles interactives ajoutées sur chaque compteur (`tooltip`) + source détaillée dans `/mentions-legales`. |
-| **Téléphone `+212 6 12 34 56 78`, Email `contact@agdal-it.ma`, Adresse EST Sidi Bennour / El Jadida** | `/contact`, `/espace-client` | Coordonnées de maquette ; l'EST Sidi Bennour est située à Sidi Bennour (province d'El Jadida). | Confirmer le numéro professionnel, l'adresse de domiciliation SARL et le point GPS exact avant lancement. |
-| **Portraits et titres de poste de l'équipe** | `/a-propos` | Les 6 membres figurent à égalité dans le Business Plan ; l'affectation des fonctions reste une décision collective à valider, et le consentement photo doit être recueilli. | Confirmer les fonctions finales, liens LinkedIn/GitHub réels et autorisations de diffusion des portraits. |
-| **Typos normalisées** | Navigation globale | Maquette Accueil : « Notre Expertise » / « Études & Conseil » → normalisés en **« Expertises »** et **« Études & Conseils »** sur tout le site. | Validé selon §4 du cahier des charges. |
+## 1. Éléments corrigés à l'étape 1
+
+| Élément initial | Correction appliquée | Statut |
+|---|---|---|
+| « Support 24/7 » / « Support réactif 24/7 » | Remplacé par « Support à délais contractuels : 4 h ouvrées (Essentiel), 1 h (Premium) » | Corrigé |
+| « Performance garantie » | Remplacé par « Performance mesurée, preuve chaque mois » | Corrigé |
+| « 100% Engagement Qualité » | Remplacé par « Engagement de moyens et de délais » | Corrigé |
+| « 100% Conformité & Sécurité » (dashboard) | Remplacé par « Indice de résilience 72/100 » (donnée de démonstration) | Corrigé |
+| « +5 ans d'expertise » / « 5+ Années d'expérience » | Remplacé par les repères « 6 associés · 4 offres · 1 contrat unique » | Corrigé |
+| « Audit & Pentest » / « Tests d'intrusion » | Aligné : scan non intrusif ; tests d'intrusion uniquement sur autorisation écrite et périmètre défini | Corrigé |
+| « Conseils certifiés et fiables » | Remplacé par « Conseils sourcés et vérifiables » | Corrigé |
+| « Fondée par une équipe d'experts » | Remplacé par « Fondée par six étudiants en Cybersécurité et Technologies Cloud (EST Sidi Bennour) » | Corrigé |
+| « Leader de la confiance numérique au Maroc » | Remplacé par « Notre ambition : devenir la référence de la cyber-infrastructure de proximité pour les PME marocaines » | Corrigé |
+| « Développeur Senior » | Remplacé par « Développement & Intégration » | Corrigé |
+| 8 logos « technologies maîtrisées » | Seules les technologies `practiced: true` sont affichées : Linux, VMware, Docker | Corrigé |
+| Téléphone et réseaux sociaux de maquette | Masqués par défaut via `contact.verified.phone = false` et `contact.verified.social = false` | Corrigé |
+| Marqueur carte sur El Jadida | Repositionné sur Sidi Bennour, province d'El Jadida — libellé « à confirmer » | Corrigé |
+| Espace Client démo non signalé | Bandeau permanent « Environnement de démonstration — données fictives » | Corrigé |
+| Description d'article tronquée par `...` | Excerpts complètes, sans suspension | Corrigé |
+| Article « 10 bonnes pratiques » n'en listait que 3 | Les 10 pratiques sont désormais listées | Corrigé |
+| Modèle matériel + installation absent | BabInfra enrichi : packs Sour/Borj/Qasr Infra, AGDAL Lab, commande ferme, acompte 50 %, recette signée | Corrigé |
+| Tarifs AGDAL Care incomplets | Formules Essentiel 1 200 / Pro 2 500 / Premium 5 000 DH/mois ajoutées | Corrigé |
+
+## 2. Éléments encore à confirmer par l'équipe
+
+| Élément | Drapeau / emplacement | Action attendue |
+|---|---|---|
+| Téléphone professionnel | `SITE_CONFIG.contact.verified.phone` (`src/content/site.ts`) | Confirmer le numéro puis passer le drapeau à `true` |
+| Réseaux sociaux réels (LinkedIn, GitHub, YouTube, X) | `SITE_CONFIG.contact.verified.social` + `SITE_CONFIG.social` | Renseigner les URL réelles puis passer le drapeau à `true` |
+| Adresse postale et point GPS exacts | `SITE_CONFIG.contact.addressLines` / `coordinates` | Confirmer l'adresse de domiciliation et le point GPS |
+| Email de contact | `SITE_CONFIG.contact.verified.email` | Confirmer la boîte `contact@agdal-it.ma` |
+| Photos réelles de l'équipe | `/public/assets/team-01.jpg` à `team-06.jpg` | Remplacer par des portraits réels, cadrage uniforme, avec consentement |
+| Liens LinkedIn/GitHub des membres | `ABOUT_CONTENT.teamSection.members` | Ajouter uniquement les profils existants |
+| Fonctions définitives des 6 membres | `ABOUT_CONTENT.teamSection.members` | Valider collectivement les intitulés |
+| Statuts du Trust Center | Page `/trust-center` à créer (étape 4) | Mettre à jour les pastilles `En place` / `En cours` / `Planifié` |
+| URL vidéo de présentation | `SITE_CONFIG.videoUrl` | Fournir le fichier ou l'URL définitive |
+| PDF du Business Plan | `public/docs/AGDAL_IT_Business_Plan.pdf` (étape 4) | Déposer la version validée pour `/dossier` |
+| Sources externes et chiffres | `/content/sources.ts` (étape 4) | Vérifier les liens S1–S22 avant publication |
+| Validation juridique loi 09-08 / CNDP | Pages légales | Faire relire les mentions et la politique de confidentialité |
+| Tarifs AGDAL Care et packs BabInfra | `src/content/v2.ts` (`CARE_TIERS`, `INFRA_PACKS`, `ACADEMY_OFFER`) | Confirmer les montants HT, le contenu exact des formules et les SLA avant signature commerciale |
+| Contenu AGDAL Academy | `ACADEMY_OFFER` | Valider les formats, durées et le lancement N+2 (objectif) |
+| Références S1, S2, S12, S15, S16 | `src/content/sources.ts` (`verified: false`) | Retrouver les URL primaires ou retirer la mention ; la page `/sources` les affiche déjà comme « À confirmer » |
+| Slogan et chiffres du Trust Center | `TRUST_ITEMS` | Mettre à jour les statuts « En cours » / « Planifié » au fur et à mesure |
+| Business Plan PDF public | `public/docs/AGDAL_IT_Business_Plan.pdf` | Vérifier qu'aucune donnée personnelle ou financière sensible ne doit être retirée avant diffusion publique |
+| Mode jury (`/presentation`) | `PRESENTATION_SLIDES` | Relire le script oral, notamment les formulations « objectif » et l'absence de certification |
+
+## 3. Règles de rédaction à respecter pour la suite
+
+- Aucune promesse absolue : « sécurité à 100 % », « zéro incident », « 24/7 », « certifié » sans certificat, « partenaire officiel » sans accord, « leader », « n°1 » sont interdits.
+- Les projections sont étiquetées « objectif » ; les estimations de presse « ordre de grandeur ».
+- Tout chiffre affiché porte une source cliquable ou une infobulle.
+- Aucun usage de données issues d'une fuite (cas CNSS) n'est autorisé.
+- Un test d'intrusion n'est jamais présenté sans la mention « autorisation écrite et périmètre défini ».

@@ -140,7 +140,8 @@ export function PortalShell({
               <span>Besoin d&apos;aide ?</span>
             </div>
             <p className="text-[11px] text-[#B9C5E3] leading-relaxed">
-              Notre équipe est disponible 24/7 pour vous assister.
+              Notre équipe répond selon les délais contractuels de votre formule
+              (4 h ouvrées Essentiel, 1 h Premium).
             </p>
             <Link
               href="/espace-client/support"
@@ -223,8 +224,9 @@ export function PortalShell({
               <span className="sm:hidden">Site</span>
             </Link>
 
-            <span className="hidden xl:inline-flex items-center px-2.5 py-1 rounded-full bg-[#168BFF]/15 border border-[#168BFF]/40 text-[10.5px] text-[#5BB8FF]">
-              Environnement de démonstration
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#168BFF]/15 border border-[#168BFF]/40 text-[10.5px] text-[#5BB8FF] whitespace-nowrap">
+              <span className="hidden md:inline">Environnement de démonstration — données fictives</span>
+              <span className="md:hidden">Démo — données fictives</span>
             </span>
 
             {/* Notifications */}

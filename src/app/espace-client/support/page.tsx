@@ -6,7 +6,7 @@ import { requirePortalContext } from "@/lib/portal-server";
 import { SITE_CONFIG } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Support — Espace Client AGDAL IT",
+  title: "Support — Espace client",
 };
 
 export default async function SupportPage() {

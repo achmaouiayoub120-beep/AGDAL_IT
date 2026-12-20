@@ -5,39 +5,64 @@ import { SITE_CONFIG } from "@/content/site";
 
 export function Footer() {
   return (
-    <footer className="bg-[#010714] border-t border-[#D6A849]/20 text-[#B9C5E3]">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="relative overflow-hidden border-t border-[#D6A849]/20 bg-[#010714] text-[#B9C5E3]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F2B544]/70 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-64 left-1/2 h-[24rem] w-[110vw] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,154,60,0.10),transparent_58%)]"
+      />
+      <div className="relative max-w-[1440px] mx-auto px-6 md:px-10 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
         <div className="space-y-3">
           <BrandLogo size="sm" />
           <p className="text-xs leading-relaxed text-[#B9C5E3]/80 max-w-xs">
-            Partenaire informatique de proximité pour les PME marocaines : diagnostic non intrusif, intégration cloud & infrastructure, suivi et formation.
+            Interlocuteur informatique de proximité pour les PME marocaines : diagnostic non intrusif, intégration cloud & infrastructure, suivi et formation.
           </p>
         </div>
 
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wider text-[#F2B544] mb-3">
-            Navigation
+            Solutions
           </h3>
           <ul className="space-y-2 text-xs">
-            <li><Link href="/" className="hover:text-white transition-colors">Accueil</Link></li>
-            <li><Link href="/a-propos" className="hover:text-white transition-colors">À propos</Link></li>
-            <li><Link href="/solutions" className="hover:text-white transition-colors">Nos Solutions</Link></li>
+            <li><Link href="/solutions" className="hover:text-white transition-colors">Nos solutions</Link></li>
+            <li><Link href="/solutions/babscan" className="hover:text-white transition-colors">BabScan — Diagnostic</Link></li>
+            <li><Link href="/solutions/babinfra" className="hover:text-white transition-colors">BabInfra — Cloud & Infra</Link></li>
+            <li><Link href="/solutions/agdal-care" className="hover:text-white transition-colors">AGDAL Care — Support</Link></li>
+            <li><Link href="/solutions/agdal-academy" className="hover:text-white transition-colors">AGDAL Academy — Formation</Link></li>
+            <li><Link href="/tarifs" className="hover:text-white transition-colors">Tarifs & engagements</Link></li>
+            <li><Link href="/methode" className="hover:text-white transition-colors">Notre méthode</Link></li>
             <li><Link href="/expertises" className="hover:text-white transition-colors">Expertises</Link></li>
-            <li><Link href="/etudes-conseils" className="hover:text-white transition-colors">Études & Conseils</Link></li>
-            <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
           </ul>
         </div>
 
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wider text-[#F2B544] mb-3">
-            Solutions & Portail
+            Marché & preuves
           </h3>
           <ul className="space-y-2 text-xs">
-            <li><Link href="/solutions/babscan" className="hover:text-white transition-colors">BabScan — Diagnostic</Link></li>
-            <li><Link href="/solutions/babinfra" className="hover:text-white transition-colors">BabInfra — Cloud & Infra</Link></li>
-            <li><Link href="/solutions/agdal-care" className="hover:text-white transition-colors">AGDAL Care — Support</Link></li>
-            <li><Link href="/solutions/agdal-academy" className="hover:text-white transition-colors">AGDAL Academy — Formation</Link></li>
-            <li><Link href="/espace-client/login" className="text-[#FFD879] hover:underline">Espace Client</Link></li>
+            <li><Link href="/marche" className="hover:text-white transition-colors">Marché & opportunité</Link></li>
+            <li><Link href="/feuille-de-route" className="hover:text-white transition-colors">Feuille de route</Link></li>
+            <li><Link href="/dossier" className="hover:text-white transition-colors">Dossier & Business Plan</Link></li>
+            <li><Link href="/trust-center" className="hover:text-white transition-colors">Trust Center</Link></li>
+            <li><Link href="/presentation" className="text-[#FFD879] hover:underline">Mode jury — Présentation</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#F2B544] mb-3">
+            Ressources & portail
+          </h3>
+          <ul className="space-y-2 text-xs">
+            <li><Link href="/etudes-conseils" className="hover:text-white transition-colors">Études & Conseils</Link></li>
+            <li><Link href="/demo" className="hover:text-white transition-colors">Simulateur de résilience</Link></li>
+            <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
+            <li><Link href="/sources" className="hover:text-white transition-colors">Sources & références</Link></li>
+            <li><Link href="/a-propos" className="hover:text-white transition-colors">À propos</Link></li>
+            <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
+            <li><Link href="/espace-client/login" className="text-[#FFD879] hover:underline">Espace Client (démo)</Link></li>
           </ul>
         </div>
 
@@ -50,18 +75,22 @@ export function Footer() {
               <MapPin className="w-3.5 h-3.5 text-[#F2B544] shrink-0 mt-0.5" />
               <span>{SITE_CONFIG.contact.addressLines.join(", ")}</span>
             </li>
-            <li className="flex items-center gap-2">
-              <Phone className="w-3.5 h-3.5 text-[#F2B544] shrink-0" />
-              <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, "")}`} className="hover:text-white">
-                {SITE_CONFIG.contact.phone}
-              </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <Mail className="w-3.5 h-3.5 text-[#F2B544] shrink-0" />
-              <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-white">
-                {SITE_CONFIG.contact.email}
-              </a>
-            </li>
+            {SITE_CONFIG.contact.verified.phone && (
+              <li className="flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 text-[#F2B544] shrink-0" />
+                <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, "")}`} className="hover:text-white">
+                  {SITE_CONFIG.contact.phone}
+                </a>
+              </li>
+            )}
+            {SITE_CONFIG.contact.verified.email && (
+              <li className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-[#F2B544] shrink-0" />
+                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-white">
+                  {SITE_CONFIG.contact.email}
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>

@@ -17,7 +17,13 @@ import {
 } from "lucide-react";
 import { contactSchema, type ContactFormValues } from "@/lib/validation/schemas";
 
-export function ContactForm({ defaultSolution }: { defaultSolution?: string }) {
+export function ContactForm({
+  defaultSolution,
+  defaultMessage,
+}: {
+  defaultSolution?: string;
+  defaultMessage?: string;
+}) {
   const [submitState, setSubmitState] = useState<"idle" | "loading" | "success" | "error">(
     "idle"
   );
@@ -41,6 +47,7 @@ export function ContactForm({ defaultSolution }: { defaultSolution?: string }) {
       solution: initialSol,
       budget: "",
       website: "",
+      message: defaultMessage ?? "",
     },
   });
 
@@ -61,7 +68,7 @@ export function ContactForm({ defaultSolution }: { defaultSolution?: string }) {
       }
       setSubmitState("success");
       setServerMsg(json.message || "Merci, nous vous répondons sous 24h.");
-      reset({ solution: initialSol, budget: "", website: "" });
+      reset({ solution: initialSol, budget: "", website: "", message: defaultMessage ?? "" });
     } catch {
       setSubmitState("error");
       setServerMsg("Erreur de connexion au serveur. Veuillez réessayer.");

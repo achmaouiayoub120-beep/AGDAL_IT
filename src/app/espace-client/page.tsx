@@ -5,7 +5,7 @@ import { portalRepository } from "@/lib/repositories/portal-repo";
 import { DashboardClient } from "@/components/portal/DashboardClient";
 
 export const metadata: Metadata = {
-  title: "Tableau de bord — Espace Client AGDAL IT",
+  title: "Tableau de bord — Espace client",
 };
 
 export default async function ClientDashboardPage() {

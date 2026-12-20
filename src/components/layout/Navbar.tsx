@@ -27,6 +27,17 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setDropdownState(null);
+        setMobileOpenPath(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(href + "/");
@@ -45,7 +56,7 @@ export function Navbar() {
         <BrandLogo size="md" />
 
         {/* Desktop Navigation */}
-        <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Navigation principale" className="hidden xl:flex items-center gap-4 2xl:gap-6">
           {SITE_CONFIG.nav.map((item) => {
             const active = isActive(item.href);
             const hasDropdown = Boolean(item.dropdown?.length);
@@ -56,7 +67,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative py-2 text-[15px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] rounded-md px-1",
+                    "relative py-2 text-[13.5px] 2xl:text-[14.5px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] rounded-md px-1",
                     active ? "text-[#F2B544]" : "text-white/90 hover:text-[#FFD879]"
                   )}
                 >
@@ -77,12 +88,18 @@ export function Navbar() {
                 className="relative"
                 onMouseEnter={() => setDropdownState({ path: pathname, label: item.label })}
                 onMouseLeave={() => setDropdownState(null)}
+                onFocus={() => setDropdownState({ path: pathname, label: item.label })}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                    setDropdownState(null);
+                  }
+                }}
               >
                 <Link
                   href={item.href}
                   aria-expanded={openDropdown === item.label}
                   className={cn(
-                    "relative py-2 inline-flex items-center gap-1.5 text-[15px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] rounded-md px-1",
+                    "relative py-2 inline-flex items-center gap-1.5 text-[13.5px] 2xl:text-[14.5px] font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] rounded-md px-1",
                     active ? "text-[#F2B544]" : "text-white/90 hover:text-[#FFD879]"
                   )}
                 >
@@ -127,7 +144,14 @@ export function Navbar() {
         </nav>
 
         {/* Right CTA + Animated Burger Toggle */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <Link
+            href="/presentation"
+            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-medium text-white/85 hover:text-[#FFD879] transition-colors duration-300 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] whitespace-nowrap"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FFD879] animate-pulse" aria-hidden="true" />
+            Mode Jury
+          </Link>
           <Link
             href="/espace-client/login"
             className="hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#F2B544]/75 bg-[#071529]/75 text-white text-[14px] font-medium hover:bg-[#F2B544]/14 hover:border-[#FFD879] active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_0_22px_rgba(242,181,68,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] group whitespace-nowrap"
@@ -144,7 +168,7 @@ export function Navbar() {
             aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpenPath((prev) => (prev === pathname ? null : pathname))}
-            className="lg:hidden w-11 h-11 rounded-xl border border-[#F2B544]/45 bg-[#081528]/85 flex flex-col items-center justify-center gap-1.5 text-white cursor-pointer active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879]"
+            className="xl:hidden w-11 h-11 rounded-xl border border-[#F2B544]/45 bg-[#081528]/85 flex flex-col items-center justify-center gap-1.5 text-white cursor-pointer active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879]"
           >
             <span
               className={cn(
@@ -170,7 +194,7 @@ export function Navbar() {
 
       {/* Mobile Fullscreen Drawer with staggered entrance */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[84px] bottom-0 bg-[#020B1D]/96 backdrop-blur-2xl border-t border-[#D6A849]/25 overflow-y-auto px-6 py-6 z-40">
+        <div className="xl:hidden fixed inset-x-0 top-[84px] md:top-[92px] bottom-0 bg-[#020B1D]/96 backdrop-blur-2xl border-t border-[#D6A849]/25 overflow-y-auto px-6 py-6 z-40">
           <nav className="flex flex-col gap-3">
             {SITE_CONFIG.nav.map((item, index) => (
               <div
@@ -205,11 +229,18 @@ export function Navbar() {
               </div>
             ))}
             <Link
+              href="/presentation"
+              className="mt-3 py-2.5 px-5 text-center inline-flex items-center justify-center gap-2 rounded-full border border-[#F2B544]/55 text-sm font-medium text-[#FFD879]"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFD879]" aria-hidden="true" />
+              Mode Jury — Présentation
+            </Link>
+            <Link
               href="/espace-client/login"
               style={{
                 animation: "mobileNavEnter 450ms cubic-bezier(0.22,1,0.36,1) 360ms both",
               }}
-              className="btn-gold mt-4 py-3.5 px-6 text-center inline-flex items-center justify-center gap-2"
+              className="btn-gold mt-2 py-3.5 px-6 text-center inline-flex items-center justify-center gap-2"
             >
               <span>Espace Client</span>
               <ArrowRight className="w-4 h-4" />

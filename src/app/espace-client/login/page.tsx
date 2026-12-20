@@ -369,12 +369,12 @@ export default function ClientLoginPage() {
         <div className="flex flex-wrap items-center gap-5">
           <span className="inline-flex items-center gap-2">
             <MapPin className="w-4 h-4 text-[#F2B544]" />
-            El Jadida, Maroc
+            El Jadida / Sidi Bennour, Maroc
           </span>
           <span className="text-white/25">|</span>
           <span className="inline-flex items-center gap-2">
             <Headphones className="w-4 h-4 text-[#F2B544]" />
-            Support 24/7
+            Support à délais contractuels (4 h / 1 h)
           </span>
           <span className="text-white/25">|</span>
           <span className="inline-flex items-center gap-2">

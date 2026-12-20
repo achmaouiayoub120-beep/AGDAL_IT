@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { Eyebrow } from "@/components/ui/Primitives";
 
 export const metadata: Metadata = {
-  title: "Conditions d'utilisation — AGDAL IT",
+  title: "Conditions d'utilisation",
   description: "Conditions d'utilisation du site et de l'espace client de démonstration AGDAL IT.",
 };
 

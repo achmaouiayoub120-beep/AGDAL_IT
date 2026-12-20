@@ -5,7 +5,7 @@ import { AnalyticsChart } from "@/components/portal/AnalyticsChart";
 import { requirePortalContext } from "@/lib/portal-server";
 
 export const metadata: Metadata = {
-  title: "Rapports & Analyses — Espace Client AGDAL IT",
+  title: "Rapports & analyses — Espace client",
 };
 
 export default async function RapportsPage() {

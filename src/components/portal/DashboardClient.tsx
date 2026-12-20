@@ -186,7 +186,7 @@ export function DashboardClient({
         </div>
 
         <div
-          title="Indicateur de suivi du périmètre contractuel (environnement de démonstration)."
+          title="Indice de résilience sur 100 (donnée de démonstration)."
           className="glass-card glass-card-interactive p-4 flex items-center justify-between"
         >
           <div className="flex items-center gap-3.5">
@@ -194,11 +194,11 @@ export function DashboardClient({
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <div className="tabular-nums text-2xl font-bold text-white">100%</div>
-              <div className="text-xs text-[#B9C5E3]">Conformité &amp; Sécurité</div>
+              <div className="tabular-nums text-2xl font-bold text-white">72<span className="text-sm font-semibold text-[#B9C5E3]">/100</span></div>
+              <div className="text-xs text-[#B9C5E3]">Indice de résilience</div>
             </div>
           </div>
-          <CheckCircle2 className="w-5 h-5 text-[#25B26B]" />
+          <CheckCircle2 className="w-5 h-5 text-[#F2B544]" />
         </div>
       </section>
 

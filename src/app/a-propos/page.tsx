@@ -2,307 +2,303 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
+  ArrowRight,
   Building2,
+  Compass,
   Eye,
-  Github,
+  FileCheck2,
+  GraduationCap,
   Handshake,
-  Linkedin,
-  Rocket,
   ShieldCheck,
   Sparkles,
   Target,
+  Users,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
-import {
-  Eyebrow,
-  GoldButton,
-  OutlineGoldButton,
-  PlayVideoButton,
-  SkylineDivider,
-  StatItem,
-  ZelligeCorner,
-} from "@/components/ui/Primitives";
+import { PageHero } from "@/components/ui/PageHero";
+import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
 import { MotionReveal } from "@/components/sections/MotionReveal";
+import { SplitText } from "@/components/motion/SplitText";
+import { SourceLink } from "@/components/ui/SourceLink";
 import { ABOUT_CONTENT } from "@/content/site";
+import { MARKET_FACTS } from "@/content/v2";
 
 export const metadata: Metadata = {
-  title: "À propos — AGDAL IT",
+  title: "À propos",
   description:
-    "Découvrez l'histoire, la mission, la vision et les six membres fondateurs d'AGDAL IT au Maroc.",
+    "AGDAL IT : six étudiants de la filière Cybersécurité et Technologies Cloud (EST Sidi Bennour) encadrés par Pr Mehdi GHARRAFI, au service des PME marocaines.",
+  alternates: { canonical: "/a-propos" },
 };
 
+const PRINCIPLES = [
+  {
+    icon: FileCheck2,
+    title: "Périmètre écrit",
+    text: "Chaque intervention commence par un cadrage et une autorisation écrite. Ce qui n'est pas dans le périmètre n'est pas fait.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Preuves documentées",
+    text: "Rapport lisible, recette signée, restauration testée : nous préférons les livrables vérifiables aux grandes promesses.",
+  },
+  {
+    icon: Handshake,
+    title: "Honnêteté technique",
+    text: "Si tout va bien, nous le disons. Si un sujet dépasse notre pratique, nous le signalons et orientons si besoin.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Transmission",
+    text: "Un socle sécurisé ne sert à rien si l'équipe ne sait pas l'utiliser : nous formons et documentons à chaque étape.",
+  },
+];
+
 export default function AboutPage() {
-  const { hero, teamSection, story, bottomBand } = ABOUT_CONTENT;
+  const { story, bottomBand, teamSection } = ABOUT_CONTENT;
+  const companiesFact = MARKET_FACTS.find((fact) => fact.sourceId === "S1");
 
   return (
     <SiteShell>
-      {/* HERO (ref-02 0-440px) */}
-      <section className="relative overflow-hidden pt-[90px] pb-6 bg-[#021328] min-h-[375px] flex items-center">
-        <div className="absolute inset-0">
-          <Image
-            src="/assets/building-night.jpg"
-            alt="Siège moderne AGDAL IT de nuit"
-            fill
-            priority
-            className="object-cover object-right brightness-110 contrast-105"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, #021328 0%, #021328 34%, rgba(2,19,40,0.48) 52%, rgba(2,19,40,0) 76%)",
-            }}
-          />
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#000814] to-transparent" />
-        </div>
+      <PageHero
+        eyebrow="À propos"
+        title="Six associés, une même exigence."
+        highlightWords={["exigence."]}
+        description="AGDAL IT est né d'un constat simple : les PME marocaines utilisent des outils numériques critiques sans toujours disposer d'une équipe dédiée pour relier diagnostic, matériel, sauvegardes et suivi. Nous construisons cette continuité, avec méthode et transparence."
+        meta="Projet porté par six étudiants de la filière Cybersécurité et Technologies Cloud (CSTC) de l'EST Sidi Bennour, encadrés par Pr Mehdi GHARRAFI."
+      >
+        <GoldButton href="#equipe">Rencontrer l&apos;équipe</GoldButton>
+        <OutlineGoldButton href="/dossier">Lire le dossier</OutlineGoldButton>
+      </PageHero>
 
-        {/* Gold framing curve */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1672 180"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute bottom-0 inset-x-0 w-full h-24 md:h-32 z-10"
-        >
-          <path
-            d="M0 155 C600 165, 1180 140, 1672 12 L1672 180 L0 180 Z"
-            fill="#000814"
-          />
-          <path
-            d="M0 155 C600 165, 1180 140, 1672 12"
-            fill="none"
-            stroke="#F2B544"
-            strokeOpacity="0.65"
-            strokeWidth="2"
-          />
-        </svg>
-
-        <ZelligeCorner position="top-left" className="opacity-45" />
-        <ZelligeCorner position="bottom-right" className="opacity-65" />
-
-        <div className="relative z-20 max-w-[1440px] mx-auto w-full px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
-          <div className="lg:col-span-7 space-y-4">
-            <div className="border-l-[3px] border-[#F2B544] pl-5 space-y-1.5">
-              <Eyebrow withRule={false}>{hero.eyebrow}</Eyebrow>
-              <h1 className="text-5xl md:text-[74px] font-bold text-white leading-none tracking-[-0.03em]">
-                {hero.titleBefore}
-                <span className="gold-text">{hero.titleHighlight}</span>
-              </h1>
-            </div>
-            <p className="text-xl md:text-[26px] font-semibold text-white leading-snug">
-              {hero.subtitleBefore}
-              <span className="gold-text">{hero.subtitleHighlight}</span>
-            </p>
-            <p className="text-[14.5px] md:text-[16px] text-[#D7E0F1]/90 max-w-xl leading-relaxed">
-              {hero.descriptionParts[0]}
-              <span className="text-[#FFD879] font-medium">
-                {hero.descriptionParts[1]}
-              </span>
-              {hero.descriptionParts[2]}
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <GoldButton href="#histoire">{hero.primaryCta}</GoldButton>
-              <PlayVideoButton
-                label={hero.videoCta}
-                title="Notre histoire & notre approche"
+      {/* HISTOIRE & MISSION */}
+      <section className="relative bg-[#020817] py-16 md:py-24">
+        <div className="mx-auto max-w-[1240px] px-6 md:px-10">
+          <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
+            <MotionReveal className="relative">
+              <div className="relative overflow-hidden rounded-[30px] border border-white/10 shadow-[0_30px_80px_rgba(0,4,16,0.6)]">
+                <div className="relative aspect-[4/3]">
+                  <Image
+                    src="/assets/building-night.jpg"
+                    alt="Bâtiment de l'EST Sidi Bennour de nuit"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#020817] via-[#020817]/25 to-transparent" />
+                </div>
+                <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#04102A]/80 px-4 py-3 backdrop-blur-md">
+                  <span className="mono-label text-[10px] text-[#FFD879]">EST Sidi Bennour</span>
+                  <span className="text-[11px] text-[#B9C5E3]">Filière CSTC · Promotion 2027</span>
+                </div>
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-10 -left-10 -z-10 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(242,181,68,0.16),transparent_70%)]"
               />
+            </MotionReveal>
+
+            <div>
+              <p className="mono-label text-[#F2B544]">Notre histoire</p>
+              <SplitText
+                as="h2"
+                text="De la salle de cours au terrain."
+                highlightWords={["terrain."]}
+                className="mt-3 display-section font-bold text-white"
+              />
+              <div className="mt-5 space-y-4">
+                {story.paragraphs.map((paragraph, index) => (
+                  <p key={index} className="text-[15px] leading-relaxed text-[#B9C5E3]">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+              <div className="mt-7 grid gap-4 sm:grid-cols-3">
+                {[
+                  { icon: Target, title: bottomBand.mission.title, text: bottomBand.mission.text },
+                  { icon: Eye, title: bottomBand.vision.title, text: bottomBand.vision.text },
+                  { icon: Sparkles, title: bottomBand.values.title, text: bottomBand.values.text },
+                ].map((item) => {
+                  const ItemIcon = item.icon;
+                  return (
+                    <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                      <div className="flex items-center gap-2 text-[#FFD879]">
+                        <ItemIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <h3 className="text-[13px] font-semibold text-white">{item.title}</h3>
+                      </div>
+                      <p className="mt-2 text-[12px] leading-relaxed text-[#B9C5E3]">{item.text}</p>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* TEAM SECTION (ref-02 445-705px) */}
-      <section id="equipe" className="relative py-6 bg-[#000814] overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
-          {/* Left Intro + Skyline */}
-          <div className="xl:col-span-3 space-y-3 relative">
-            <Eyebrow>{teamSection.eyebrow}</Eyebrow>
-            <h2 className="text-2xl md:text-[30px] font-bold text-white leading-[1.14]">
-              {teamSection.titleBefore}
-              <span className="gold-text">{teamSection.titleHighlight}</span>
-            </h2>
-            <p className="text-[13.5px] text-[#B9C5E3] leading-relaxed">
-              {teamSection.description}
-            </p>
-            <div className="pt-1">
-              <OutlineGoldButton href="/contact">
-                {teamSection.cta}
-              </OutlineGoldButton>
+      {/* REPÈRES */}
+      <section aria-label="Repères" className="relative border-y border-white/[0.06] bg-[#030B1E] py-12 md:py-14">
+        <div className="mx-auto max-w-[1240px] px-6 md:px-10">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.08] lg:grid-cols-4">
+            <div className="bg-[#04102A]/95 p-5 md:p-6">
+              <span className="inline-flex items-center gap-2 mono-label text-[9.5px] text-[#F2B544]/80">
+                <Building2 className="h-3.5 w-3.5" aria-hidden="true" /> Marché
+              </span>
+              <p className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white tabular-nums md:text-[30px]">
+                {companiesFact?.value ?? "380 230"}
+              </p>
+              <p className="mt-1.5 text-xs leading-snug text-[#B9C5E3]">
+                entreprises actives au Maroc (2024) <SourceLink id="S1" />
+              </p>
             </div>
-            <SkylineDivider className="mt-4 opacity-70" />
+            <div className="bg-[#04102A]/95 p-5 md:p-6">
+              <span className="inline-flex items-center gap-2 mono-label text-[9.5px] text-[#F2B544]/80">
+                <Users className="h-3.5 w-3.5" aria-hidden="true" /> Équipe
+              </span>
+              <p className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white tabular-nums md:text-[30px]">
+                6
+              </p>
+              <p className="mt-1.5 text-xs leading-snug text-[#B9C5E3]">associés fondateurs</p>
+            </div>
+            <div className="bg-[#04102A]/95 p-5 md:p-6">
+              <span className="inline-flex items-center gap-2 mono-label text-[9.5px] text-[#F2B544]/80">
+                <Compass className="h-3.5 w-3.5" aria-hidden="true" /> Offres
+              </span>
+              <p className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white tabular-nums md:text-[30px]">
+                4
+              </p>
+              <p className="mt-1.5 text-xs leading-snug text-[#B9C5E3]">
+                BabScan · BabInfra · Care · Academy
+              </p>
+            </div>
+            <div className="bg-[#04102A]/95 p-5 md:p-6">
+              <span className="inline-flex items-center gap-2 mono-label text-[9.5px] text-[#F2B544]/80">
+                <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" /> Ancrage
+              </span>
+              <p className="mt-2 text-lg font-semibold leading-tight tracking-[-0.02em] text-white md:text-xl">
+                Sidi Bennour — El Jadida
+              </p>
+              <p className="mt-1.5 text-xs leading-snug text-[#B9C5E3]">
+                Zone de proximité, puis Maroc à distance
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ÉQUIPE */}
+      <section id="equipe" className="relative scroll-mt-24 bg-[#020817] py-16 md:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_500px_at_90%_0%,rgba(47,128,255,0.09),transparent_60%)]"
+        />
+        <div className="relative mx-auto max-w-[1240px] px-6 md:px-10">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="mono-label text-[#F2B544]">L&apos;équipe fondatrice</p>
+              <SplitText
+                as="h2"
+                text="Des profils complémentaires, une méthode commune."
+                highlightWords={["commune."]}
+                className="mt-3 display-section font-bold text-white"
+              />
+              <p className="mt-4 text-[15px] leading-relaxed text-[#B9C5E3]">
+                {teamSection.description}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs leading-relaxed text-[#B9C5E3]">
+              <span className="mono-label block text-[9.5px] text-[#FFD879]">Encadrement</span>
+              <span className="mt-1 block font-medium text-white">Pr Mehdi GHARRAFI</span>
+              <span>EST Sidi Bennour · Filière CSTC</span>
+            </div>
           </div>
 
-          {/* 6 Equal Portrait Cards */}
-          <div className="xl:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
-            {teamSection.members.map((member, idx) => (
-              <MotionReveal key={member.id} delay={idx * 0.04}>
-                <article
-                  title={member.bio}
-                  className="glass-card glass-card-interactive p-3 flex flex-col items-center text-center h-full justify-between"
-                >
-                  <div className="w-full">
-                    <div className="relative w-full aspect-square rounded-xl overflow-hidden border border-[#F2B544]/35 mb-3 bg-[#071426]">
-                      <Image
-                        src={member.photo}
-                        alt={`Portrait de ${member.name}`}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                    <h3 className="text-[14px] font-semibold text-white leading-tight">
-                      {member.name}
-                    </h3>
-                    <p className="text-[11.5px] text-[#B9C5E3] mt-1">
-                      {member.role}
-                    </p>
+          <div className="mt-11 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {teamSection.members.map((member, index) => (
+              <MotionReveal key={member.id} delay={index * 0.04} className="h-full">
+                <article className="group flex h-full flex-col rounded-[24px] border border-white/10 bg-[#061326]/55 p-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#F2B544]/30 hover:bg-[#07172D]/80">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[17px] border border-white/10">
+                    <Image
+                      src={member.photo}
+                      alt={`Portrait de ${member.name}`}
+                      fill
+                      sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 190px"
+                      className="object-cover grayscale transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-hover:grayscale-0"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#04102A]/85 via-transparent to-transparent" />
+                    <span className="absolute bottom-2.5 left-2.5 font-mono text-[9px] tracking-[0.18em] text-white/55">
+                      0{index + 1}
+                    </span>
                   </div>
-
-                  <div className="mt-3 pt-2 border-t border-white/10 w-full flex items-center justify-center gap-3 text-[#B9C5E3]">
-                    {member.linkedin ? (
-                      <Link
-                        href={member.linkedin}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`LinkedIn de ${member.name}`}
-                        className="hover:text-[#FFD879] transition-colors"
-                      >
-                        <Linkedin className="w-4 h-4" />
-                      </Link>
-                    ) : (
-                      <span
-                        title="Profil LinkedIn à associer"
-                        aria-label="Profil LinkedIn non renseigné"
-                        className="opacity-45 cursor-not-allowed"
-                      >
-                        <Linkedin className="w-4 h-4" />
-                      </span>
-                    )}
-                    {member.github ? (
-                      <Link
-                        href={member.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`GitHub de ${member.name}`}
-                        className="hover:text-[#FFD879] transition-colors"
-                      >
-                        <Github className="w-4 h-4" />
-                      </Link>
-                    ) : (
-                      <span
-                        title="Profil GitHub à associer"
-                        aria-label="Profil GitHub non renseigné"
-                        className="opacity-45 cursor-not-allowed"
-                      >
-                        <Github className="w-4 h-4" />
-                      </span>
-                    )}
-                  </div>
+                  <h3 className="mt-3 text-[13.5px] font-semibold leading-tight text-white">
+                    {member.name}
+                  </h3>
+                  <p className="mt-1 text-[10.5px] font-medium leading-snug text-[#FFD879]">
+                    {member.role}
+                  </p>
+                  <p className="mt-2 line-clamp-3 text-[10.5px] leading-relaxed text-[#B9C5E3]/75">
+                    {member.bio}
+                  </p>
                 </article>
               </MotionReveal>
             ))}
           </div>
+          <p className="mt-5 text-[11px] leading-relaxed text-[#B9C5E3]/60">
+            Les intitulés de fonction sont en cours de validation collective. Les portraits actuels
+            seront remplacés par des photos professionnelles avant lancement.
+          </p>
         </div>
       </section>
 
-      {/* MISSION, VISION, VALEURS + STATS BAND (ref-02 748-905px) */}
-      <section className="relative py-5 bg-[#030C1C] border-t border-[#D6A849]/25 overflow-hidden">
-        <ZelligeCorner position="bottom-right" className="opacity-45" />
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
-          {/* Mission / Vision / Valeurs Card */}
-          <div className="xl:col-span-8 glass-card relative overflow-hidden border-[#F2B544]/45 p-4 md:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(242,181,68,0.24)_0%,transparent_70%)]"
+      {/* PRINCIPES */}
+      <section className="relative border-y border-white/[0.06] bg-[#030B1E] py-16 md:py-20">
+        <div className="mx-auto max-w-[1240px] px-6 md:px-10">
+          <div className="max-w-2xl">
+            <p className="mono-label text-[#F2B544]">Notre engagement</p>
+            <SplitText
+              as="h2"
+              text="Ce que vous pouvez attendre de nous."
+              highlightWords={["nous."]}
+              className="mt-3 display-section font-bold text-white"
             />
-            <div className="md:col-span-3 relative h-32 rounded-[12px] overflow-hidden border border-[#168BFF]/40">
-              <Image
-                src="/assets/hand-shield.jpg"
-                alt="Protection et confiance numérique"
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="relative z-10 md:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="space-y-1.5 sm:border-r sm:border-[#F2B544]/25 sm:pr-3">
-                <div className="flex items-center gap-2 text-[#FFD879] font-semibold text-sm">
-                  <Target className="w-4 h-4 shrink-0" />
-                  <span>{bottomBand.mission.title}</span>
-                </div>
-                <p className="text-[12px] text-[#B9C5E3] leading-relaxed">
-                  {bottomBand.mission.text}
-                </p>
-              </div>
-              <div className="space-y-1.5 sm:border-r sm:border-[#F2B544]/25 sm:pr-3">
-                <div className="flex items-center gap-2 text-[#FFD879] font-semibold text-sm">
-                  <Eye className="w-4 h-4 shrink-0" />
-                  <span>{bottomBand.vision.title}</span>
-                </div>
-                <p className="text-[12px] text-[#B9C5E3] leading-relaxed">
-                  {bottomBand.vision.text}
-                </p>
-              </div>
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-[#FFD879] font-semibold text-sm">
-                  <Sparkles className="w-4 h-4 shrink-0" />
-                  <span>{bottomBand.values.title}</span>
-                </div>
-                <p className="text-[12px] text-[#B9C5E3] leading-relaxed">
-                  {bottomBand.values.text}
-                </p>
-              </div>
-            </div>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PRINCIPLES.map((principle, index) => {
+              const PrincipleIcon = principle.icon;
+              return (
+                <MotionReveal key={principle.title} delay={index * 0.05} className="h-full">
+                  <article className="card-bento h-full p-6">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="icon-tile flex h-10 w-10 items-center justify-center rounded-xl">
+                        <PrincipleIcon className="h-4 w-4 text-[#FFD879]" aria-hidden="true" />
+                      </span>
+                      <span className="mono-label text-[10px] text-[#B9C5E3]/45">
+                        0{index + 1}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-[16px] font-semibold text-white">{principle.title}</h3>
+                    <p className="mt-2.5 text-[13px] leading-relaxed text-[#B9C5E3]">
+                      {principle.text}
+                    </p>
+                  </article>
+                </MotionReveal>
+              );
+            })}
           </div>
 
-          {/* 3 Right Stats */}
-          <div className="xl:col-span-4 grid grid-cols-3 gap-4">
-            <StatItem
-              icon={<Building2 className="w-8 h-8 stroke-[1.5]" />}
-              value={bottomBand.stats[0].value}
-              label={bottomBand.stats[0].label}
-              tooltip="Observatoire marocain de la TPME (2024)"
-            />
-            <StatItem
-              icon={<Handshake className="w-8 h-8 stroke-[1.5]" />}
-              value={bottomBand.stats[1].value}
-              label={bottomBand.stats[1].label}
-            />
-            <StatItem
-              icon={<Rocket className="w-8 h-8 stroke-[1.5]" />}
-              value={bottomBand.stats[2].value}
-              label={bottomBand.stats[2].label}
-              tooltip="Donnée de maquette à valider selon le parcours cumulé de l'équipe (projet lancé en 2026–2027)."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* STORY & COMMITMENT ANCHOR (#histoire) */}
-      <section id="histoire" className="py-12 bg-[#000814] border-t border-white/10">
-        <div className="max-w-[1140px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-8 space-y-4">
-            <Eyebrow>NOTRE ENGAGEMENT</Eyebrow>
-            <h2 className="text-2xl md:text-3xl font-bold text-white">
-              {story.title}
-            </h2>
-            {story.paragraphs.map((p, i) => (
-              <p key={i} className="text-[14.5px] text-[#B9C5E3] leading-relaxed">
-                {p}
-              </p>
-            ))}
-          </div>
-          <div className="md:col-span-4 glass-card p-5 space-y-3 border-[#F2B544]/30">
-            <div className="flex items-center gap-2.5 text-[#FFD879] font-semibold">
-              <ShieldCheck className="w-5 h-5" />
-              <span>Principes d&apos;intervention</span>
-            </div>
-            <ul className="space-y-2 text-xs text-[#D7E0F1]">
-              <li>• Périmètre écrit et autorisation client préalable</li>
-              <li>• Devis séparant prestations, matériel et suivi</li>
-              <li>• Tests de restauration périodiques consignés</li>
-              <li>• Lancement territorial à El Jadida (axe Casablanca–Rabat)</li>
-            </ul>
-            <OutlineGoldButton href="/contact" className="w-full justify-center mt-2">
-              Échanger avec l&apos;équipe
-            </OutlineGoldButton>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4">
+            <p className="text-[13px] leading-relaxed text-[#B9C5E3]">
+              Envie de vérifier ce que nous avons déjà en place ?{" "}
+              <Link href="/trust-center" className="font-medium text-[#FFD879] hover:text-white">
+                Consulter le Trust Center
+              </Link>
+              .
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#FFD879] transition-colors hover:text-white"
+            >
+              Échanger avec l&apos;équipe <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

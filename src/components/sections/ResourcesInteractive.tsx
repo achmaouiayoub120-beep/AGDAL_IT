@@ -10,8 +10,9 @@ import {
   Mail,
   Search,
   Send,
+  X,
 } from "lucide-react";
-import { EnSavoirPlusLink } from "@/components/ui/Primitives";
+import { SplitText } from "@/components/motion/SplitText";
 import { ARTICLES_DATA, RESOURCES_CONTENT, type ArticleItem } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -24,8 +25,7 @@ const CATEGORIES: Array<"Tous" | ArticleItem["category"]> = [
 ];
 
 export function ResourcesInteractive() {
-  const { articlesHeadingBefore, articlesHeadingHighlight, newsletter, academyCard } =
-    RESOURCES_CONTENT;
+  const { newsletter, academyCard } = RESOURCES_CONTENT;
 
   const [selectedCategory, setSelectedCategory] = useState<
     "Tous" | ArticleItem["category"]
@@ -33,7 +33,6 @@ export function ResourcesInteractive() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
 
-  // Newsletter state
   const [email, setEmail] = useState("");
   const [nlStatus, setNlStatus] = useState<"idle" | "loading" | "success" | "error">(
     "idle"
@@ -80,110 +79,141 @@ export function ResourcesInteractive() {
   }
 
   return (
-    <section id="articles" className="py-5 bg-[#000814]">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        {/* Left 9 cols: Articles Heading + 4 Article Cards */}
-        <div className="xl:col-span-9 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="w-[3px] h-7 rounded-full bg-gradient-to-b from-[#FFD879] to-[#D9932A]" />
-              <h2 className="text-2xl md:text-[28px] font-bold text-white">
-                {articlesHeadingBefore}
-                <span className="gold-text">{articlesHeadingHighlight}</span>
-              </h2>
+    <section id="articles" className="relative scroll-mt-24 bg-[#020817] py-16 md:py-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_500px_at_95%_0%,rgba(47,128,255,0.08),transparent_60%)]"
+      />
+      <div className="relative mx-auto grid max-w-[1240px] grid-cols-1 gap-8 px-6 md:px-10 xl:grid-cols-12">
+        {/* ARTICLES */}
+        <div className="space-y-7 xl:col-span-9">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="mono-label text-[#F2B544]">
+                {RESOURCES_CONTENT.articlesHeadingBefore}
+                {RESOURCES_CONTENT.articlesHeadingHighlight}
+              </p>
+              <SplitText
+                as="h2"
+                text="Comprendre avant d'investir."
+                highlightWords={["investir."]}
+                className="mt-3 display-section font-bold text-white"
+              />
             </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {searchOpen && (
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-[#B9C5E3] absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="search"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Filtrer par mot-clé..."
-                    className="pl-8 pr-3 py-1.5 rounded-full bg-[#081528] border border-white/15 text-xs text-white focus:outline-none focus:border-[#F2B544]"
-                  />
-                </div>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchOpen((v) => !v);
+                if (searchOpen) setQuery("");
+              }}
+              aria-expanded={searchOpen}
+              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#F2B544]/45 bg-[#061326]/70 px-4 py-2 text-[13px] font-medium text-[#FFD879] transition-colors hover:border-[#FFD879] hover:text-white md:self-auto"
+            >
+              {searchOpen ? (
+                <>
+                  <X className="h-3.5 w-3.5" aria-hidden="true" /> Fermer la recherche
+                </>
+              ) : (
+                <>
+                  <Search className="h-3.5 w-3.5" aria-hidden="true" /> Rechercher
+                </>
               )}
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchOpen((v) => !v);
-                  setSelectedCategory("Tous");
-                }}
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#FFD879] hover:text-white transition-colors cursor-pointer"
-              >
-                <span>Voir tous les articles</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
+            </button>
           </div>
 
           {searchOpen && (
-            <div className="flex flex-wrap gap-2">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={cn(
-                    "px-3.5 py-1 rounded-full text-xs font-medium border transition-colors cursor-pointer",
-                    selectedCategory === cat
-                      ? "bg-[#F2B544] text-[#0A1230] border-[#F2B544]"
-                      : "bg-[#081528] text-[#B9C5E3] border-white/15 hover:border-[#F2B544]/50"
-                  )}
-                >
-                  {cat}
-                </button>
-              ))}
+            <div className="relative max-w-md">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B9C5E3]"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Filtrer par mot-clé..."
+                aria-label="Filtrer les articles par mot-clé"
+                className="w-full rounded-full border border-white/15 bg-[#061326] py-2.5 pl-10 pr-4 text-[13px] text-white placeholder:text-[#B9C5E3]/60 focus:border-[#F2B544] focus:outline-none"
+              />
             </div>
           )}
 
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                aria-pressed={selectedCategory === cat}
+                className={cn(
+                  "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+                  selectedCategory === cat
+                    ? "border-[#F2B544] bg-[#F2B544] text-[#021328]"
+                    : "border-white/12 bg-white/[0.03] text-[#B9C5E3] hover:border-[#F2B544]/50 hover:text-white"
+                )}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
           {filteredArticles.length === 0 ? (
-            <div className="glass-card p-8 text-center text-sm text-[#B9C5E3]">
+            <div className="card-bento p-8 text-center text-sm text-[#B9C5E3]">
               Aucun article ne correspond à votre recherche.
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {filteredArticles.map((article) => (
                 <article
                   key={article.slug}
-                  className="glass-card glass-card-interactive overflow-hidden flex flex-col justify-between h-full"
+                  className="group card-bento flex h-full flex-col overflow-hidden"
                 >
-                  <div>
-                    <div className="relative h-24 w-full overflow-hidden">
-                      <Image
-                        src={article.image}
-                        alt={article.title}
-                        fill
-                        className="object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#081528] via-transparent to-black/35" />
-                      <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#061326]/90 border border-[#F2B544]/50 text-[11px] font-medium text-[#FFD879]">
-                        {article.category}
-                      </span>
-                    </div>
-
-                    <div className="p-3.5 space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-[11.5px] text-[#B9C5E3]">
-                        <Calendar className="w-3.5 h-3.5 text-[#F2B544]" />
-                        <span>{article.date}</span>
-                      </div>
-                      <h3 className="text-[15.5px] font-bold text-white leading-snug">
-                        {article.title}
-                      </h3>
-                      <p className="text-[12.5px] text-[#B9C5E3] leading-relaxed">
-                        {article.excerpt}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="px-4 pb-4 pt-1">
-                    <EnSavoirPlusLink
-                      href={`/etudes-conseils/${article.slug}`}
-                      label="Lire l'article"
+                  <Link
+                    href={`/etudes-conseils/${article.slug}`}
+                    className="relative block aspect-[16/9] overflow-hidden"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    <Image
+                      src={article.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#061326] via-transparent to-transparent" />
+                    <span className="absolute left-4 top-4 rounded-full border border-[#F2B544]/45 bg-[#04102A]/85 px-3 py-1 text-[11px] font-medium text-[#FFD879] backdrop-blur-md">
+                      {article.category}
+                    </span>
+                  </Link>
+
+                  <div className="flex flex-1 flex-col p-5 md:p-6">
+                    <div className="flex items-center gap-3 text-[11px] text-[#B9C5E3]/75">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="h-3 w-3 text-[#F2B544]" aria-hidden="true" />
+                        {article.date}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{article.readTime}</span>
+                    </div>
+                    <h3 className="mt-2.5 text-[17px] font-semibold leading-snug text-white">
+                      <Link
+                        href={`/etudes-conseils/${article.slug}`}
+                        className="transition-colors hover:text-[#FFD879]"
+                      >
+                        {article.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 flex-1 text-[13px] leading-relaxed text-[#B9C5E3]">
+                      {article.excerpt}
+                    </p>
+                    <span className="mt-4 inline-flex items-center gap-2 text-[13px] font-medium text-[#FFD879]">
+                      Lire l&apos;article
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
                   </div>
                 </article>
               ))}
@@ -191,23 +221,22 @@ export function ResourcesInteractive() {
           )}
         </div>
 
-        {/* Right 3 cols: Newsletter + AGDAL Academy */}
-        <div className="xl:col-span-3 space-y-4">
-          {/* Newsletter Card */}
-          <div className="glass-card p-5 space-y-3 border-[#F2B544]/35">
+        {/* COLONNE LATÉRALE */}
+        <aside className="space-y-5 xl:col-span-3">
+          <div className="card-bento border-[#F2B544]/35 p-6">
             <div className="flex items-center gap-2.5">
-              <Send className="w-5 h-5 text-[#F2B544]" />
-              <h3 className="text-[17px] font-bold text-white">
-                {newsletter.title}
-              </h3>
+              <span className="icon-tile flex h-9 w-9 items-center justify-center rounded-xl">
+                <Send className="h-3.5 w-3.5 text-[#FFD879]" aria-hidden="true" />
+              </span>
+              <h3 className="text-[17px] font-semibold text-white">{newsletter.title}</h3>
             </div>
-            <p className="text-[12.5px] text-[#B9C5E3] leading-relaxed">
+            <p className="mt-3 text-[13px] leading-relaxed text-[#B9C5E3]">
               {newsletter.description}
             </p>
-            <form onSubmit={handleNewsletterSubmit} className="space-y-2">
-              <div className="flex items-center rounded-xl bg-[#051022] border border-white/15 focus-within:border-[#F2B544] overflow-hidden">
-                <span className="pl-3 text-[#B9C5E3]">
-                  <Mail className="w-4 h-4" />
+            <form onSubmit={handleNewsletterSubmit} className="mt-4 space-y-2.5">
+              <div className="flex items-center overflow-hidden rounded-full border border-white/15 bg-[#04102A] focus-within:border-[#F2B544]">
+                <span className="pl-3.5 text-[#B9C5E3]" aria-hidden="true">
+                  <Mail className="h-4 w-4" />
                 </span>
                 <input
                   type="email"
@@ -216,66 +245,73 @@ export function ResourcesInteractive() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={newsletter.placeholder}
                   aria-label="Votre adresse email"
-                  className="w-full bg-transparent px-2.5 py-2.5 text-xs text-white placeholder:text-[#B9C5E3]/70 focus:outline-none"
+                  className="w-full min-w-0 bg-transparent px-2.5 py-2.5 text-xs text-white placeholder:text-[#B9C5E3]/60 focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={nlStatus === "loading"}
-                  aria-label="S'inscrire à la newsletter"
-                  className="btn-gold px-3.5 py-2.5 rounded-none rounded-r-xl shrink-0"
+                  aria-label="S'inscrire à la lettre d'information"
+                  className="btn-gold mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
                 >
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
               {nlMessage && (
                 <p
+                  role="status"
                   className={cn(
-                    "text-[11.5px]",
-                    nlStatus === "success" ? "text-[#25B26B]" : "text-amber-400"
+                    "text-[11.5px] leading-relaxed",
+                    nlStatus === "success" ? "text-[#8FF0C0]" : "text-amber-300"
                   )}
                 >
                   {nlMessage}
                 </p>
               )}
+              <p className="text-[10.5px] leading-relaxed text-[#B9C5E3]/55">
+                Inscription sans engagement. Désinscription possible à tout moment.
+              </p>
             </form>
           </div>
 
-          {/* AGDAL Academy Promo Card */}
-          <div className="glass-card glass-card-interactive relative overflow-hidden p-4 min-h-[126px] flex items-center">
-            <div className="absolute right-0 inset-y-0 w-[48%]">
+          <div className="card-bento relative overflow-hidden p-5">
+            <div className="absolute inset-y-0 right-0 w-[46%]">
               <Image
                 src="/assets/academy-class.jpg"
-                alt="Formation AGDAL Academy"
+                alt=""
                 fill
+                sizes="220px"
                 className="object-cover object-top"
               />
               <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(90deg, #081528 0%, rgba(8,21,40,0.65) 45%, transparent 100%), linear-gradient(180deg, transparent 58%, #081528 100%)",
-                }}
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(90deg,#061326_0%,rgba(6,19,38,0.6)_50%,transparent_100%),linear-gradient(180deg,transparent_55%,#061326_100%)]"
               />
             </div>
-
-            <div className="relative z-10 max-w-[62%] space-y-1.5">
-              <GraduationCap className="w-6 h-6 text-[#F2B544]" />
-              <h3 className="text-[16px] font-bold text-white">
-                {academyCard.title}
-              </h3>
-              <p className="text-[11.5px] text-[#B9C5E3] leading-snug">
+            <div className="relative z-10 max-w-[64%]">
+              <GraduationCap className="h-5 w-5 text-[#FFD879]" aria-hidden="true" />
+              <h3 className="mt-2.5 text-[16px] font-semibold text-white">{academyCard.title}</h3>
+              <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#B9C5E3]">
                 {academyCard.description}
               </p>
               <Link
                 href="/solutions/agdal-academy"
-                className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#FFD879] hover:underline pt-1"
+                className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-medium text-[#FFD879] hover:text-white"
               >
-                <span>{academyCard.cta}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                {academyCard.cta}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
           </div>
-        </div>
+
+          <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 text-[11.5px] leading-relaxed text-[#B9C5E3]/75">
+            Les contenus publiés sont rédigés par l&apos;équipe AGDAL IT et vérifiés avant
+            publication. Une correction ?{" "}
+            <Link href="/contact" className="text-[#FFD879] hover:text-white">
+              Écrivez-nous
+            </Link>
+            .
+          </div>
+        </aside>
       </div>
     </section>
   );

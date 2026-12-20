@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +17,7 @@ export function MotionReveal({
   delay?: number;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(true);
 
@@ -62,6 +62,7 @@ export function MotionReveal({
         transitionDelay: reduced ? "0ms" : `${Math.round(delay * 1000)}ms`,
       }}
       className={cn(
+        "motion-reveal",
         isShown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6",
         className
       )}
@@ -83,7 +84,7 @@ export function TaglineReveal({
   highlightWords?: string[];
   className?: string;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const ref = useRef<HTMLParagraphElement | null>(null);
   const [revealed, setRevealed] = useState(false);
 
@@ -111,30 +112,38 @@ export function TaglineReveal({
     return () => observer.disconnect();
   }, [reduced]);
 
-  const words = text.split(" ");
+  const parts = text.split(/(\s+)/).filter((part) => part.length > 0);
   const isVisible = Boolean(reduced) || revealed;
+  const normalizedHighlights = highlightWords.map((word) =>
+    word.replace(/[«».,!?;:—()"']/g, "").toLowerCase()
+  );
 
   return (
-    <p ref={ref} className={cn("font-script leading-tight", className)}>
-      {words.map((word, idx) => {
-        const clean = word.replace(/[«».,!?—]/g, "").toLowerCase();
-        const isGold = highlightWords.some((hw) => hw.toLowerCase() === clean);
+    <p ref={ref} aria-label={text} className={cn("font-script leading-tight", className)}>
+      {parts.map((part, idx) => {
+        if (/^\s+$/.test(part)) {
+          return <span key={`space-${idx}`} aria-hidden="true">{part}</span>;
+        }
+        const current = parts.slice(0, idx).filter((item) => !/^\s+$/.test(item)).length;
+        const clean = part.replace(/[«».,!?;:—()"']/g, "").toLowerCase();
+        const isGold = normalizedHighlights.includes(clean);
         return (
           <span
-            key={`${word}-${idx}`}
+            key={`${part}-${idx}`}
+            aria-hidden="true"
             style={{
               transitionProperty: "opacity, transform",
               transitionDuration: "600ms",
               transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-              transitionDelay: reduced ? "0ms" : `${Math.min(idx * 65, 420)}ms`,
+              transitionDelay: reduced ? "0ms" : `${Math.min(current * 65, 420)}ms`,
             }}
             className={cn(
-              "inline-block mr-[0.26em]",
+              "inline-block tagline-word",
               isVisible ? "opacity-100 translate-y-0" : "opacity-30 translate-y-2",
               isGold ? "text-[#FFD879]" : ""
             )}
           >
-            {word}
+            {part}
           </span>
         );
       })}

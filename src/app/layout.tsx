@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -25,6 +25,13 @@ const caveat = localFont({
   variable: "--font-caveat",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#020B1D",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://agdal-it.ma"),
@@ -77,7 +84,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="fr" className={`${poppins.variable} ${caveat.variable} dark`}>
+    <html lang="fr-MA" className={`${poppins.variable} ${caveat.variable} dark`}>
       <body className="antialiased selection:bg-[#F2B544]/30 selection:text-[#FFD879]">
         <script
           type="application/ld+json"

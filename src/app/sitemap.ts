@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { ARTICLES_DATA, SOLUTIONS_DATA } from "@/content/site";
+import { ARTICLES_DATA } from "@/content/site";
+import { SOLUTIONS_V2 } from "@/content/solutions-v2";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://agdal-it.ma";
@@ -8,6 +9,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/a-propos",
     "/solutions",
     "/expertises",
+    "/tarifs",
+    "/methode",
+    "/demo",
+    "/marche",
+    "/feuille-de-route",
+    "/dossier",
+    "/trust-center",
+    "/faq",
+    "/sources",
     "/etudes-conseils",
     "/contact",
     "/mentions-legales",
@@ -18,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const solutionRoutes = SOLUTIONS_DATA.map((s) => ({
+  const solutionRoutes = SOLUTIONS_V2.map((s) => ({
     url: `${baseUrl}/solutions/${s.slug}`,
     lastModified: new Date(),
   }));

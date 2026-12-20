@@ -38,10 +38,25 @@
   --info: #2F7BFF;
   --warn: #F59E0B;
 
+  /* V2 — « De la nuit à l'aube » */
+  --dawn-1: #FFD98A;
+  --dawn-2: #FF9A3C;
+  --dawn-grad: linear-gradient(135deg, #FFD98A 0%, #FF9A3C 100%);
+  --brume: rgba(185, 197, 227, 0.08);
+  --alert: #FF5A5F;
+  --night-0: #050B1E;
+  --night-1: #0C1D45;
+
+  --font-display: var(--font-poppins), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-poppins), system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
   --glow-blue: 0 0 42px rgba(47, 128, 255, 0.38);
   --glow-gold: 0 10px 32px rgba(242, 181, 68, 0.36);
 
   --ease-awwwards: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-panel: cubic-bezier(0.76, 0, 0.24, 1);
 
   --r-card: 22px;
   --r-input: 14px;
@@ -226,6 +241,261 @@
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Lenis — défilement fluide (désactivé si mouvement réduit) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ---------- V2 design system ---------- */
+
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 9.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.display-section {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.dawn-text {
+  background: var(--dawn-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grain-overlay {
+  position: relative;
+}
+
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+/* V2 — grille architecturale, étoiles et orbites du hero */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(185, 197, 227, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(185, 197, 227, 0.075) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 82% 72% at 50% 32%, #000 8%, transparent 76%);
+  mask-image: radial-gradient(ellipse 82% 72% at 50% 32%, #000 8%, transparent 76%);
+}
+
+.hero-stars {
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.65) 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 42%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 14%, rgba(255, 217, 138, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 61% 33%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 74% 12%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 48%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 64%, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 72%, rgba(255, 217, 138, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 67% 58%, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 24%, rgba(255, 255, 255, 0.5) 50%, transparent 51%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+}
+
+@keyframes heroOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-orbit {
+  animation: heroOrbit 80s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit {
+    animation: none;
+  }
+}
+
+html[data-reduce-motion="true"] .hero-orbit {
+  animation: none;
+}
+
+.hairline-gold {
+  background: linear-gradient(90deg, transparent, rgba(242, 181, 68, 0.65), transparent);
+  height: 1px;
+}
+
+.card-bento {
+  border-radius: var(--r-card);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(242, 181, 68, 0.09), transparent 45%),
+    linear-gradient(155deg, rgba(10, 26, 52, 0.86), rgba(4, 12, 28, 0.94));
+  box-shadow: 0 18px 44px rgba(0, 5, 16, 0.5);
+}
+
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #021328, 0 0 0 4px #FFD879;
+  border-radius: 8px;
+}
+
+@keyframes dawnShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gold-shimmer {
+  background: linear-gradient(100deg, #FFE296 0%, #F2B544 30%, #FFF3CC 50%, #F2B544 70%, #D69026 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: dawnShimmer 8s ease-in-out infinite;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #FFD879, #F2B544 55%, #FF9A3C);
+  box-shadow: 0 0 18px rgba(242, 181, 68, 0.55);
+  pointer-events: none;
+}
+
+/* Accessibilité — contenu révélé immédiatement sans mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .split-word,
+  .tagline-word,
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+html[data-reduce-motion="true"] .split-word,
+html[data-reduce-motion="true"] .tagline-word,
+html[data-reduce-motion="true"] .motion-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+/* Accessibilité — préférences persistées (menu flottant) */
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-contrast="high"] {
+  --text: #FFFFFF;
+  --white: #FFFFFF;
+  --muted: #E8EEF9;
+  --card-border: rgba(255, 255, 255, 0.42);
+  --card: rgba(4, 13, 30, 0.96);
+}
+
+html[data-contrast="high"] .glass-card,
+html[data-contrast="high"] .glass-card-gold,
+html[data-contrast="high"] .card-bento {
+  background: #04101f !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+html[data-contrast="high"] .text-\[\#B9C5E3\],
+html[data-contrast="high"] .text-\[\#D7E0F1\] {
+  color: #F2F6FF !important;
+}
+
+html[data-font-scale="large"] {
+  font-size: 112.5%;
+}
+
+html[data-readable-font="true"] body,
+html[data-readable-font="true"] button,
+html[data-readable-font="true"] input,
+html[data-readable-font="true"] textarea,
+html[data-readable-font="true"] select {
+  font-family: Verdana, Tahoma, system-ui, sans-serif !important;
+  letter-spacing: 0.01em;
+}
+
+html[data-readable-font="true"] h1,
+html[data-readable-font="true"] h2,
+html[data-readable-font="true"] h3 {
+  letter-spacing: 0 !important;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text: #FFFFFF;
+    --muted: #E8EEF9;
+    --card-border: rgba(255, 255, 255, 0.42);
+  }
+}
+
+@media print {
+  .scroll-progress,
+  header,
+  footer {
+    display: none !important;
   }
 }
 

@@ -4,7 +4,7 @@ import { PortalShell } from "@/components/portal/PortalShell";
 import { requirePortalContext } from "@/lib/portal-server";
 
 export const metadata: Metadata = {
-  title: "Mes Factures — Espace Client AGDAL IT",
+  title: "Mes factures — Espace client",
 };
 
 export default async function FacturesPage() {

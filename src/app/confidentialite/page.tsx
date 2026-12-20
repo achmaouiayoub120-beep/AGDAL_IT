@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { Eyebrow } from "@/components/ui/Primitives";
 
 export const metadata: Metadata = {
-  title: "Politique de confidentialité — AGDAL IT",
+  title: "Politique de confidentialité",
   description: "Protection des données personnelles et conformité à la loi marocaine n° 09-08.",
 };
 

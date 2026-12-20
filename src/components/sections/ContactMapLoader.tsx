@@ -8,7 +8,7 @@ const DynamicContactMap = dynamic(
     ssr: false,
     loading: () => (
       <div className="w-full h-[145px] rounded-xl border border-white/15 bg-[#0A1930] animate-pulse flex items-center justify-center text-xs text-[#B9C5E3]">
-        Chargement de la carte El Jadida...
+        Chargement de la carte Sidi Bennour...
       </div>
     ),
   }

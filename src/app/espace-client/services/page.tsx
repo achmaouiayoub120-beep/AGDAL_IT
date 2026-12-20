@@ -13,7 +13,7 @@ import { ChecklistItem } from "@/components/ui/Primitives";
 import { requirePortalContext } from "@/lib/portal-server";
 
 export const metadata: Metadata = {
-  title: "Mes Services — Espace Client AGDAL IT",
+  title: "Mes services — Espace client",
 };
 
 const icons = {

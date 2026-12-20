@@ -1,311 +1,253 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArrowRight,
   Building2,
   Clock,
-  Github,
-  Handshake,
-  Headphones,
-  Linkedin,
   Mail,
   MapPin,
   Phone,
   Send,
   ShieldCheck,
-  Youtube,
-  Zap,
+  Sparkles,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { Eyebrow, ZelligeCorner } from "@/components/ui/Primitives";
+import { PageHero } from "@/components/ui/PageHero";
+import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { ContactMapLoader } from "@/components/sections/ContactMapLoader";
-import { TaglineReveal } from "@/components/sections/MotionReveal";
 import { CONTACT_CONTENT, SITE_CONFIG } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Contact & Demande de devis — AGDAL IT",
+  title: "Contact & demande de devis",
   description:
-    "Contactez AGDAL IT à El Jadida et partout au Maroc pour un diagnostic BabScan, une infrastructure BabInfra ou un accompagnement AGDAL Care.",
+    "Contactez AGDAL IT à Sidi Bennour et El Jadida, ou à distance partout au Maroc, pour un diagnostic BabScan, une infrastructure BabInfra ou un accompagnement AGDAL Care.",
+  alternates: { canonical: "/contact" },
 };
 
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ solution?: string }>;
+  searchParams: Promise<{ solution?: string; formule?: string }>;
 }) {
-  const { solution } = await searchParams;
-  const { hero, bottomBanner } = CONTACT_CONTENT;
-  const { contact, social } = SITE_CONFIG;
+  const { solution, formule } = await searchParams;
+  const defaultMessage = formule
+    ? `Bonjour, je souhaite un devis pour la formule AGDAL Care ${formule}.`
+    : undefined;
+  const { hero } = CONTACT_CONTENT;
+  const { contact } = SITE_CONFIG;
 
   return (
     <SiteShell>
-      {/* HERO (ref-06 0-400px) */}
-      <section className="relative overflow-hidden pt-[86px] pb-4 bg-[#021328] min-h-[320px] flex items-center">
-        <div className="absolute inset-0">
-          <Image
-            src="/assets/bg-kasbah-dusk.jpg"
-            alt="El Jadida Maroc au crépuscule"
-            fill
-            priority
-            className="object-cover object-right brightness-110 contrast-105"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, #021328 0%, #021328 34%, rgba(2,19,40,0.45) 54%, rgba(2,19,40,0) 78%)",
-            }}
-          />
-          <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#000814] to-transparent" />
-        </div>
+      <PageHero
+        eyebrow="Contact"
+        title="Parlons de votre projet, sans jargon."
+        highlightWords={["projet,", "jargon."]}
+        description={hero.subtitle}
+        meta="Réponse sous 24 h ouvrées · À distance ou sur site · Sidi Bennour et El Jadida"
+      >
+        <GoldButton href="#formulaire">Remplir le formulaire</GoldButton>
+        <OutlineGoldButton href="/demo">Estimer ma résilience</OutlineGoldButton>
+      </PageHero>
 
-        <ZelligeCorner position="top-left" className="opacity-55" />
-
-        <div className="relative z-20 max-w-[1440px] mx-auto w-full px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
-          <div className="lg:col-span-6 space-y-4">
-            <Eyebrow>{hero.eyebrow}</Eyebrow>
-            <h1 className="text-4xl md:text-[50px] font-bold text-white leading-[1.06] tracking-[-0.02em]">
-              {hero.titleBefore}
-              <span className="gold-text">{hero.titleHighlight}</span>
-            </h1>
-            <p className="text-[15px] text-[#D7E0F1]/90 max-w-lg leading-relaxed">
-              {hero.subtitle}
-            </p>
-            <div className="flex flex-wrap items-center gap-5 pt-2 text-[12.5px] text-[#D7E0F1]">
-              <span className="inline-flex items-center gap-2">
-                <Zap className="w-4 h-4 text-[#F2B544]" />
-                {hero.reassurances[0]}
+      <section className="relative bg-[#020817] py-16 md:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_500px_at_5%_0%,rgba(47,128,255,0.08),transparent_60%)]"
+        />
+        <div className="relative mx-auto grid max-w-[1240px] gap-5 px-6 md:px-10 xl:grid-cols-12">
+          {/* COORDONNÉES */}
+          <div className="card-bento flex flex-col p-6 md:p-7 xl:col-span-4">
+            <div className="flex items-center gap-3">
+              <span className="icon-tile flex h-10 w-10 items-center justify-center rounded-xl">
+                <Building2 className="h-4 w-4 text-[#FFD879]" aria-hidden="true" />
               </span>
-              <span className="text-white/25">|</span>
-              <span className="inline-flex items-center gap-2">
-                <Handshake className="w-4 h-4 text-[#F2B544]" />
-                {hero.reassurances[1]}
-              </span>
-              <span className="text-white/25">|</span>
-              <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#F2B544]" />
-                {hero.reassurances[2]}
-              </span>
-            </div>
-          </div>
-
-          {/* Location Pin Shield + Handwritten Slogan */}
-          <div className="lg:col-span-6 flex items-center justify-center lg:justify-between gap-4">
-            <div className="relative w-32 h-40 md:w-40 md:h-48 flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full bg-[#168BFF]/30 blur-2xl" />
-              <svg viewBox="0 0 120 150" className="w-full h-full drop-shadow-[0_0_24px_rgba(22,139,255,0.65)]">
-                <path
-                  d="M60 10 C32 10 12 32 12 60 C12 98 60 142 60 142 C60 142 108 98 108 60 C108 32 88 10 60 10 Z"
-                  fill="rgba(7,22,48,0.75)"
-                  stroke="#5BB8FF"
-                  strokeWidth="2.5"
-                />
-              </svg>
-              <div className="absolute top-6 w-16 h-20">
-                <Image
-                  src="/assets/shield-official.png"
-                  alt="AGDAL IT El Jadida"
-                  fill
-                  className="object-contain"
-                />
+              <div>
+                <p className="mono-label text-[10px] text-[#F2B544]">Coordonnées</p>
+                <h2 className="mt-0.5 text-lg font-semibold text-white">Nous joindre</h2>
               </div>
             </div>
 
-            <p className="hidden sm:block font-script text-2xl md:text-[26px] text-white/95 max-w-[230px] leading-snug -rotate-2">
-              {hero.scriptBefore}
-              <span className="text-[#FFD879]">{hero.scriptHighlight}</span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 3 MAIN CARDS (ref-06 400-795px) */}
-      <section className="py-4 bg-[#000814]">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          {/* Card 1: Nos coordonnées */}
-          <div className="lg:col-span-3 glass-card p-5 flex flex-col justify-between space-y-5">
-            <div className="space-y-4">
-              <div className="flex items-center gap-2.5 text-lg font-bold text-white">
-                <Building2 className="w-5 h-5 text-[#F2B544]" />
-                <h2>Nos coordonnées</h2>
-              </div>
-
-              <div className="space-y-3.5 text-[13px] text-[#D7E0F1]">
-                <div className="flex items-start gap-3 pb-3 border-b border-white/10">
-                  <MapPin className="w-4 h-4 text-[#F2B544] shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-xs text-[#F2B544] font-semibold">Adresse</div>
-                    {contact.addressLines.map((line) => (
-                      <div key={line}>{line}</div>
-                    ))}
-                  </div>
+            <div className="mt-6 space-y-4 text-[13px] text-[#D7E0F1]">
+              <div className="flex items-start gap-3 border-b border-white/10 pb-4">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B544]" aria-hidden="true" />
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#F2B544]">
+                    Adresse
+                  </p>
+                  {contact.addressLines.map((line) => (
+                    <p key={line} className="leading-relaxed">
+                      {line}
+                    </p>
+                  ))}
                 </div>
+              </div>
 
-                <div className="flex items-start gap-3 pb-3 border-b border-white/10">
-                  <Phone className="w-4 h-4 text-[#F2B544] shrink-0 mt-0.5" />
+              {contact.verified.phone && (
+                <div className="flex items-start gap-3 border-b border-white/10 pb-4">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B544]" aria-hidden="true" />
                   <div>
-                    <div className="text-xs text-[#F2B544] font-semibold">Téléphone</div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#F2B544]">
+                      Téléphone
+                    </p>
                     <a
                       href={`tel:${contact.phone.replace(/\s+/g, "")}`}
-                      className="text-white font-medium hover:text-[#FFD879]"
+                      className="font-medium text-white hover:text-[#FFD879]"
                     >
                       {contact.phone}
                     </a>
                   </div>
                 </div>
+              )}
 
-                <div className="flex items-start gap-3 pb-3 border-b border-white/10">
-                  <Mail className="w-4 h-4 text-[#F2B544] shrink-0 mt-0.5" />
+              {contact.verified.email && (
+                <div className="flex items-start gap-3 border-b border-white/10 pb-4">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B544]" aria-hidden="true" />
                   <div>
-                    <div className="text-xs text-[#F2B544] font-semibold">Email</div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#F2B544]">
+                      Email
+                    </p>
                     <a
                       href={`mailto:${contact.email}`}
-                      className="text-white font-medium hover:text-[#FFD879]"
+                      className="font-medium text-white transition-colors hover:text-[#FFD879]"
                     >
                       {contact.email}
                     </a>
                   </div>
                 </div>
+              )}
 
-                <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-[#F2B544] shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-xs text-[#F2B544] font-semibold">Horaires</div>
-                    <div>{contact.hours}</div>
-                  </div>
+              <div className="flex items-start gap-3">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B544]" aria-hidden="true" />
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#F2B544]">
+                    Horaires
+                  </p>
+                  <p>{contact.hours}</p>
+                  <p className="mt-1 text-[11.5px] leading-relaxed text-[#B9C5E3]/65">
+                    Les délais de réponse et les SLA s&apos;appliquent sur ces heures ouvrées.
+                  </p>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-center gap-3 pt-2 border-t border-white/10">
-              <Link
-                href={social.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="w-8 h-8 rounded-full border border-[#F2B544]/55 flex items-center justify-center text-[#F2B544] hover:bg-[#F2B544]/15"
-              >
-                <Linkedin className="w-4 h-4" />
-              </Link>
-              <Link
-                href={social.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="w-8 h-8 rounded-full border border-[#F2B544]/55 flex items-center justify-center text-[#F2B544] hover:bg-[#F2B544]/15"
-              >
-                <Github className="w-4 h-4" />
-              </Link>
-              <Link
-                href={social.youtube}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-                className="w-8 h-8 rounded-full border border-[#F2B544]/55 flex items-center justify-center text-[#F2B544] hover:bg-[#F2B544]/15"
-              >
-                <Youtube className="w-4 h-4" />
-              </Link>
-              <Link
-                href={social.x}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="X"
-                className="w-8 h-8 rounded-full border border-[#F2B544]/55 flex items-center justify-center text-[#F2B544] hover:bg-[#F2B544]/15 text-xs font-bold"
-              >
-                𝕏
-              </Link>
+            <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <p className="mono-label text-[10px] text-[#FFD879]">Et ensuite ?</p>
+              <ol className="mt-3 space-y-3 text-[12.5px] leading-relaxed text-[#B9C5E3]">
+                <li className="flex gap-2.5">
+                  <span className="font-mono text-[10px] text-[#FFD879]">01</span>
+                  Nous vous répondons sous 24 h ouvrées pour préciser votre besoin.
+                </li>
+                <li className="flex gap-2.5">
+                  <span className="font-mono text-[10px] text-[#FFD879]">02</span>
+                  Échange de cadrage de 30 minutes, à distance ou sur site.
+                </li>
+                <li className="flex gap-2.5">
+                  <span className="font-mono text-[10px] text-[#FFD879]">03</span>
+                  Scan gratuit de 60 minutes ou devis clair selon votre demande.
+                </li>
+              </ol>
             </div>
           </div>
 
-          {/* Card 2: Demande de devis */}
-          <div className="lg:col-span-5 glass-card p-5 space-y-3 border-[#F2B544]/35">
-            <div className="flex items-center gap-2.5 text-lg font-bold text-white">
-              <Send className="w-5 h-5 text-[#F2B544]" />
-              <h2>Demande de devis</h2>
+          {/* FORMULAIRE */}
+          <div
+            id="formulaire"
+            className="card-bento scroll-mt-28 border-[#F2B544]/35 p-6 md:p-7 xl:col-span-5"
+          >
+            <div className="flex items-center gap-3">
+              <span className="icon-tile flex h-10 w-10 items-center justify-center rounded-xl">
+                <Send className="h-4 w-4 text-[#FFD879]" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="mono-label text-[10px] text-[#F2B544]">Demande de devis</p>
+                <h2 className="mt-0.5 text-lg font-semibold text-white">Décrivez votre besoin</h2>
+              </div>
             </div>
-            <p className="text-[12.5px] text-[#B9C5E3]">
-              Remplissez le formulaire ci-dessous et nous vous répondrons rapidement.
+            <p className="mt-4 text-[13px] leading-relaxed text-[#B9C5E3]">
+              Plus votre message est précis, plus notre réponse sera utile. Aucun engagement avant le
+              diagnostic.
             </p>
-            <ContactForm defaultSolution={solution} />
+            <div className="mt-5">
+              <ContactForm defaultSolution={solution} defaultMessage={defaultMessage} />
+            </div>
           </div>
 
-          {/* Card 3: Notre localisation */}
-          <div className="lg:col-span-4 glass-card p-5 flex flex-col justify-between space-y-3">
-            <div className="space-y-3">
-              <div className="flex items-center gap-2.5 text-lg font-bold text-white">
-                <MapPin className="w-5 h-5 text-[#F2B544]" />
-                <h2>Notre localisation</h2>
-              </div>
-
-              <ContactMapLoader />
-
-              <div className="flex justify-center">
-                <Link
-                  href={contact.coordinates.googleMapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#F2B544]/60 bg-[#081528] text-xs font-medium text-white hover:border-[#FFD879] hover:text-[#FFD879] transition-colors"
-                >
-                  <MapPin className="w-3.5 h-3.5 text-[#F2B544]" />
-                  <span>Voir sur Google Maps</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#F2B544]" />
-                </Link>
+          {/* LOCALISATION */}
+          <div className="card-bento flex flex-col p-6 md:p-7 xl:col-span-3">
+            <div className="flex items-center gap-3">
+              <span className="icon-tile flex h-10 w-10 items-center justify-center rounded-xl">
+                <MapPin className="h-4 w-4 text-[#FFD879]" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="mono-label text-[10px] text-[#F2B544]">Localisation</p>
+                <h2 className="mt-0.5 text-lg font-semibold text-white">Zone d&apos;intervention</h2>
               </div>
             </div>
 
-            <div className="relative h-24 rounded-xl overflow-hidden border border-white/10">
-              <Image
-                src="/assets/building-night.jpg"
-                alt="Siège AGDAL IT El Jadida"
-                fill
-                className="object-cover"
-              />
+            <div className="mt-5 overflow-hidden rounded-2xl border border-white/10">
+              <ContactMapLoader />
+            </div>
+            <Link
+              href={contact.coordinates.googleMapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-gold-outline mt-3 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-white hover:text-[#FFD879]"
+            >
+              <MapPin className="h-3.5 w-3.5 text-[#F2B544]" aria-hidden="true" />
+              Ouvrir dans Google Maps
+              <ArrowRight className="h-3.5 w-3.5 text-[#F2B544]" aria-hidden="true" />
+            </Link>
+
+            <div className="mt-6 space-y-2 border-t border-white/10 pt-5 text-[12.5px] leading-relaxed text-[#B9C5E3]">
+              <p>
+                <span className="font-medium text-white">Sur site :</span> Sidi Bennour et El Jadida.
+              </p>
+              <p>
+                <span className="font-medium text-white">À distance :</span> partout au Maroc pour le
+                diagnostic et le suivi.
+              </p>
+            </div>
+
+            <div className="mt-auto pt-6">
+              <Link
+                href="/trust-center"
+                className="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/[0.02] p-3.5 text-[11.5px] leading-relaxed text-[#B9C5E3] transition-colors hover:border-[#F2B544]/35 hover:text-white"
+              >
+                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FFD879]" aria-hidden="true" />
+                <span>
+                  Vos données servent uniquement à vous répondre. Voir le{" "}
+                  <span className="font-medium text-[#FFD879]">Trust Center</span>.
+                </span>
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* BOTTOM BANNER (ref-06 818-905px) */}
-      <section className="relative overflow-hidden py-3.5 bg-[#020B1C] border-t border-[#D6A849]/30">
-        {/* Glowing blue Earth horizon matching ref-06 bottom */}
+      {/* CTA FINAL */}
+      <section className="relative overflow-hidden grain-overlay border-t border-white/[0.06] bg-[#020817] py-20 md:py-24">
+        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-50" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-24 w-[480px] h-[150px] rounded-[50%] bg-[radial-gradient(ellipse_at_top,rgba(47,128,255,0.45)_0%,rgba(22,139,255,0.16)_52%,transparent_75%)] border-t border-[#5BB8FF]/45 blur-[1px]"
+          className="pointer-events-none absolute -bottom-[28rem] left-1/2 h-[44rem] w-[130vw] -translate-x-1/2 rounded-[100%] border-t border-[#FFD879]/20 bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,154,60,0.28),transparent_58%)]"
         />
-        <ZelligeCorner position="bottom-right" className="opacity-55" />
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col lg:flex-row items-center justify-between gap-5 relative z-10">
-          <div className="flex items-center gap-3.5">
-            <Headphones className="w-8 h-8 text-[#F2B544] shrink-0" />
-            <div>
-              <h2 className="text-base font-bold text-white">{bottomBanner.title}</h2>
-              <p className="text-xs text-[#B9C5E3]">{bottomBanner.subtitle}</p>
-            </div>
+        <div className="relative z-10 mx-auto flex max-w-[1000px] flex-col items-center gap-6 px-6 text-center md:px-10">
+          <p className="mono-label inline-flex items-center gap-2 text-[#F2B544]">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            Ou commencez simplement par un Scan
+          </p>
+          <h2 className="display-section font-bold text-white">
+            60 minutes pour voir <span className="font-serif-editorial font-normal dawn-text">clair.</span>
+          </h2>
+          <p className="max-w-xl text-[14.5px] leading-relaxed text-[#B9C5E3]">
+            Le diagnostic BabScan est gratuit, non intrusif et sans engagement. Vous repartez avec un
+            indice de résilience et trois priorités concrètes.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <GoldButton href="/contact?solution=BabScan">Réserver mon Scan gratuit</GoldButton>
+            <OutlineGoldButton href="/solutions">Voir les solutions</OutlineGoldButton>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={`tel:${contact.phone.replace(/\s+/g, "")}`}
-              className="btn-gold px-4 py-2 text-xs inline-flex items-center gap-2"
-            >
-              <Phone className="w-3.5 h-3.5" />
-              <span>{contact.phone}</span>
-            </a>
-            <a
-              href={`mailto:${contact.email}`}
-              className="btn-gold px-4 py-2 text-xs inline-flex items-center gap-2"
-            >
-              <Mail className="w-3.5 h-3.5" />
-              <span>{contact.email}</span>
-            </a>
-          </div>
-
-          <TaglineReveal
-            text={bottomBanner.script}
-            highlightWords={["plus", "sûre"]}
-            className="text-xl md:text-2xl text-white/95"
-          />
         </div>
       </section>
     </SiteShell>

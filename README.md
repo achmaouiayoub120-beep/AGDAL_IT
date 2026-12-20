@@ -25,9 +25,9 @@ Application disponible sur `http://localhost:3000`.
 - `npm run lint` : vérification ESLint
 - `npm run qa:visual` : captures Playwright, calcul SSIM / `pixelmatch` et génération de `reference/diff/index.html` (nécessite le serveur lancé sur `http://localhost:3000` ou `BASE_URL`)
 
-## Déploiement sur Vercel
+## Déploiement sur Vercel (dépôt AGDAL_IT)
 
-1. Importer le dépôt GitHub dans **Vercel** (*Add New Project* → sélectionner `agdal-it`).
+1. Importer le dépôt GitHub dans **Vercel** (*Add New Project* → sélectionner `AGDAL_IT`).
 2. Framework Preset : **Next.js** (détecté automatiquement).
 3. Ajouter les variables d'environnement dans **Settings → Environment Variables** :
    - `AUTH_SECRET` (obligatoire en production : chaîne aléatoire 32+ caractères pour signer le cookie de session JWT).

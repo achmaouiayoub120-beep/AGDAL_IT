@@ -18,22 +18,28 @@ export const SITE_CONFIG = {
   brandSuffix: "IT",
   slogan: "La confiance comme infrastructure.",
   videoUrl: "/assets/bg-kasbah-dusk.jpg", // Modale présentation interactive (remplaçable par URL vidéo MP4/YouTube)
-  // TODO(legal): Coordonnées issues des maquettes à confirmer avant mise en production.
+  // Coordonnées issues des maquettes : masquées tant qu'elles n'ont pas été confirmées par l'équipe.
   contact: {
     addressLines: [
-      "El Jadida, Maroc",
-      "École Supérieure de Technologie",
-      "Sidi Bennour",
+      "EST Sidi Bennour",
+      "Sidi Bennour, province d'El Jadida",
+      "Maroc",
     ],
     phone: "+212 6 12 34 56 78",
     email: "contact@agdal-it.ma",
     hours: "Lun – Ven : 9h00 – 18h00",
-    // Coordonnées carte (El Jadida / axe Sidi Bennour) — à confirmer exactement avant lancement
+    verified: {
+      phone: false,
+      email: true,
+      social: false,
+    },
+    // Marqueur carte à confirmer : Sidi Bennour, province d'El Jadida
     coordinates: {
-      lat: 33.2316,
-      lng: -8.5007,
-      label: "AGDAL IT — El Jadida",
-      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=El+Jadida,+Maroc",
+      lat: 32.6547,
+      lng: -8.4286,
+      label: "AGDAL IT — Sidi Bennour (à confirmer)",
+      googleMapsUrl:
+        "https://www.google.com/maps/search/?api=1&query=Sidi+Bennour,+Maroc",
     },
   },
   social: {
@@ -43,10 +49,8 @@ export const SITE_CONFIG = {
     x: "https://x.com",
   },
   nav: [
-    { label: "Accueil", href: "/" },
-    { label: "À propos", href: "/a-propos" },
     {
-      label: "Nos Solutions",
+      label: "Solutions",
       href: "/solutions",
       dropdown: [
         {
@@ -69,35 +73,73 @@ export const SITE_CONFIG = {
           description: "Formation & sensibilisation des équipes",
           href: "/solutions/agdal-academy",
         },
+        {
+          label: "Expertises",
+          description: "Cybersécurité, cloud, réseaux & services managés",
+          href: "/expertises",
+        },
+      ],
+    },
+    { label: "Tarifs", href: "/tarifs" },
+    { label: "Méthode", href: "/methode" },
+    {
+      label: "Marché & preuves",
+      href: "/marche",
+      dropdown: [
+        {
+          label: "Marché & opportunité",
+          description: "Chiffres clés, TAM/SAM/SOM et zone de lancement",
+          href: "/marche",
+        },
+        {
+          label: "Feuille de route",
+          description: "De 2026 à 2031 : jalons et objectifs",
+          href: "/feuille-de-route",
+        },
+        {
+          label: "Dossier & Business Plan",
+          description: "Lecture guidée et PDF complet",
+          href: "/dossier",
+        },
+        {
+          label: "Trust Center",
+          description: "Ce qui est en place, en cours, planifié",
+          href: "/trust-center",
+        },
+        {
+          label: "Mode jury",
+          description: "Présentation en 8 slides, plein écran",
+          href: "/presentation",
+        },
       ],
     },
     {
-      label: "Expertises",
-      href: "/expertises",
+      label: "Ressources",
+      href: "/etudes-conseils",
       dropdown: [
         {
-          label: "Cybersécurité",
-          description: "Diagnostic, protection & conformité 09-08",
-          href: "/expertises#cybersecurite",
+          label: "Études & Conseils",
+          description: "Articles, guides et bonnes pratiques",
+          href: "/etudes-conseils",
         },
         {
-          label: "Cloud & Infrastructure",
-          description: "Cloud hybride, virtualisation & migration",
-          href: "/expertises#cloud",
+          label: "Simulateur de résilience",
+          description: "10 questions, résultat immédiat",
+          href: "/demo",
         },
         {
-          label: "Réseaux & Connectivité",
-          description: "Réseaux d'entreprise, supervision & SD-WAN",
-          href: "/expertises#reseaux",
+          label: "FAQ",
+          description: "Réponses directes aux questions fréquentes",
+          href: "/faq",
         },
         {
-          label: "Services Managés",
-          description: "Maintenance proactive & accompagnement",
-          href: "/expertises#services-manages",
+          label: "Sources & références",
+          description: "Chaque chiffre a une origine",
+          href: "/sources",
         },
       ],
     },
-    { label: "Études & Conseils", href: "/etudes-conseils" },
+    { label: "À propos", href: "/a-propos" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
 } as const;
@@ -114,7 +156,7 @@ export const HOME_CONTENT = {
     videoCta: "Voir la vidéo",
     reassurances: [
       { id: "security", label: "Sécurité renforcée" },
-      { id: "performance", label: "Performance garantie" }, // TODO(legal): reformuler/nuancer selon engagement contractuel
+      { id: "performance", label: "Performance mesurée, preuve chaque mois" },
       { id: "proximity", label: "Accompagnement de proximité" },
     ],
     locationBadge: {
@@ -141,20 +183,20 @@ export const HOME_CONTENT = {
       {
         id: "market",
         value: "144M$",
-        label: "Marché Cyber (2025)",
+        label: "Marché Cyber 2025 (ordre de grandeur)",
         tooltip: "Estimation sectorielle du marché marocain de la cybersécurité en 2025 (ordre de grandeur).",
       },
       {
         id: "projects",
         value: "160+",
-        label: "Projets annuels (2031)",
-        tooltip: "Objectif prévisionnel du Business Plan à l'horizon N+4 (2031), non un réalisé.", // TODO(legal)
+        label: "Projets/an — objectif 2031",
+        tooltip: "Objectif prévisionnel du Business Plan à l'horizon N+4 (2031), non un réalisé.",
       },
       {
         id: "quality",
-        value: "100%",
-        label: "Engagement Qualité",
-        tooltip: "Engagement de rigueur documentée sur les livrables et la relation client.", // TODO(legal)
+        value: "Engagement",
+        label: "de moyens et de délais",
+        tooltip: "Engagement de moyens, de rigueur documentée et de délais contractuels sur les livrables.",
       },
     ],
     scriptQuote: "Innover aujourd'hui, protéger demain.",
@@ -164,7 +206,7 @@ export const HOME_CONTENT = {
     titleBefore: "Un partenaire de confiance pour une ",
     titleHighlight: "transformation digitale réussie.",
     description:
-      "Fondée par une équipe passionnée d'experts en informatique, AGDAL IT place l'innovation, la qualité et la proximité au cœur de sa mission : accompagner les PME marocaines dans leur transformation digitale en toute sérénité.",
+      "Fondée par six étudiants en Cybersécurité et Technologies Cloud (EST Sidi Bennour), AGDAL IT place l'innovation, la qualité et la proximité au cœur de sa mission : accompagner les PME marocaines dans leur transformation digitale en toute sérénité.",
     cta: "En savoir plus",
     pillars: [
       "Expertise locale",
@@ -173,125 +215,6 @@ export const HOME_CONTENT = {
       "Vision africaine",
     ],
   },
-};
-
-export interface SolutionItem {
-  slug: string;
-  name: string;
-  subtitle: string;
-  shortDesc: string;
-  longDesc: string;
-  image: string;
-  cardImage: string;
-  iconKey: "shield" | "cloud" | "headset" | "graduation";
-  bullets: string[];
-  deliverables: string[];
-  pricingNote?: string;
-}
-
-export const SOLUTIONS_DATA: SolutionItem[] = [
-  {
-    slug: "babscan",
-    name: "BabScan",
-    subtitle: "Diagnostic & Cybersécurité",
-    shortDesc: "Évaluez, protégez et renforcez votre sécurité.",
-    longDesc:
-      "Évaluez, protégez et renforcez votre système d'information grâce à notre diagnostic de sécurité avancé.",
-    image: "/assets/card-babscan.jpg",
-    cardImage: "/assets/card-babscan.jpg",
-    iconKey: "shield",
-    // TODO(legal): Le Business Plan prévoit un diagnostic non intrusif par défaut ; tout test d'intrusion exige une autorisation écrite explicite.
-    bullets: [
-      "Audit de sécurité",
-      "Tests d'intrusion",
-      "Recommandations sur mesure",
-    ],
-    deliverables: [
-      "Indice de résilience sur 100 (méthode et périmètre documentés)",
-      "Revue des sauvegardes, accès, MFA, postes et Wi-Fi",
-      "Plan de protection AGDAL : 3 priorités et 3 actions concrètes",
-    ],
-    pricingNote: "Diagnostic initial structuré — périmètre défini par accord écrit préalable.",
-  },
-  {
-    slug: "babinfra",
-    name: "BabInfra",
-    subtitle: "Cloud & Infrastructure",
-    shortDesc: "Une infrastructure fiable et évolutive.",
-    longDesc:
-      "Une infrastructure fiable et évolutive pour accompagner votre croissance.",
-    image: "/assets/card-babinfra.jpg",
-    cardImage: "/assets/card-babinfra.jpg",
-    iconKey: "cloud",
-    bullets: [
-      "Cloud & Virtualisation",
-      "Réseaux & Serveurs",
-      "Migration & Optimisation",
-    ],
-    deliverables: [
-      "Dimensionnement serveurs, NAS, réseaux et licences",
-      "Préparation et tests en amont avant déploiement sur site",
-      "Documentation complète d'architecture et recette signée",
-    ],
-    pricingNote: "Projets d'intégration sur devis détaillé (prestation + matériel/cloud séparés).",
-  },
-  {
-    slug: "agdal-care",
-    name: "AGDAL Care",
-    subtitle: "Support & Maintenance",
-    shortDesc: "Un accompagnement continu et réactif.",
-    longDesc:
-      "Un accompagnement continu pour une informatique toujours opérationnelle.",
-    image: "/assets/agent-headset-1.jpg",
-    cardImage: "/assets/card-care.jpg",
-    iconKey: "headset",
-    bullets: [
-      "Assistance réactive",
-      "Maintenance préventive",
-      "Suivi personnalisé",
-    ],
-    deliverables: [
-      "Gammes proposées : Sour (Essentiel 10 postes), Borj (Pro 30 postes), Qasr (Premium 100 postes)",
-      "Test de restauration trimestriel consigné (« l'exercice d'incendie »)",
-      "Rapport mensuel « Le Bulletin du Gardien » et revue périodique",
-    ],
-    pricingNote: "Formules envisagées à partir de 1 200 DH / mois (tarifs indicatifs à valider au contrat).",
-  },
-  {
-    slug: "agdal-academy",
-    name: "AGDAL Academy",
-    subtitle: "Formation & Sensibilisation",
-    shortDesc: "Développez les compétences de vos équipes.",
-    longDesc:
-      "Développez les compétences de vos équipes en informatique.",
-    image: "/assets/academy-class.jpg",
-    cardImage: "/assets/academy-class.jpg",
-    iconKey: "graduation",
-    bullets: [
-      "Formations sur mesure",
-      "Cybersécurité",
-      "Bonnes pratiques",
-    ],
-    deliverables: [
-      "Ateliers de sensibilisation anti-hameçonnage (français & darija)",
-      "Bonnes pratiques de mots de passe, MFA et sauvegardes",
-      "Évaluation de progression avant / après session",
-    ],
-    pricingNote: "Sessions intra-entreprise sur mesure pour dirigeants et collaborateurs.",
-  },
-];
-
-export const SOLUTIONS_PAGE_CONTENT = {
-  hero: {
-    eyebrow: "NOS SOLUTIONS",
-    titleBefore: "Des solutions complètes pour une entreprise ",
-    titleHighlight: "plus sûre, plus performante.",
-    subtitle:
-      "AGDAL IT vous accompagne avec une offre intégrée alliant cybersécurité, cloud et support informatique.",
-    primaryCta: "Découvrir nos solutions",
-    videoCta: "Voir la présentation",
-  },
-  bottomCta: "Parlons de votre projet",
 };
 
 export interface TeamMember {
@@ -352,7 +275,7 @@ export const ABOUT_CONTENT = {
       {
         id: "p4",
         name: "Widad El Gharzaz",
-        role: "Développeur Senior",
+        role: "Développement & Intégration",
         photo: "/assets/team-04.jpg",
         bio: "Membre cofondateur — filière Cybersécurité et Technologies Cloud. Développement et intégration logicielle.",
       },
@@ -386,8 +309,7 @@ export const ABOUT_CONTENT = {
     },
     vision: {
       title: "Notre Vision",
-      // TODO(legal): Ambition à long terme — non présentée comme une position déjà acquise.
-      text: "Être le leader de la confiance numérique au Maroc, et un acteur clé en Afrique.",
+      text: "Notre ambition : devenir la référence de la cyber-infrastructure de proximité pour les PME marocaines.",
     },
     values: {
       title: "Nos Valeurs",
@@ -395,9 +317,8 @@ export const ABOUT_CONTENT = {
     },
     stats: [
       { value: "380K+", label: "Entreprises au Maroc" },
-      { value: "100%", label: "Engagement Qualité" },
-      // TODO(legal): "5+ Années d'expérience" vient de la maquette ; le projet AGDAL IT démarre en 2026–2027.
-      { value: "5+", label: "Années d'expérience" },
+      { value: "6", label: "Associés fondateurs" },
+      { value: "4", label: "Offres complémentaires" },
     ],
   },
 };
@@ -408,7 +329,7 @@ export const EXPERTISES_CONTENT = {
     titleBefore: "Une expertise complète pour un numérique ",
     titleHighlight: "sécurisé.",
     subtitle:
-      "Chez AGDAL IT, nous maîtrisons les technologies de pointe pour vous offrir des solutions fiables, performantes et évolutives.",
+      "Chez AGDAL IT, nous pratiquons les technologies de référence pour vous offrir des solutions fiables, performantes et évolutives.",
     primaryCta: "Découvrir notre expertise",
     videoCta: "Voir notre savoir-faire",
   },
@@ -419,14 +340,13 @@ export const EXPERTISES_CONTENT = {
       tagline: "Anticiper. Protéger. Rebondir.",
       image: "/assets/card-babscan.jpg",
       iconKey: "shield" as const,
-      // TODO(legal): "Audit & Pentest" encadré par autorisation écrite préalable ; BabScan est non intrusif par défaut.
       bullets: [
-        "Audit & Pentest",
+        "Diagnostic non intrusif",
         "Protection des infrastructures",
-        "Conformité & RGPD",
+        "Conformité loi 09-08",
       ],
       detail:
-        "Évaluation des risques, durcissement des postes et serveurs, mise en place de la double authentification (MFA), tests de restauration trimestriels et alignement loi 09-08.",
+        "Évaluation des risques, durcissement des postes et serveurs, mise en place de la double authentification (MFA), tests de restauration trimestriels et alignement loi 09-08. Scan non intrusif par défaut ; tests d'intrusion uniquement sur autorisation écrite et périmètre défini.",
     },
     {
       id: "cloud",
@@ -462,9 +382,8 @@ export const EXPERTISES_CONTENT = {
       tagline: "Un support fiable, en continu.",
       image: "/assets/agent-headset-2.jpg",
       iconKey: "settings" as const,
-      // TODO(legal): Délais et plages horaires définis au contrat (le Business Plan ne promet pas un SOC 24/7 permanent au lancement).
       bullets: [
-        "Assistance & Support 24/7",
+        "Support à délais contractuels (4 h / 1 h)",
         "Maintenance proactive",
         "Conseil & Accompagnement",
       ],
@@ -473,10 +392,10 @@ export const EXPERTISES_CONTENT = {
     },
   ],
   technologies: {
-    label: "Nos technologies de référence",
+    label: "Technologies que nous pratiquons",
     disclaimer:
-      "Marques et technologies citées à titre indicatif pour les environnements maîtrisés ou intégrés — n'impliquent aucun partenariat officiel ni certification éditeur sans mention explicite.",
-    badge: "Qualité & Conformité",
+      "Marques et technologies citées à titre indicatif pour les environnements pratiqués ou intégrés — n'impliquent aucun partenariat officiel ni certification éditeur sans mention explicite.",
+    badge: "Méthode & rigueur",
     items: [
       "Microsoft Azure",
       "AWS",
@@ -487,6 +406,7 @@ export const EXPERTISES_CONTENT = {
       "Cisco",
       "Palo Alto",
     ],
+    practiced: ["VMware", "Docker", "Linux"],
   },
   whyUs: {
     eyebrow: "POURQUOI CHOISIR AGDAL IT ?",
@@ -495,11 +415,10 @@ export const EXPERTISES_CONTENT = {
     description:
       "Nous combinons expertise technique, proximité et engagement pour accompagner votre croissance durable.",
     stats: [
-      // TODO(legal): "+5 ans d'expertise" issu de la maquette ; à valider juridiquement.
-      { icon: "rocket", value: "+5 ans", label: "d'expertise" },
-      { icon: "handshake", value: "100%", label: "Engagement" },
+      { icon: "rocket", value: "6", label: "associés" },
+      { icon: "handshake", value: "4", label: "offres" },
       { icon: "pin", value: "Maroc", label: "Proximité locale" },
-      { icon: "star", value: "Excellence", label: "Qualité de service" },
+      { icon: "star", value: "1", label: "contrat unique" },
     ],
     cta: "Nous contacter",
   },
@@ -523,12 +442,15 @@ export const ARTICLES_DATA: ArticleItem[] = [
     category: "Cybersécurité",
     date: "15 Nov. 2026",
     title: "Les 10 bonnes pratiques pour sécuriser votre PME",
-    excerpt: "Découvrez les gestes essentiels pour protéger votre entreprise...",
+    excerpt:
+      "Découvrez les dix gestes essentiels pour protéger votre PME : MFA, sauvegardes testées, mises à jour et sensibilisation.",
     image: "/assets/article-cyber.jpg",
     readTime: "5 min",
     tags: ["PME", "MFA", "Sauvegardes", "Hygiène numérique"],
     body: [
-      "Pour une PME de 5 à 100 postes, la majorité des incidents évitables reposent sur des fondamentaux simples mais appliqués avec régularité : activation de l'authentification multifacteur (MFA), séparation des comptes administrateurs et sauvegardes isolées.",
+      "Pour une PME de 5 à 100 postes, la majorité des incidents évitables reposent sur des fondamentaux simples mais appliqués avec régularité. Voici les dix bonnes pratiques que nous recommandons de mettre en place avant tout investissement lourd.",
+      "1. Activer l'authentification multifacteur (MFA) sur la messagerie et les accès administrateur. 2. Séparer les comptes administrateur des comptes utilisés au quotidien. 3. Mettre en place des sauvegardes 3-2-1, dont une copie isolée ou hors ligne. 4. Tester une restauration complète au moins une fois par trimestre. 5. Appliquer les correctifs de sécurité chaque mois sur les postes et les serveurs.",
+      "6. Tenir un inventaire à jour des postes, logiciels, licences et accès. 7. Déployer un gestionnaire de mots de passe plutôt que des mots de passe partagés. 8. Isoler le Wi-Fi invité du réseau interne. 9. Sensibiliser les équipes à l'hameçonnage renforcé par l'IA. 10. Rédiger une procédure écrite de réponse aux incidents et revoir les accès chaque année.",
       "Une copie de sauvegarde non testée ne garantit pas la reprise d'activité. AGDAL IT recommande un test de restauration trimestriel consigné (« l'exercice d'incendie ») afin de mesurer le délai réel de récupération.",
       "Enfin, la sensibilisation des équipes face aux tentatives d'hameçonnage renforcées par l'IA réduit fortement l'exposition opérationnelle sans alourdir le quotidien.",
     ],
@@ -538,7 +460,8 @@ export const ARTICLES_DATA: ArticleItem[] = [
     category: "Cloud",
     date: "08 Nov. 2026",
     title: "Pourquoi migrer vers le Cloud ?",
-    excerpt: "Avantages, cas d'usage et conseils pour une migration réussie...",
+    excerpt:
+      "Avantages, cas d'usage et conseils pour réussir une migration cloud maîtrisée et réversible.",
     image: "/assets/article-cloud.jpg",
     readTime: "6 min",
     tags: ["Cloud", "Réversibilité", "Infrastructure", "Maroc"],
@@ -553,7 +476,8 @@ export const ARTICLES_DATA: ArticleItem[] = [
     category: "Conseils",
     date: "01 Nov. 2026",
     title: "Digitalisation des PME : par où commencer ?",
-    excerpt: "Guide pratique pour une transition numérique maîtrisée...",
+    excerpt:
+      "Guide pratique pour une transition numérique maîtrisée, de l'inventaire au support quotidien.",
     image: "/assets/article-conseils.jpg",
     readTime: "4 min",
     tags: ["Transformation digitale", "Gouvernance", "PME Maroc"],
@@ -568,7 +492,8 @@ export const ARTICLES_DATA: ArticleItem[] = [
     category: "Bulletin",
     date: "25 Oct. 2026",
     title: "Bulletin du Gardien #1",
-    excerpt: "Actualités, analyses et conseils sécurité du mois...",
+    excerpt:
+      "Le premier numéro du Bulletin du Gardien : actualités, analyses et conseils sécurité du mois.",
     image: "/assets/article-bulletin.jpg",
     readTime: "3 min",
     tags: ["Bulletin du Gardien", "Windows Server", "Veille PME"],
@@ -605,10 +530,9 @@ export const RESOURCES_CONTENT = {
   },
   benefits: [
     { icon: "book", label: "Expertise locale au Maroc" },
-    // TODO(legal): Libellés issus de la maquette à valider selon les certifications effectivement détenues.
-    { icon: "shield", label: "Conseils certifiés et fiables" },
+    { icon: "shield", label: "Conseils sourcés et vérifiables" },
     { icon: "handshake", label: "Accompagnement personnalisé" },
-    { icon: "headset", label: "Support réactif 24/7" },
+    { icon: "headset", label: "Support à délais contractuels (4 h / 1 h)" },
   ],
   quote: {
     before: "« Une connaissance partagée pour une ",
