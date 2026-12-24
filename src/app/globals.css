@@ -1005,3 +1005,41 @@ html[data-reduce-motion="true"] .hero-video { display: none; }
 }
 .hero-media-frame { position: relative; overflow: hidden; isolation: isolate; }
 .hero-media-frame .hero-video { object-position: 50% 50%; }
+
+/* Carrousel technologies — marquee infini, transform uniquement.
+   Logos couleur sur cartes ivoire, lisibles dans les 2 thèmes. */
+.tech-carousel { display: grid; gap: 14px; }
+.tech-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  outline: none;
+}
+.tech-marquee:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 14px; }
+.tech-track {
+  display: flex; gap: 14px; width: max-content; margin: 0; padding: 4px 0;
+  list-style: none; will-change: transform; padding-right: 14px;
+}
+.tech-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  min-width: 176px; padding: 18px 20px 14px;
+  background: linear-gradient(180deg, #FFFDF7, #FAF3E3);
+  border: 1px solid var(--border-gold);
+  border-radius: 16px; box-shadow: var(--shadow-card);
+}
+.tech-logo { display: flex; align-items: center; height: 46px; margin-bottom: 9px; }
+.tech-logo-img { width: auto; height: 40px; max-width: 128px; object-fit: contain; }
+.tech-name { font-size: 15.5px; font-weight: 650; letter-spacing: .01em; color: #0A1230; white-space: nowrap; }
+.tech-category { font-size: 11px; font-weight: 550; letter-spacing: .13em; text-transform: uppercase; color: #8A5A00; white-space: nowrap; }
+.tech-carousel--band .tech-card { min-width: 150px; padding: 13px 17px 11px; box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .tech-track { animation: techScroll 46s linear infinite; }
+  .tech-track--reverse { animation-direction: reverse; }
+  .tech-carousel--band .tech-track { animation-duration: 64s; }
+  .tech-marquee:hover .tech-track,
+  .tech-marquee:focus-within .tech-track { animation-play-state: paused; }
+  @keyframes techScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scrollbar-width: thin; }
+}

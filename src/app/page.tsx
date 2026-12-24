@@ -6,6 +6,7 @@ import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
 import { GateArch, GateDivider } from "@/components/ui/GateArch";
 import { Reveal, Counter, Magnetic, HeroVideo } from "@/components/sections/Experience";
 import { SourceLink } from "@/components/ui/SourceLink";
+import { TechBand } from "@/components/sections/TechCarousel";
 import { HOME_V2 } from "@/content/home-v2";
 import { TRUST_ITEMS } from "@/content/v2";
 
@@ -214,6 +215,24 @@ export default function HomePage() {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Bandeau technologies — défilement continu, texte seul */}
+      <section aria-label="Technologies étudiées ou envisagées" className="border-y border-white/[0.06] bg-[#020817] py-10 md:py-12">
+        <div className="mx-auto max-w-[1240px] px-6 md:px-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="text-[15px] font-semibold text-white">
+              Technologies étudiées ou envisagées
+            </h2>
+            <p className="text-[11.5px] text-[#B9C5E3]/75">
+              Citées à titre indicatif — aucun partenariat ni certification éditeur revendiqués.{" "}
+              <Link href="/expertises" className="editorial-link">Voir nos expertises →</Link>
+            </p>
+          </div>
+          <div className="mt-6">
+            <TechBand />
           </div>
         </div>
       </section>

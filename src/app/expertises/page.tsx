@@ -19,6 +19,7 @@ import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
 import { MotionReveal } from "@/components/sections/MotionReveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { EXPERTISES_CONTENT } from "@/content/site";
+import { TechCarousel } from "@/components/sections/TechCarousel";
 
 const PILLAR_ICONS = {
   shield: ShieldCheck,
@@ -26,12 +27,6 @@ const PILLAR_ICONS = {
   network: Network,
   settings: Settings,
 } as const;
-
-const TECH_DOMAINS = [
-  { domain: "Cloud", items: ["Microsoft Azure", "AWS"] },
-  { domain: "Virtualisation & conteneurs", items: ["VMware", "Docker", "Linux"] },
-  { domain: "Réseau & sécurité périmétrique", items: ["Fortinet", "Cisco", "Palo Alto"] },
-] as const;
 
 const WHY_STATS = [
   { icon: Rocket, value: "6", label: "associés" },
@@ -58,7 +53,7 @@ export default function ExpertisesPage() {
         title="Une expertise complète pour un numérique sécurisé."
         highlightWords={["sécurisé."]}
         description="AGDAL IT, projet en pré-création, prépare des infrastructures lisibles et évolutives pour les PME marocaines, en étudiant les technologies adaptées à chaque socle."
-        meta="Technologies étudiées ou envisagées, citées à titre indicatif — sans partenariat officiel, sans certification éditeur et sans logo vendeur."
+        meta="Technologies étudiées ou envisagées, citées à titre indicatif — sans partenariat officiel ni certification éditeur revendiqués."
       >
         <GoldButton href="/contact">Échanger sur votre socle</GoldButton>
         <OutlineGoldButton href="#piliers">Explorer les quatre piliers</OutlineGoldButton>
@@ -160,26 +155,8 @@ export default function ExpertisesPage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {TECH_DOMAINS.map((group) => (
-              <article
-                key={group.domain}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
-              >
-                <p className="mono-label text-[#F2B544]">{group.domain}</p>
-                <ul className="mt-4 space-y-2.5">
-                  {group.items.map((name) => (
-                    <li key={name} className="flex items-center gap-2.5 text-[15px] font-medium text-white">
-                      <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#F2B544]" />
-                      {name}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 text-[11px] uppercase tracking-[0.14em] text-[#B9C5E3]/70">
-                  Étudiée ou envisagée
-                </p>
-              </article>
-            ))}
+          <div className="mt-10">
+            <TechCarousel />
           </div>
 
           <div className="mt-6 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4">

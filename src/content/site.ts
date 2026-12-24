@@ -399,7 +399,7 @@ export const EXPERTISES_CONTENT = {
   technologies: {
     label: "Technologies étudiées ou envisagées",
     disclaimer:
-      "Technologies citées à titre indicatif, étudiées ou envisagées pour de futurs déploiements — aucun partenariat officiel, aucune certification éditeur et aucun logo vendeur ne sont revendiqués à ce stade du projet en pré-création.",
+      "Technologies citées à titre indicatif, étudiées ou envisagées pour de futurs déploiements — aucun partenariat officiel ni certification éditeur ne sont revendiqués ; les logos identifient les technologies citées à ce stade du projet en pré-création.",
     badge: "Méthode & rigueur",
     items: [
       "Microsoft Azure",
