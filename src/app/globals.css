@@ -1048,7 +1048,42 @@ html[data-reduce-motion="true"] .hero-video { display: none; }
    à gauche pour le titre, sujets à droite. Plus bas que le hero accueil. */
 .service-hero { min-height: min(92svh, 860px); }
 .service-hero .hero-media img, .service-hero .hero-video { object-position: 62% 50%; }
+/* BabInfra : ingénieur et baie à droite, gauche déjà sombre. */
+.service-hero--babinfra .hero-media img, .service-hero--babinfra .hero-video { object-position: 68% 50%; }
+/* AGDAL Lab : arche dorée à gauche sur mur navy, équipe centre-droit —
+   cadrage décalé à droite et voile gauche renforcé pour le titre. */
+.service-hero--agdal-lab .hero-media img, .service-hero--agdal-lab .hero-video { object-position: 70% 50%; }
+.service-hero--agdal-lab .hero-veil {
+  background:
+    linear-gradient(180deg, rgba(2,8,23,.55) 0%, transparent 26%, transparent 62%, rgba(2,8,23,.88) 100%),
+    linear-gradient(90deg, rgba(2,8,23,.96) 0%, rgba(2,8,23,.88) 46%, rgba(2,8,23,.4) 72%, rgba(2,8,23,.14) 100%);
+}
+html[data-theme="light"] .service-hero--agdal-lab .hero-veil {
+  background:
+    linear-gradient(180deg, rgba(250,246,236,.5) 0%, transparent 26%, transparent 64%, rgba(250,246,236,.92) 100%),
+    linear-gradient(90deg, rgba(250,246,236,.97) 0%, rgba(250,246,236,.92) 48%, rgba(250,246,236,.44) 74%, rgba(250,246,236,.12) 100%);
+}
+/* AGDAL Care : technicien centre-gauche, écrans à droite — cadrage bas
+   pour repousser le sujet à droite du titre, voile gauche renforcé. */
+.service-hero--agdal-care .hero-media img, .service-hero--agdal-care .hero-video { object-position: 30% 50%; }
+.service-hero--agdal-care .hero-veil, .service-hero--agdal-academy .hero-veil {
+  background:
+    linear-gradient(180deg, rgba(2,8,23,.58) 0%, transparent 26%, transparent 60%, rgba(2,8,23,.9) 100%),
+    linear-gradient(90deg, rgba(2,8,23,.96) 0%, rgba(2,8,23,.9) 48%, rgba(2,8,23,.42) 74%, rgba(2,8,23,.16) 100%);
+}
+html[data-theme="light"] .service-hero--agdal-care .hero-veil,
+html[data-theme="light"] .service-hero--agdal-academy .hero-veil {
+  background:
+    linear-gradient(180deg, rgba(250,246,236,.54) 0%, transparent 26%, transparent 62%, rgba(250,246,236,.94) 100%),
+    linear-gradient(90deg, rgba(250,246,236,.97) 0%, rgba(250,246,236,.93) 50%, rgba(250,246,236,.46) 76%, rgba(250,246,236,.14) 100%);
+}
+/* AGDAL Academy : formateur à droite, fenêtre lumineuse à gauche. */
+.service-hero--agdal-academy .hero-media img, .service-hero--agdal-academy .hero-video { object-position: 68% 50%; }
 @media (max-width: 767px) {
   .service-hero { min-height: min(94svh, 780px); }
   .service-hero .hero-media img, .service-hero .hero-video { object-position: 66% 50%; }
+  .service-hero--babinfra .hero-media img, .service-hero--babinfra .hero-video { object-position: 72% 50%; }
+  .service-hero--agdal-lab .hero-media img, .service-hero--agdal-lab .hero-video { object-position: 74% 50%; }
+  .service-hero--agdal-care .hero-media img, .service-hero--agdal-care .hero-video { object-position: 38% 50%; }
+  .service-hero--agdal-academy .hero-media img, .service-hero--agdal-academy .hero-video { object-position: 72% 50%; }
 }

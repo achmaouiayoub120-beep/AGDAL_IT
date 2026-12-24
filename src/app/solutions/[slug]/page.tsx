@@ -78,7 +78,7 @@ export default async function SolutionDetailPage({
            thème. Activer via videoBackground dans solutions-v2.ts. */
         <section
           aria-label={`Présentation ${solution.name}`}
-          className="hero-cinema service-hero relative overflow-hidden bg-[#020817] pt-28 md:pt-32"
+          className={`hero-cinema service-hero service-hero--${solution.slug} relative overflow-hidden bg-[#020817] pt-28 md:pt-32`}
         >
           <div aria-hidden="true" className="hero-media">
             <Image
