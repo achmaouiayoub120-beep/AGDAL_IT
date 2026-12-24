@@ -29,7 +29,7 @@ export function ContactForm({
   );
   const [serverMsg, setServerMsg] = useState("");
 
-  const validSolutions = ["BabScan", "BabInfra", "AGDAL Care", "AGDAL Academy", "Autre"] as const;
+  const validSolutions = ["BabScan", "BabInfra", "AGDAL Lab", "AGDAL Care", "AGDAL Academy", "Autre"] as const;
   const initialSol = validSolutions.includes(
     defaultSolution as (typeof validSolutions)[number]
   )
@@ -67,7 +67,7 @@ export function ContactForm({
         return;
       }
       setSubmitState("success");
-      setServerMsg(json.message || "Merci, nous vous répondons sous 24h.");
+      setServerMsg(json.message || "Merci, nous vous répondons sous 48 h ouvrées.");
       reset({ solution: initialSol, budget: "", website: "", message: defaultMessage ?? "" });
     } catch {
       setSubmitState("error");

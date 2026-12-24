@@ -8,7 +8,7 @@ import { METHOD_STEPS } from "@/content/v2";
 export const metadata: Metadata = {
   title: "Notre méthode en 5 étapes",
   description:
-    "Écouter, diagnostiquer sans intrusif, prioriser sous 24 h, intégrer avec une recette signée, transmettre et suivre : la méthode AGDAL IT.",
+    "Écouter, diagnostiquer sans intrusif, prioriser sous 48 h ouvrées, intégrer avec une recette signée, transmettre et suivre : la méthode AGDAL IT.",
   alternates: { canonical: "/methode" },
 };
 

@@ -92,7 +92,7 @@ export const DEMO_USER = {
   roleLabel: "Client PME",
   company: "PME Démo — El Jadida",
   email: "demo@agdal-it.ma",
-  phone: "+212 6 12 34 56 78",
+  phone: "+212 6 00 00 00 00",
   avatar: "/assets/team-01.jpg",
 };
 

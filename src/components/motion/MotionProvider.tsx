@@ -68,7 +68,15 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       void setup();
     }
 
-    void setup();
+    // Différé en idle : le défilement fluide ne doit pas concurrencer
+    // le rendu initial ni le LCP (Lighthouse mobile).
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(() => void setup(), { timeout: 2500 });
+    } else {
+      timeoutId = setTimeout(() => void setup(), 1200);
+    }
     window.addEventListener(PREFERENCES_EVENT, refresh);
 
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -76,6 +84,8 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       cancelled = true;
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      if (timeoutId !== undefined) clearTimeout(timeoutId);
       window.removeEventListener(PREFERENCES_EVENT, refresh);
       media.removeEventListener("change", refresh);
       teardown();

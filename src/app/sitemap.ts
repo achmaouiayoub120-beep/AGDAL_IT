@@ -3,7 +3,7 @@ import { ARTICLES_DATA } from "@/content/site";
 import { SOLUTIONS_V2 } from "@/content/solutions-v2";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://agdal-it.ma";
+  const baseUrl = "https://agdal-it.vercel.app";
   const staticRoutes = [
     "",
     "/a-propos",

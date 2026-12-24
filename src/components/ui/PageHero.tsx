@@ -28,11 +28,7 @@ export function PageHero({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(1000px 480px at 12% -10%, rgba(242,181,68,0.15), transparent 60%), radial-gradient(900px 520px at 100% 0%, rgba(47,128,255,0.18), transparent 56%), linear-gradient(180deg, #020817 0%, #04102A 100%)",
-        }}
+        className="hero-bg pointer-events-none absolute inset-0"
       />
       <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-70" />
       <div
@@ -55,7 +51,7 @@ export function PageHero({
             {eyebrow}
           </div>
           <span className="mono-label hidden text-[9.5px] text-[#B9C5E3]/45 sm:inline">
-            AGDAL IT · Sidi Bennour — El Jadida
+            AGDAL IT · El Jadida — Casablanca
           </span>
         </div>
 

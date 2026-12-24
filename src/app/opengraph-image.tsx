@@ -105,7 +105,7 @@ export default function OpengraphImage() {
               textTransform: "uppercase",
             }}
           >
-            agdal-it.ma
+            agdal-it.vercel.app
           </div>
         </div>
 
@@ -123,7 +123,7 @@ export default function OpengraphImage() {
             }}
           >
             <div style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: "#FFD879", display: "flex" }} />
-            Sidi Bennour — El Jadida
+            El Jadida — Casablanca
           </div>
           <div
             style={{

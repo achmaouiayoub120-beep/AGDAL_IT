@@ -1,14 +1,14 @@
 export const HOME_V2 = {
   hero: {
-    kicker: "Cybersécurité & cloud · Sidi Bennour — El Jadida",
-    kickerShort: "Cybersécurité & cloud · Sidi Bennour",
+    kicker: "Cybersécurité & cloud · El Jadida — Casablanca",
+    kickerShort: "Cybersécurité & cloud · El Jadida",
     titleLine1: "Votre entreprise a un angle mort.",
     titleLine2: "Nous l'éclairons.",
     description:
       "AGDAL IT diagnostique, protège et accompagne les PME marocaines : un scan non intrusif de 60 minutes, des délais écrits et zéro jargon inutile.",
     primaryCta: "Réserver mon Scan gratuit",
     secondaryCta: "Estimer ma résilience",
-    trustLine: "Sans engagement · Rapport sous 24 h ouvrées · À distance ou sur site",
+    trustLine: "Sans engagement · Synthèse sous 48 h ouvrées · À distance ou sur site",
     radar: {
       kicker: "BabScan · diagnostic éclair",
       caption: "Aperçu du livrable",
@@ -25,7 +25,7 @@ export const HOME_V2 = {
       footer: [
         { value: "60 min", label: "Durée du Scan" },
         { value: "0 DH", label: "Sans engagement" },
-        { value: "24 h", label: "Rapport (heures ouvrées)" },
+        { value: "48 h", label: "Rapport (heures ouvrées)" },
       ],
     },
   },
@@ -47,7 +47,7 @@ export const HOME_V2 = {
         number: "02",
         label: "Le point du jour",
         title: "Le diagnostic",
-        text: "60 minutes d'observation non intrusive. Vous recevez un indice de résilience sur 100 et trois actions prioritaires sous 24 h ouvrées.",
+        text: "60 minutes d'observation non intrusive. Vous recevez un indice de résilience sur 100 et trois actions prioritaires sous 48 h ouvrées.",
         href: "/demo",
         cta: "Tester le simulateur",
       },
@@ -73,7 +73,7 @@ export const HOME_V2 = {
     { value: "380 230", label: "Entreprises actives au Maroc", sourceId: "S1", note: "2024" },
     { value: "144 M$", label: "Marché cyber marocain 2025", sourceId: "S2", note: "Ordre de grandeur" },
     { value: "60 min", label: "Durée du Scan BabScan", sourceId: "S13", note: "Gratuit et non intrusif" },
-    { value: "24 h", label: "Délai de remise du rapport", sourceId: "S13", note: "Heures ouvrées" },
+    { value: "48 h", label: "Délai de remise du rapport", sourceId: "S13", note: "Heures ouvrées" },
   ],
   offers: {
     eyebrow: "Les offres",
@@ -86,7 +86,7 @@ export const HOME_V2 = {
         price: "Gratuit · 60 min",
         description:
           "Un état des lieux non intrusif de votre socle : sauvegardes, accès, réseau et pratiques. Un rapport lisible, même si aucune action critique n'est nécessaire.",
-        points: ["Non intrusif", "Indice de résilience /100", "Rapport sous 24 h ouvrées"],
+        points: ["Non intrusif", "Indice de résilience /100", "Synthèse sous 48 h ouvrées"],
         href: "/solutions/babscan",
         cta: "Réserver un Scan",
         featured: true,
@@ -147,7 +147,7 @@ export const HOME_V2 = {
       {
         number: "03",
         title: "Prioriser",
-        duration: "Sous 24 h ouvrées",
+        duration: "Sous 48 h ouvrées",
         text: "Un rapport lisible, un indice /100 et trois actions classées par urgence.",
       },
     ],
@@ -164,7 +164,7 @@ export const HOME_V2 = {
     kicker: "Le prochain pas",
     title: "Commencez par un Scan gratuit de 60 minutes.",
     description:
-      "Aucun engagement. Un rapport clair sous 24 h ouvrées. Si tout va bien, nous vous le dirons aussi.",
+      "Aucun engagement. Un rapport clair sous 48 h ouvrées. Si tout va bien, nous vous le dirons aussi.",
     primary: "Réserver mon Scan gratuit",
     secondary: "Voir le dossier complet",
   },

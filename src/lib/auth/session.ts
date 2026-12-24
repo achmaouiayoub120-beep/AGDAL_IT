@@ -1,12 +1,23 @@
 import { SignJWT, jwtVerify } from "jose";
-import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 
 export const SESSION_COOKIE_NAME = "agdal_client_session";
 
+/**
+ * Le secret de session vient UNIQUEMENT de l'environnement.
+ * Aucun secret de secours codé en dur : sans AUTH_SECRET (32+ caractères),
+ * aucune session ne peut être émise ni vérifiée - échec propre et explicite.
+ */
+export class AuthConfigError extends Error {
+  constructor() {
+    super("AUTH_SECRET manquant ou trop court (32 caractères minimum).");
+    this.name = "AuthConfigError";
+  }
+}
+
 function getJwtSecret(): Uint8Array {
-  const secret =
-    process.env.AUTH_SECRET || "agdal-it-local-demo-secret-key-2026-change-in-prod";
+  const secret = process.env.AUTH_SECRET;
+  if (!secret || secret.length < 32) throw new AuthConfigError();
   return new TextEncoder().encode(secret);
 }
 
@@ -18,52 +29,17 @@ export interface SessionUser {
   isDemo: boolean;
 }
 
-// Hash précalculé de "Demo#2026" via bcrypt (10 rounds) — vérifié côté serveur uniquement
-const DEMO_EMAIL = "demo@agdal-it.ma";
-const DEMO_PASSWORD_HASH = bcrypt.hashSync("Demo#2026", 8);
-
-export async function verifyDemoCredentials(
-  email: string,
-  password: string
-): Promise<SessionUser | null> {
-  if (email.trim().toLowerCase() !== DEMO_EMAIL) {
-    return null;
-  }
-  const ok = await bcrypt.compare(password, DEMO_PASSWORD_HASH);
-  if (!ok) return null;
-
-  return {
-    id: "usr-demo-01",
-    email: DEMO_EMAIL,
-    name: "Ayoub Achmaoui",
-    roleLabel: "Client PME",
-    isDemo: true,
-  };
-}
-
-export async function createSessionToken(
-  user: SessionUser,
-  rememberMe = false
-): Promise<string> {
-  const expiration = rememberMe ? "30d" : "24h";
-  return new SignJWT({
-    sub: user.id,
-    email: user.email,
-    name: user.name,
-    roleLabel: user.roleLabel,
-    isDemo: user.isDemo,
-  })
+export async function createSessionToken(user: SessionUser, rememberMe = false): Promise<string> {
+  return new SignJWT({ sub: user.id, email: user.email, name: user.name, roleLabel: user.roleLabel, isDemo: user.isDemo })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime(expiration)
+    .setExpirationTime(rememberMe ? "30d" : "24h")
     .sign(getJwtSecret());
 }
 
-export async function verifySessionToken(
-  token: string
-): Promise<SessionUser | null> {
+export async function verifySessionToken(token: string): Promise<SessionUser | null> {
   try {
-    const { payload } = await jwtVerify(token, getJwtSecret());
+    const { payload } = await jwtVerify(token, getJwtSecret(), { algorithms: ["HS256"] });
     if (!payload.sub || typeof payload.email !== "string") return null;
     return {
       id: payload.sub,

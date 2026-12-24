@@ -23,6 +23,7 @@ export const contactSchema = z.object({
   solution: z.enum([
     "BabScan",
     "BabInfra",
+    "AGDAL Lab",
     "AGDAL Care",
     "AGDAL Academy",
     "Autre",

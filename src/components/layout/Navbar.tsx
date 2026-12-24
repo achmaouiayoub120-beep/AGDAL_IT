@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Headphones } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { SITE_CONFIG } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,8 @@ export function Navbar() {
   } | null>(null);
   const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
 
+  const burgerRef = useRef<HTMLButtonElement | null>(null);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
   const openDropdown = dropdownState?.path === pathname ? dropdownState.label : null;
   const mobileOpen = mobileOpenPath === pathname;
 
@@ -38,6 +41,36 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const drawer = drawerRef.current;
+    const burger = burgerRef.current;
+    const focusables = () =>
+      Array.from(
+        drawer?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []
+      );
+    focusables()[0]?.focus();
+    const onTab = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onTab);
+    return () => {
+      document.removeEventListener("keydown", onTab);
+      burger?.focus();
+    };
+  }, [mobileOpen]);
+
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(href + "/");
@@ -56,8 +89,12 @@ export function Navbar() {
         <BrandLogo size="md" />
 
         {/* Desktop Navigation */}
-        <nav aria-label="Navigation principale" className="hidden xl:flex items-center gap-4 2xl:gap-6">
-          {SITE_CONFIG.nav.map((item) => {
+        <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-3 2xl:gap-5">
+          {SITE_CONFIG.nav
+            .filter((item) =>
+              ["Solutions", "Tarifs", "Méthode", "À propos", "Contact"].includes(item.label)
+            )
+            .map((item) => {
             const active = isActive(item.href);
             const hasDropdown = Boolean(item.dropdown?.length);
 
@@ -145,12 +182,12 @@ export function Navbar() {
 
         {/* Right CTA + Animated Burger Toggle */}
         <div className="flex items-center gap-2.5">
+          <ThemeToggle />
           <Link
-            href="/presentation"
-            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 text-[13px] font-medium text-white/85 hover:text-[#FFD879] transition-colors duration-300 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] whitespace-nowrap"
+            href="/contact?solution=BabScan"
+            className="btn-gold hidden md:inline-flex items-center gap-1.5 px-4 py-2.5 text-[13px] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879]"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FFD879] animate-pulse" aria-hidden="true" />
-            Mode Jury
+            BabScan gratuit
           </Link>
           <Link
             href="/espace-client/login"
@@ -168,7 +205,7 @@ export function Navbar() {
             aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpenPath((prev) => (prev === pathname ? null : pathname))}
-            className="xl:hidden w-11 h-11 rounded-xl border border-[#F2B544]/45 bg-[#081528]/85 flex flex-col items-center justify-center gap-1.5 text-white cursor-pointer active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879]"
+            ref={burgerRef} className="lg:hidden w-11 h-11 rounded-xl border border-[#F2B544]/45 bg-[#081528]/85 flex flex-col items-center justify-center gap-1.5 text-white cursor-pointer active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879]"
           >
             <span
               className={cn(
@@ -194,7 +231,7 @@ export function Navbar() {
 
       {/* Mobile Fullscreen Drawer with staggered entrance */}
       {mobileOpen && (
-        <div className="xl:hidden fixed inset-x-0 top-[84px] md:top-[92px] bottom-0 bg-[#020B1D]/96 backdrop-blur-2xl border-t border-[#D6A849]/25 overflow-y-auto px-6 py-6 z-40">
+        <div ref={drawerRef} role="dialog" aria-modal="true" aria-label="Menu" className="lg:hidden fixed inset-x-0 top-[84px] md:top-[92px] bottom-0 bg-[#020B1D]/96 backdrop-blur-2xl border-t border-[#D6A849]/25 overflow-y-auto px-6 py-6 z-40">
           <nav className="flex flex-col gap-3">
             {SITE_CONFIG.nav.map((item, index) => (
               <div

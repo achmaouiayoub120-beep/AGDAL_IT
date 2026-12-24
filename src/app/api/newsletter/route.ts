@@ -23,10 +23,22 @@ export async function POST(request: Request) {
       );
     }
 
+    // Aucun prestataire d'envoi configuré : pas de fausse confirmation.
+    // L'inscription ne sera confirmée que lorsqu'un service réel
+    // (RESEND_API_KEY + audience) l'aura acceptée.
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json(
+        {
+          error:
+            "Le Bulletin du Gardien n'est pas encore actif. Écrivez-nous à contact@agdal-it.ma pour être prévenu du lancement.",
+        },
+        { status: 503 }
+      );
+    }
     portalRepository.saveNewsletter(parsed.data.email);
     return NextResponse.json({
       ok: true,
-      message: "Inscription confirmée au Bulletin du Gardien.",
+      message: "Inscription enregistrée au Bulletin du Gardien.",
     });
   } catch {
     return NextResponse.json(

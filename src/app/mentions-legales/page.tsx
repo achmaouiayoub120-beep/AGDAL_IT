@@ -20,13 +20,18 @@ export default function MentionsLegalesPage() {
             <div>
               <h2 className="text-base font-semibold text-[#FFD879] mb-1">1. Éditeur du projet</h2>
               <p>
-                <strong>AGDAL IT</strong> — Projet entrepreneurial en cours de structuration juridique (forme SARL envisagée), porté par l&apos;équipe fondatrice (EST Sidi Bennour, Université Chouaïb Doukkali, El Jadida, Maroc).
+                <strong>AGDAL IT</strong> — Projet entrepreneurial en cours de structuration juridique (forme SARL envisagée), porté par l&apos;équipe fondatrice, étudiants à l&apos;EST Sidi Bennour (Université Chouaïb Doukkali).
               </p>
               <p className="mt-1">
-                Contact indicatif : {SITE_CONFIG.contact.email}
-                {SITE_CONFIG.contact.verified.phone
-                  ? ` · ${SITE_CONFIG.contact.phone}`
-                  : " — téléphone à confirmer"}
+                Contact :{" "}
+                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="text-[#FFD879] hover:underline">
+                  {SITE_CONFIG.contact.email}
+                </a>{" "}
+                ·{" "}
+                <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, "")}`} className="text-[#FFD879] hover:underline">
+                  {SITE_CONFIG.contact.phone}
+                </a>{" "}
+                (téléphone et WhatsApp). Siège envisagé à El Jadida ; Casablanca, première agence prévue.
               </p>
             </div>
 

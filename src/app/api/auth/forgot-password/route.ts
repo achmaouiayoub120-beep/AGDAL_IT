@@ -1,23 +1,13 @@
 import { NextResponse } from "next/server";
-import { newsletterSchema } from "@/lib/validation/schemas";
 
-export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const parsed = newsletterSchema.safeParse(body);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Veuillez saisir une adresse email valide." },
-        { status: 400 }
-      );
-    }
-
-    return NextResponse.json({
-      ok: true,
-      message:
-        "Si un compte est associé à cette adresse, les instructions de réinitialisation ont été préparées.",
-    });
-  } catch {
-    return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
-  }
+/** Portail verrouillé : aucun compte n'existe, aucune réinitialisation. */
+export async function POST() {
+  return NextResponse.json(
+    {
+      error:
+        "Espace client en préparation : aucun compte n'existe encore. Contactez-nous au +212 6 29 14 95 33 ou à contact@agdal-it.ma.",
+      code: "portal_locked",
+    },
+    { status: 503 }
+  );
 }
