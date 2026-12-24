@@ -8,7 +8,7 @@
  * qu'ajouter une classe quand l'élément entre dans le viewport.
  */
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 function prefersReducedMotion() {
   return (
@@ -177,4 +177,77 @@ export function HeroGate({ children }: { children: ReactNode }) {
       {children}
     </div>
   );
+}
+
+/**
+ * Vidéo boucle du hero — jamais bloquante.
+ * Le poster (next/image, priority) peint d'abord ; la vidéo ne se charge
+ * qu'après hydratation, sauf reduced-motion / save-data / connexion lente.
+ * Pause hors viewport et onglet masqué. Décorative : aria-hidden.
+ */
+export function LoopVideo({ src, poster }: { src: string; poster: string }) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    const id = window.requestIdleCallback(() => setIdle(true), { timeout: 2500 });
+    return () => window.cancelIdleCallback(id);
+  }, []);
+  const allowed = useSyncExternalStore(
+    () => () => {},
+    () => {
+      if (prefersReducedMotion()) return false;
+      const conn = (navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }).connection;
+      return !(conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? ""));
+    },
+    () => false,
+  );
+  const enabled = idle && allowed;
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!enabled || !video) return;
+    let inView = true;
+    const sync = () => {
+      if (inView && !document.hidden) void video.play().catch(() => {});
+      else video.pause();
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((e) => e.isIntersecting);
+        sync();
+      },
+      { threshold: 0.12 },
+    );
+    io.observe(video);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [enabled]);
+
+  if (!enabled) return null;
+  return (
+    <video
+      ref={videoRef}
+      className={`hero-video ${playing ? "hero-video-on" : ""}`}
+      src={src}
+      poster={poster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-hidden="true"
+      tabIndex={-1}
+      onCanPlay={() => setPlaying(true)}
+    />
+  );
+}
+
+export function HeroVideo() {
+  return <LoopVideo src="/assets/real/hero-porte-loop.mp4" poster="/assets/real/hero-porte-poster.jpg" />;
 }

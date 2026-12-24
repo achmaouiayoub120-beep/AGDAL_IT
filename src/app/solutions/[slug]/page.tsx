@@ -15,6 +15,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { PageHero } from "@/components/ui/PageHero";
 import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
 import { MotionReveal } from "@/components/sections/MotionReveal";
+import { LoopVideo } from "@/components/sections/Experience";
 import { SplitText } from "@/components/motion/SplitText";
 import { ACADEMY_OFFER, CARE_TIERS, INFRA_PACKS } from "@/content/v2";
 import {
@@ -82,8 +83,32 @@ export default async function SolutionDetailPage({
         <OutlineGoldButton href="/solutions">Toutes les solutions</OutlineGoldButton>
       </PageHero>
 
+      {/* Vidéo boucle du service — poster d'abord, légende honnête */}
+      <section aria-label={`Présentation visuelle ${solution.name}`} className="relative bg-[#020817] pt-4 md:pt-6">
+        <div className="mx-auto max-w-[1240px] px-6 md:px-10">
+          <figure>
+            <div className="photo-frame photo-arch hero-media-frame aspect-[16/10] md:aspect-[21/9]">
+              <Image
+                src={`/assets/real/${solution.slug}-poster.jpg`}
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 1240px) 100vw, 1160px"
+                className="object-cover"
+              />
+              <LoopVideo src={`/assets/real/${solution.slug}-loop.mp4`} poster={`/assets/real/${solution.slug}-poster.jpg`} />
+              <div aria-hidden="true" className="photo-veil" />
+            </div>
+            <figcaption className="photo-caption mt-3 flex flex-wrap justify-between gap-2">
+              <span>{solution.name} en images — le geste, avant les mots.</span>
+              <span>Visuel d&apos;illustration — projet en pré-création, aucun client réel représenté.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
       {/* REPÈRES CLÉS */}
-      <section aria-label="Repères clés" className="relative z-20 -mt-8 md:-mt-10">
+      <section aria-label="Repères clés" className="relative z-20 mt-10 md:mt-12">
         <div className="mx-auto max-w-[1240px] px-6 md:px-10">
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.08] shadow-[0_26px_70px_rgba(0,4,16,0.55)] lg:grid-cols-4">
             <div className="bg-[#04102A]/95 p-5 md:p-6">

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
 import { GateArch, GateDivider } from "@/components/ui/GateArch";
-import { Reveal, Counter, Magnetic, HeroGate } from "@/components/sections/Experience";
+import { Reveal, Counter, Magnetic, HeroVideo } from "@/components/sections/Experience";
 import { SourceLink } from "@/components/ui/SourceLink";
 import { HOME_V2 } from "@/content/home-v2";
 import { TRUST_ITEMS } from "@/content/v2";
@@ -93,20 +93,31 @@ export default function HomePage() {
 
   return (
     <SiteShell>
-      {/* 1 — Le seuil */}
-      <section className="relative overflow-hidden grain-overlay bg-[#020817] pt-28 md:pt-36">
-        <div aria-hidden="true" className="hero-bg pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto grid max-w-[1240px] items-center gap-14 px-6 pb-20 md:px-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
+      {/* 1 — Le seuil : la porte en vidéo boucle, poster d'abord */}
+      <section className="hero-cinema relative overflow-hidden bg-[#020817] pt-28 md:pt-32">
+        <div aria-hidden="true" className="hero-media">
+          <Image
+            src="/assets/real/hero-porte-poster.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+          />
+          <HeroVideo />
+          <div className="hero-veil" />
+        </div>
+        <div className="relative z-10 mx-auto w-full max-w-[1240px] px-6 pb-28 pt-6 md:px-10">
+          <div className="max-w-[720px]">
             <p className="text-sm font-medium text-[#F2B544]">
               Cybersécurité et Cloud pour PME de 5 à 100 postes
             </p>
-            <h1 className="hero-title mt-6 max-w-[760px] font-bold tracking-[-0.04em] text-white">
+            <h1 className="hero-title mt-6 font-bold tracking-[-0.04em] text-white">
               <span className="hero-line"><span>Votre entreprise a</span></span>
               <span className="hero-line"><span>un angle mort. Nous</span></span>
               <span className="hero-line"><span>l&apos;<span className="hero-gold">éclairons</span>.</span></span>
             </h1>
-            <p className="hero-fade mt-7 max-w-[560px] text-base leading-relaxed text-[#D7E0F1] md:text-lg">
+            <p className="gate-signature hero-signature mt-5">La confiance comme infrastructure.</p>
+            <p className="hero-fade mt-5 max-w-[560px] text-base leading-relaxed text-[#D7E0F1] md:text-lg">
               AGDAL IT diagnostique, protège et accompagne les PME marocaines.
               Un scan non intrusif de 60 minutes, des délais écrits, zéro jargon inutile.
             </p>
@@ -114,25 +125,25 @@ export default function HomePage() {
               <Magnetic><GoldButton href="/contact?solution=BabScan">Réserver mon BabScan gratuit</GoldButton></Magnetic>
               <OutlineGoldButton href="/solutions">Voir les cinq offres</OutlineGoldButton>
             </div>
-            <p className="mt-6 text-sm leading-relaxed text-[#B9C5E3]">
-              Sans engagement. Synthèse sous 48 h ouvrées. À distance ou sur site,
-              depuis El Jadida, siège envisagé ; Casablanca, première agence prévue.
+            <ul className="hero-proofs mt-9" aria-label="Ce qui est écrit, noir sur blanc">
+              <li className="hero-proof">BabScan gratuit · 60 minutes</li>
+              <li className="hero-proof">Synthèse sous 48 h ouvrées</li>
+              <li className="hero-proof">El Jadida, siège envisagé · Casablanca, première agence prévue</li>
+            </ul>
+            <p className="mt-5 text-sm leading-relaxed text-[#B9C5E3]">
+              Sans engagement, à distance ou sur site. Projet en pré-création,
+              en validation académique — aucun client revendiqué.
             </p>
           </div>
-          <HeroGate>
-            <div className="mx-auto w-full max-w-[460px]">
-              <GateArch />
-              <p className="gate-signature mt-3">La confiance comme infrastructure.</p>
-              <p className="mt-3 text-center text-sm text-[#B9C5E3]">
-                BabScan est le passage : on franchit le seuil avant d&apos;acheter quoi que ce soit.
-              </p>
-            </div>
-          </HeroGate>
         </div>
+        <a href="#constat" className="hero-scroll" aria-label="Franchir le seuil, voir le constat">
+          <span>Franchir le seuil</span>
+          <span aria-hidden="true" className="hero-scroll-line" />
+        </a>
       </section>
 
       {/* 2 — Le constat, sourcé une seule fois */}
-      <section aria-label="Le constat" className="bg-[#030B1E] py-16 md:py-20">
+      <section id="constat" aria-label="Le constat" className="bg-[#030B1E] py-16 md:py-20">
         <div className="mx-auto max-w-[1240px] px-6 md:px-10">
           <Reveal><h2 className="display-section max-w-3xl font-bold text-white">
             Les failles des PME sont simples. Elles sont surtout invisibles.

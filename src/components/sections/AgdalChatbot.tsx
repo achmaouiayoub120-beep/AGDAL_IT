@@ -5,7 +5,41 @@ import { useCallback, useEffect, useRef, useState } from "react";
 type Message = { role: "user" | "model"; text: string };
 
 const GREETING =
-  "Bonjour, je suis AGDAL AI. Posez-moi une question sur BabScan, BabInfra, AGDAL Lab, AGDAL Care ou AGDAL Academy.";
+  "Bonjour et bienvenue chez **AGDAL IT**. Je réponds à vos questions sur nos cinq offres — à commencer par le **BabScan gratuit de 60 minutes**, synthèse sous 48 h ouvrées. Que souhaitez-vous savoir ?";
+
+const SUGGESTIONS = [
+  "Le BabScan est-il vraiment gratuit ?",
+  "Quels sont les tarifs d'AGDAL Care ?",
+  "Que comprend AGDAL Lab ?",
+  "Où êtes-vous implantés ?",
+];
+
+/** Rendu markdown léger et sûr : paragraphes, listes « - », **gras**. */
+function renderInline(text: string, keyPrefix: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? <strong key={`${keyPrefix}-${i}`}>{part}</strong> : part,
+  );
+}
+function ChatMarkdown({ text }: { text: string }) {
+  const blocks = text.split(/\n{2,}/).filter((b) => b.trim());
+  return (
+    <div className="chat-md">
+      {blocks.map((block, bi) => {
+        const lines = block.split("\n").filter((l) => l.trim());
+        if (lines.every((l) => /^\s*[-•]/.test(l))) {
+          return (
+            <ul key={bi}>
+              {lines.map((l, li) => (
+                <li key={li}>{renderInline(l.replace(/^\s*[-•]\s*/, ""), `${bi}-${li}`)}</li>
+              ))}
+            </ul>
+          );
+        }
+        return <p key={bi}>{renderInline(lines.join(" "), `${bi}`)}</p>;
+      })}
+    </div>
+  );
+}
 
 /**
  * Chatbot AGDAL AI (Gemini via /api/chat, clé côté serveur uniquement).
@@ -56,8 +90,8 @@ export function AgdalChatbot() {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
   }, [messages, busy]);
 
-  async function send() {
-    const text = draft.trim();
+  async function send(override?: string) {
+    const text = (override ?? draft).trim();
     if (!text || busy) return;
     const next: Message[] = [...messages, { role: "user", text }];
     setMessages(next);
@@ -122,9 +156,9 @@ export function AgdalChatbot() {
         >
           <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-4">
             <div>
-              <p className="font-semibold">AGDAL AI</p>
-              <p className="text-xs text-[var(--muted)]">
-                Projet en pré-création · réponses sur nos cinq offres
+              <p className="text-[17px] font-semibold tracking-[-0.01em]">AGDAL AI</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--muted)]">
+                Assistant du projet en pré-création · cinq offres, prix et délais exacts
               </p>
             </div>
             <button
@@ -143,14 +177,33 @@ export function AgdalChatbot() {
                 key={i}
                 className={
                   m.role === "user"
-                    ? "ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[var(--accent)] px-4 py-3 text-sm leading-relaxed text-[var(--on-accent)]"
-                    : "mr-auto max-w-[88%] rounded-2xl rounded-bl-md border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-sm leading-relaxed"
+                    ? "ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[var(--accent)] px-4 py-3 text-[15px] leading-[1.6] text-[var(--on-accent)]"
+                    : "mr-auto max-w-[90%] rounded-2xl rounded-bl-md border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-3 text-[15px] leading-[1.65]"
                 }
               >
-                {m.text}
+                {m.role === "model" ? <ChatMarkdown text={m.text} /> : m.text}
               </div>
             ))}
-            {busy && <p className="text-sm text-[var(--muted)]">AGDAL AI écrit…</p>}
+            {messages.length === 1 && !busy && (
+              <div className="flex flex-wrap gap-2 pt-1" aria-label="Questions fréquentes">
+                {SUGGESTIONS.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => void send(q)}
+                    className="min-h-[44px] rounded-full border border-[var(--border-gold)] px-4 py-2 text-left text-[13px] font-medium leading-snug text-[var(--text)] transition-colors hover:bg-[var(--surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            )}
+            {busy && (
+              <p className="flex items-center gap-2 text-sm text-[var(--muted)]" role="status">
+                <span className="chat-typing" aria-hidden="true"><span /><span /><span /></span>
+                AGDAL AI rédige sa réponse…
+              </p>
+            )}
           </div>
 
           <form

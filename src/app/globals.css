@@ -924,3 +924,84 @@ html[data-theme="light"] .photo-veil {
   .photo-frame img { transition: none; }
   .photo-frame:hover img { transform: none; }
 }
+
+/* Hero vidéo « la porte » — plein cadre, voile par thème, contraste AA.
+   Forteresse : voile navy ; Ivoire : voile ivoire. Le poster peint d'abord,
+   la vidéo fond en opacity quand elle peut jouer (aucun CLS : absolu). */
+.hero-cinema { min-height: min(100svh, 980px); display: flex; align-items: center; }
+.hero-media { position: absolute; inset: 0; overflow: hidden; }
+.hero-media img, .hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 72% 50%;
+}
+.hero-video { opacity: 0; transition: opacity 1.6s ease; }
+.hero-video-on { opacity: 1; }
+.hero-veil { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(2,8,23,.55) 0%, transparent 26%, transparent 62%, rgba(2,8,23,.88) 100%),
+    linear-gradient(90deg, rgba(2,8,23,.94) 0%, rgba(2,8,23,.82) 40%, rgba(2,8,23,.34) 68%, rgba(2,8,23,.12) 100%);
+}
+html[data-theme="light"] .hero-veil {
+  background:
+    linear-gradient(180deg, rgba(250,246,236,.5) 0%, transparent 26%, transparent 64%, rgba(250,246,236,.92) 100%),
+    linear-gradient(90deg, rgba(250,246,236,.96) 0%, rgba(250,246,236,.88) 42%, rgba(250,246,236,.38) 70%, rgba(250,246,236,.1) 100%);
+}
+@media (max-width: 767px) {
+  .hero-media img, .hero-video { object-position: 68% 50%; }
+  .hero-veil { background:
+    linear-gradient(180deg, rgba(2,8,23,.62) 0%, rgba(2,8,23,.45) 45%, rgba(2,8,23,.94) 100%),
+    linear-gradient(90deg, rgba(2,8,23,.9), rgba(2,8,23,.55)); }
+  html[data-theme="light"] .hero-veil { background:
+    linear-gradient(180deg, rgba(250,246,236,.72) 0%, rgba(250,246,236,.6) 45%, rgba(250,246,236,.96) 100%),
+    linear-gradient(90deg, rgba(250,246,236,.94), rgba(250,246,236,.66)); }
+}
+.hero-signature { text-align: left; }
+.hero-proofs { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-proof {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px;
+  padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 550;
+  color: #E8EEF9; border: 1px solid rgba(255,255,255,.28);
+  background: rgba(2,8,23,.55); backdrop-filter: blur(10px);
+}
+.hero-proof::before { content: ""; width: 7px; height: 7px; flex: none;
+  transform: rotate(45deg); background: var(--accent); }
+html[data-theme="light"] .hero-proof {
+  color: #0A1230; border-color: rgba(10,18,48,.28);
+  background: rgba(255,253,247,.72);
+}
+.hero-scroll {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+  color: #D7E0F1; z-index: 10; padding: 8px 12px;
+}
+html[data-theme="light"] .hero-scroll { color: #33415E; }
+.hero-scroll-line { width: 1px; height: 44px; overflow: hidden; position: relative;
+  background: rgba(255,255,255,.25); }
+html[data-theme="light"] .hero-scroll-line { background: rgba(10,18,48,.25); }
+.hero-scroll-line::after { content: ""; position: absolute; left: 0; top: -50%;
+  width: 100%; height: 50%; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scroll-line::after { animation: heroScroll 2.4s var(--ease-awwwards) infinite; }
+  @keyframes heroScroll { to { transform: translateY(300%); } }
+}
+html[data-reduce-motion="true"] .hero-video { display: none; }
+.hero-cinema .hero-title { font-size: clamp(2.55rem, 5.4vw, 4.85rem); }
+
+/* Chatbot AGDAL AI — typographie des réponses, markdown léger */
+.chat-md p + p, .chat-md p + ul, .chat-md ul + p { margin-top: 10px; }
+.chat-md ul { list-style: none; padding: 0; }
+.chat-md li { position: relative; padding-left: 16px; margin-top: 5px; }
+.chat-md li::before { content: ""; position: absolute; left: 0; top: .58em;
+  width: 6px; height: 6px; transform: rotate(45deg); background: var(--accent); }
+.chat-md strong { font-weight: 650; }
+.chat-typing { display: inline-flex; gap: 4px; }
+.chat-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .35; }
+@media (prefers-reduced-motion: no-preference) {
+  .chat-typing span { animation: chatTyping 1.2s ease infinite; }
+  .chat-typing span:nth-child(2) { animation-delay: .18s; }
+  .chat-typing span:nth-child(3) { animation-delay: .36s; }
+  @keyframes chatTyping { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+}
+.hero-media-frame { position: relative; overflow: hidden; isolation: isolate; }
+.hero-media-frame .hero-video { object-position: 50% 50%; }
