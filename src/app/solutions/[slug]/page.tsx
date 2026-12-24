@@ -340,17 +340,17 @@ export default async function SolutionDetailPage({
           {/* COLONNE LATÉRALE */}
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <div className="overflow-hidden rounded-[28px] border border-[#F2B544]/35 bg-[linear-gradient(155deg,rgba(14,33,64,0.9),rgba(5,15,34,0.97))] shadow-[0_24px_70px_rgba(0,4,16,0.55)]">
-              <div className="relative h-36">
+              <div className="photo-frame relative h-52">
                 <Image
                   src={solution.image}
-                  alt=""
+                  alt={solution.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 420px"
-                  className="object-cover opacity-60"
+                  className="object-cover"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#061326] via-[#061326]/40 to-transparent"
+                  className="absolute inset-0 photo-veil"
                 />
                 <span className="icon-tile absolute bottom-4 left-6 flex h-11 w-11 items-center justify-center rounded-2xl">
                   <Icon className="h-5 w-5 text-[#FFD879]" aria-hidden="true" />

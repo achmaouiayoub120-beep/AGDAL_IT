@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
@@ -154,6 +155,24 @@ export default function HomePage() {
               </div>
             ))}
           </dl>
+          <Reveal>
+            <figure className="mt-12">
+              <div className="photo-frame photo-arch aspect-[16/9] md:aspect-[21/9]">
+                <Image
+                  src="/assets/real/bureau-pme-maroc.webp"
+                  alt="Illustration : un dirigeant et un consultant examinent ensemble un ordinateur portable dans un bureau marocain lumineux, sous une arche de zellige bleu nuit"
+                  fill
+                  sizes="(max-width: 1240px) 100vw, 1160px"
+                  className="object-cover"
+                />
+                <div aria-hidden="true" className="photo-veil" />
+              </div>
+              <figcaption className="photo-caption mt-3 flex flex-wrap justify-between gap-2">
+                <span>Le diagnostic commence par regarder le terrain, ensemble.</span>
+                <span>Visuel d&apos;illustration — projet en pré-création.</span>
+              </figcaption>
+            </figure>
+          </Reveal>
         </div>
       </section>
 
@@ -282,7 +301,20 @@ export default function HomePage() {
       {/* 7 — CTA final : franchir le seuil */}
       <section className="relative overflow-hidden grain-overlay bg-[#020817] py-24 md:py-32">
         <div aria-hidden="true" className="hero-bg pointer-events-none absolute inset-0" />
-        <div className="relative z-10 mx-auto max-w-[820px] px-6 text-center md:px-10">
+        <div className="relative z-10 mx-auto max-w-[1240px] px-6 md:px-10">
+          <figure className="photo-frame photo-arch relative mx-auto aspect-[16/9] max-w-[980px] md:aspect-[21/9]">
+            <Image
+              src="/assets/real/confiance-partenariat.webp"
+              alt="Illustration : poignée de main entre un dirigeant et un consultant devant une baie vitrée ouverte sur une ville côtière marocaine au crépuscule"
+              fill
+              sizes="(max-width: 1024px) 100vw, 980px"
+              className="object-cover"
+            />
+            <div aria-hidden="true" className="photo-veil" />
+          </figure>
+          <p className="photo-caption mx-auto mt-3 max-w-[980px] text-right">Visuel d&apos;illustration — aucun client réel n&apos;est représenté.</p>
+        </div>
+        <div className="relative z-10 mx-auto max-w-[820px] px-6 pt-14 text-center md:px-10">
           <div className="mx-auto w-24 opacity-90"><GateArch /></div>
           <h2 className="display-section mt-8 font-bold text-white">
             Commencez par franchir le seuil : un BabScan gratuit de 60 minutes.

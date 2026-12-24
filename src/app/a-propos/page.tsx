@@ -76,8 +76,8 @@ export default function AboutPage() {
               <div className="relative overflow-hidden rounded-[30px] border border-white/10 shadow-[0_30px_80px_rgba(0,4,16,0.6)]">
                 <div className="relative aspect-[4/3]">
                   <Image
-                    src="/assets/building-night.jpg"
-                    alt="Bâtiment de l'EST Sidi Bennour de nuit"
+                    src="/assets/real/confiance-partenariat.webp"
+                    alt="Illustration : poignée de main entre un dirigeant et un consultant devant une baie vitrée sur une ville côtière marocaine"
                     fill
                     sizes="(max-width: 1024px) 100vw, 45vw"
                     className="object-cover"
@@ -85,8 +85,8 @@ export default function AboutPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#020817] via-[#020817]/25 to-transparent" />
                 </div>
                 <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#04102A]/80 px-4 py-3 backdrop-blur-md">
-                  <span className="mono-label text-[10px] text-[#FFD879]">EST Sidi Bennour</span>
-                  <span className="text-[11px] text-[#B9C5E3]">Filière CSTC · Promotion 2027</span>
+                  <span className="mono-label text-[10px] text-[#FFD879]">La confiance, en premier</span>
+                  <span className="text-[11px] text-[#B9C5E3]">Visuel d&apos;illustration · pré-création</span>
                 </div>
               </div>
               <div

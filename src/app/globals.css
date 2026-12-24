@@ -905,3 +905,22 @@ html[data-reduce-motion="true"] .threshold { opacity: 1 !important; transform: n
 .gate-line, .gate-step, .gate-keystone, .gate-zellige path {
   transition: stroke 500ms ease, fill 500ms ease;
 }
+
+/* Photographie éditoriale réaliste — arche « la porte », deux thèmes.
+   Visuels d'illustration : jamais présentés comme locaux/équipe/clients réels. */
+.photo-arch {
+  border-radius: 50% 50% 24px 24px / 14% 14% 24px 24px;
+}
+.photo-frame { position: relative; overflow: hidden; isolation: isolate; }
+.photo-frame img { transition: transform 1.4s var(--ease-awwwards); }
+.photo-frame:hover img { transform: scale(1.035); }
+.photo-veil { position:absolute; inset:0; pointer-events:none;
+  background: linear-gradient(180deg, transparent 52%, rgba(2,8,23,.55) 100%); }
+html[data-theme="light"] .photo-veil {
+  background: linear-gradient(180deg, transparent 58%, rgba(250,246,236,.16) 100%); }
+.photo-caption { font-size: 12px; line-height: 1.55; color: var(--muted); }
+.photo-gold-rule { height:2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .photo-frame img { transition: none; }
+  .photo-frame:hover img { transform: none; }
+}

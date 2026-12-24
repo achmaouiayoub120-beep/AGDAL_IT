@@ -343,7 +343,7 @@ export const EXPERTISES_CONTENT = {
       id: "cybersecurite",
       title: "Cybersécurité",
       tagline: "Anticiper. Protéger. Rebondir.",
-      image: "/assets/card-babscan.jpg",
+      image: "/assets/real/bureau-pme-maroc.webp",
       iconKey: "shield" as const,
       bullets: [
         "Diagnostic non intrusif",
@@ -357,7 +357,7 @@ export const EXPERTISES_CONTENT = {
       id: "cloud",
       title: "Cloud & Infrastructure",
       tagline: "Innover. Accélérer. Scaler.",
-      image: "/assets/card-babinfra.jpg",
+      image: "/assets/real/reseau-serveur.webp",
       iconKey: "cloud" as const,
       bullets: [
         "Cloud hybride & Migration",
@@ -371,7 +371,7 @@ export const EXPERTISES_CONTENT = {
       id: "reseaux",
       title: "Réseaux & Connectivité",
       tagline: "Connecter. Optimiser. Sécuriser.",
-      image: "/assets/card-network.jpg",
+      image: "/assets/real/laboratoire-preparation.webp",
       iconKey: "network" as const,
       bullets: [
         "Réseaux d'entreprise",
@@ -385,7 +385,7 @@ export const EXPERTISES_CONTENT = {
       id: "services-manages",
       title: "Services Managés",
       tagline: "Un support fiable, en continu.",
-      image: "/assets/agent-headset-2.jpg",
+      image: "/assets/real/confiance-partenariat.webp",
       iconKey: "settings" as const,
       bullets: [
         "Support à délais contractuels (4 h / 1 h)",
@@ -449,7 +449,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
     title: "Les 10 bonnes pratiques pour sécuriser votre PME",
     excerpt:
       "Découvrez les dix gestes essentiels pour protéger votre PME : MFA, sauvegardes testées, mises à jour et sensibilisation.",
-    image: "/assets/article-cyber.jpg",
+    image: "/assets/real/reseau-serveur.webp",
     readTime: "5 min",
     tags: ["PME", "MFA", "Sauvegardes", "Hygiène numérique"],
     body: [
@@ -467,7 +467,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
     title: "Pourquoi migrer vers le Cloud ?",
     excerpt:
       "Avantages, cas d'usage et conseils pour réussir une migration cloud maîtrisée et réversible.",
-    image: "/assets/article-cloud.jpg",
+    image: "/assets/real/laboratoire-preparation.webp",
     readTime: "6 min",
     tags: ["Cloud", "Réversibilité", "Infrastructure", "Maroc"],
     body: [
@@ -483,7 +483,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
     title: "Digitalisation des PME : par où commencer ?",
     excerpt:
       "Guide pratique pour une transition numérique maîtrisée, de l'inventaire au support quotidien.",
-    image: "/assets/article-conseils.jpg",
+    image: "/assets/real/bureau-pme-maroc.webp",
     readTime: "4 min",
     tags: ["Transformation digitale", "Gouvernance", "PME Maroc"],
     body: [
@@ -499,7 +499,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
     title: "Bulletin du Gardien #1",
     excerpt:
       "Le premier numéro du Bulletin du Gardien : actualités, analyses et conseils sécurité du mois.",
-    image: "/assets/article-bulletin.jpg",
+    image: "/assets/real/confiance-partenariat.webp",
     readTime: "3 min",
     tags: ["Bulletin du Gardien", "Windows Server", "Veille PME"],
     body: [

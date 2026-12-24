@@ -110,15 +110,15 @@ export default function ExpertisesPage() {
                     <div className="absolute right-6 top-6 font-mono text-[10.5px] tracking-[0.2em] text-[#B9C5E3]/40">
                       0{index + 1} / 04
                     </div>
-                    <div className="relative h-28 overflow-hidden rounded-2xl border border-white/10">
+                    <div className="photo-frame relative h-44 overflow-hidden rounded-2xl border border-white/10">
                       <Image
                         src={pillar.image}
-                        alt=""
+                        alt={`Illustration — ${pillar.title} : ${pillar.tagline}`}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover opacity-45 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#061326] via-[#061326]/30 to-transparent" />
+                      <div className="absolute inset-0 photo-veil" />
                       <span className="icon-tile absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-2xl">
                         <Icon className="h-5 w-5 text-[#FFD879]" aria-hidden="true" />
                       </span>

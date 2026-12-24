@@ -276,7 +276,7 @@ export function ResourcesInteractive() {
           <div className="card-bento relative overflow-hidden p-5">
             <div className="absolute inset-y-0 right-0 w-[46%]">
               <Image
-                src="/assets/academy-class.jpg"
+                src="/assets/real/bureau-pme-maroc.webp"
                 alt=""
                 fill
                 sizes="220px"
