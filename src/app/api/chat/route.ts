@@ -5,11 +5,11 @@ import { NextResponse } from "next/server";
  * La clé Gemini est lue depuis process.env.GEMINI_API_KEY (jamais côté client,
  * jamais journalisée). Endpoint vérifié dans la documentation officielle
  * Gemini API (ai.google.dev) : POST /v1beta/models/{model}:generateContent
- * avec l'en-tête x-goog-api-key. Modèle par défaut : gemini-2.5-flash,
+ * avec l'en-tête x-goog-api-key. Modèle par défaut : gemini-3.5-flash-lite,
  * configurable via GEMINI_MODEL.
  */
 
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const MAX_MESSAGE_CHARS = 1200;
 const MAX_HISTORY_TURNS = 10;
 const TIMEOUT_MS = 20_000;

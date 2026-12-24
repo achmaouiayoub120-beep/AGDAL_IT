@@ -16,7 +16,7 @@ message de fallback avec les contacts — rien ne casse.
 2. Ajouter `GEMINI_API_KEY` = la clé, environnements
    **Production** et **Preview** (et Development si besoin).
 3. Optionnel : `GEMINI_MODEL` pour changer de modèle
-   (défaut dans le code : `gemini-2.5-flash`, endpoint
+   (défaut dans le code : `gemini-3.5-flash-lite`, endpoint
    `POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`,
    en-tête `x-goog-api-key`, selon la documentation officielle
    https://ai.google.dev/api).
