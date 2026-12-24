@@ -54,7 +54,7 @@ export function BrandLogo({
         {showTagline && (
           <span
             className={cn(
-              "italic text-[#D7E0F1]/90 whitespace-nowrap",
+              "italic text-[#D7E0F1]/90 whitespace-nowrap hidden min-[480px]:block",
               size === "sm" ? "text-[10px]" : size === "md" ? "text-[11.5px] mt-1" : "text-[13px] mt-1"
             )}
           >

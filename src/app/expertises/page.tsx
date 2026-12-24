@@ -19,11 +19,6 @@ import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
 import { MotionReveal } from "@/components/sections/MotionReveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { EXPERTISES_CONTENT } from "@/content/site";
-import {
-  TECHNOLOGY_TRACK_1,
-  TECHNOLOGY_TRACK_2,
-  type TechnologyLogo,
-} from "@/content/technology-ecosystem";
 
 const PILLAR_ICONS = {
   shield: ShieldCheck,
@@ -32,22 +27,15 @@ const PILLAR_ICONS = {
   settings: Settings,
 } as const;
 
-const LOGO_LOOKUP: Record<string, string> = {
-  "Microsoft Azure": "Microsoft Azure",
-  AWS: "Amazon Web Services",
-  VMware: "VMware",
-  Docker: "Docker",
-  Linux: "Linux",
-  Fortinet: "Fortinet",
-  Cisco: "Cisco",
-  "Palo Alto": "Palo Alto Networks",
-};
-
-const ALL_LOGOS: readonly TechnologyLogo[] = [...TECHNOLOGY_TRACK_1, ...TECHNOLOGY_TRACK_2];
+const TECH_DOMAINS = [
+  { domain: "Cloud", items: ["Microsoft Azure", "AWS"] },
+  { domain: "Virtualisation & conteneurs", items: ["VMware", "Docker", "Linux"] },
+  { domain: "Réseau & sécurité périmétrique", items: ["Fortinet", "Cisco", "Palo Alto"] },
+] as const;
 
 const WHY_STATS = [
   { icon: Rocket, value: "6", label: "associés" },
-  { icon: Handshake, value: "4", label: "offres" },
+  { icon: Handshake, value: "5", label: "offres" },
   { icon: MapPin, value: "Maroc", label: "Proximité locale" },
   { icon: Star, value: "1", label: "contrat unique" },
 ];
@@ -62,13 +50,6 @@ export const metadata: Metadata = {
 export default function ExpertisesPage() {
   const { pillars, technologies, whyUs } = EXPERTISES_CONTENT;
 
-  const techItems = technologies.items
-    .map((label) => {
-      const logoName = LOGO_LOOKUP[label];
-      const logo = ALL_LOGOS.find((item) => item.name === logoName);
-      return logo ? { label, logo, practiced: technologies.practiced.includes(label) } : null;
-    })
-    .filter((item): item is { label: string; logo: TechnologyLogo; practiced: boolean } => item !== null);
 
   return (
     <SiteShell>
@@ -76,8 +57,8 @@ export default function ExpertisesPage() {
         eyebrow="Expertises & technologies"
         title="Une expertise complète pour un numérique sécurisé."
         highlightWords={["sécurisé."]}
-        description="Chez AGDAL IT, nous concevons, sécurisons et maintenons des infrastructures lisibles et évolutives. Nous pratiquons principalement Linux, VMware et Docker, et intégrons les technologies adaptées à votre socle."
-        meta="Les marques citées le sont à titre indicatif pour désigner les environnements techniques pratiqués ou intégrables — sans partenariat officiel ni certification éditeur implicite."
+        description="AGDAL IT, projet en pré-création, prépare des infrastructures lisibles et évolutives pour les PME marocaines, en étudiant les technologies adaptées à chaque socle."
+        meta="Technologies étudiées ou envisagées, citées à titre indicatif — sans partenariat officiel, sans certification éditeur et sans logo vendeur."
       >
         <GoldButton href="/contact">Échanger sur votre socle</GoldButton>
         <OutlineGoldButton href="#piliers">Explorer les quatre piliers</OutlineGoldButton>
@@ -162,13 +143,13 @@ export default function ExpertisesPage() {
               <SplitText
                 as="h2"
                 text={technologies.label}
-                highlightWords={["pratiquons"]}
+                highlightWords={["envisagées"]}
                 className="mt-3 display-section font-bold text-white"
               />
               <p className="mt-4 text-[14.5px] leading-relaxed text-[#B9C5E3]">
-                Nous choisissons les technologies pour leur robustesse et leur pertinence, pas pour
-                remplir un catalogue. Les environnements que nous ne maîtrisons pas sont signalés
-                honnêtement.
+                Nous étudions ces technologies pour leur robustesse et leur pertinence, pas pour
+                remplir un catalogue. Aucun partenariat ni certification éditeur n&apos;est
+                revendiqué à ce stade.
               </p>
             </div>
             <Link
@@ -179,46 +160,32 @@ export default function ExpertisesPage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {techItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.logo.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F2B544]/35 hover:bg-white/[0.05]"
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {TECH_DOMAINS.map((group) => (
+              <article
+                key={group.domain}
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
               >
-                <span className="flex h-12 items-center justify-center">
-                  <Image
-                    src={item.logo.src}
-                    alt=""
-                    width={item.logo.width}
-                    height={item.logo.height}
-                    unoptimized
-                    className="h-9 w-auto max-w-[110px] object-contain"
-                  />
-                </span>
-                <span>
-                  <span className="block text-[12.5px] font-medium text-white">{item.label}</span>
-                  <span
-                    className={`mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${
-                      item.practiced
-                        ? "border-[#25B26B]/45 bg-[#25B26B]/10 text-[#8FF0C0]"
-                        : "border-white/12 bg-white/[0.03] text-[#B9C5E3]"
-                    }`}
-                  >
-                    {item.practiced ? "Pratiqué régulièrement" : "Pratiqué ou intégré"}
-                  </span>
-                </span>
-              </a>
+                <p className="mono-label text-[#F2B544]">{group.domain}</p>
+                <ul className="mt-4 space-y-2.5">
+                  {group.items.map((name) => (
+                    <li key={name} className="flex items-center gap-2.5 text-[15px] font-medium text-white">
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#F2B544]" />
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-[11px] uppercase tracking-[0.14em] text-[#B9C5E3]/70">
+                  Étudiée ou envisagée
+                </p>
+              </article>
             ))}
           </div>
 
           <div className="mt-6 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD879]" aria-hidden="true" />
             <p className="text-[11.5px] leading-relaxed text-[#B9C5E3]/75">
-              {technologies.disclaimer} Les logos et marques appartiennent à leurs propriétaires
-              respectifs.
+{technologies.disclaimer}
             </p>
           </div>
         </div>

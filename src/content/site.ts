@@ -397,9 +397,9 @@ export const EXPERTISES_CONTENT = {
     },
   ],
   technologies: {
-    label: "Technologies que nous pratiquons",
+    label: "Technologies étudiées ou envisagées",
     disclaimer:
-      "Marques et technologies citées à titre indicatif pour les environnements pratiqués ou intégrés — n'impliquent aucun partenariat officiel ni certification éditeur sans mention explicite.",
+      "Technologies citées à titre indicatif, étudiées ou envisagées pour de futurs déploiements — aucun partenariat officiel, aucune certification éditeur et aucun logo vendeur ne sont revendiqués à ce stade du projet en pré-création.",
     badge: "Méthode & rigueur",
     items: [
       "Microsoft Azure",
@@ -421,7 +421,7 @@ export const EXPERTISES_CONTENT = {
       "Nous combinons expertise technique, proximité et engagement pour accompagner votre croissance durable.",
     stats: [
       { icon: "rocket", value: "6", label: "associés" },
-      { icon: "handshake", value: "4", label: "offres" },
+      { icon: "handshake", value: "5", label: "offres" },
       { icon: "pin", value: "Maroc", label: "Proximité locale" },
       { icon: "star", value: "1", label: "contrat unique" },
     ],
