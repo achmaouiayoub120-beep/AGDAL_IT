@@ -17,6 +17,12 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
     async function setup() {
       if (prefersReducedMotion()) return;
+      // Mobile / tactile : ni Lenis ni GSAP (mémoire + fluidité native iOS).
+      if (
+        window.matchMedia("(max-width: 768px)").matches ||
+        window.matchMedia("(pointer: coarse)").matches
+      )
+        return;
       try {
         const [lenisModule, gsapModule, scrollTriggerModule] = await Promise.all([
           import("lenis"),

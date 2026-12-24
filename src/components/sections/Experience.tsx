@@ -180,71 +180,137 @@ export function HeroGate({ children }: { children: ReactNode }) {
 }
 
 /**
- * Vidéo boucle du hero — jamais bloquante.
- * Le poster (next/image, priority) peint d'abord ; la vidéo ne se charge
- * qu'après hydratation, sauf reduced-motion / save-data / connexion lente.
- * Pause hors viewport et onglet masqué. Décorative : aria-hidden.
+ * Vidéo boucle — jamais bloquante, pensée mobile/iOS.
+ * - Safari iOS n'a PAS requestIdleCallback : toujours garder l'appel
+ *   (son absence faisait planter l'hydratation sur iPhone).
+ * - Le poster peint d'abord ; la vidéo ne se charge qu'après le premier
+ *   rendu + un long idle (mobile : délai supplémentaire).
+ * - Mobile (≤768px) : version 854x480 allégée (*-mobile.mp4).
+ * - Une seule vidéo chargée à la fois ; hors viewport elle est déchargée
+ *   (pause + remove src + load) pour libérer la mémoire du décodeur iOS.
+ * - reduced-motion / save-data / 2G / mémoire faible : poster seul.
  */
+let activeVideo: HTMLVideoElement | null = null;
+
+function whenIdle(callback: () => void, timeout: number) {
+  const w = window as Window & {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    cancelIdleCallback?: (id: number) => void;
+  };
+  if (typeof w.requestIdleCallback === "function") {
+    const id = w.requestIdleCallback(callback, { timeout });
+    return () => w.cancelIdleCallback?.(id);
+  }
+  const id = window.setTimeout(callback, Math.min(timeout, 1200));
+  return () => window.clearTimeout(id);
+}
+
 export function LoopVideo({ src, poster }: { src: string; poster: string }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [idle, setIdle] = useState(false);
-  useEffect(() => {
-    const id = window.requestIdleCallback(() => setIdle(true), { timeout: 2500 });
-    return () => window.cancelIdleCallback(id);
-  }, []);
+  const [ready, setReady] = useState(false);
+  const [inView, setInView] = useState(true);
   const allowed = useSyncExternalStore(
     () => () => {},
     () => {
       if (prefersReducedMotion()) return false;
-      const conn = (navigator as Navigator & {
+      const nav = navigator as Navigator & {
         connection?: { saveData?: boolean; effectiveType?: string };
-      }).connection;
-      return !(conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? ""));
+        deviceMemory?: number;
+      };
+      if (nav.connection?.saveData || /(^|-)2g$/.test(nav.connection?.effectiveType ?? "")) return false;
+      if (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) return false;
+      return true;
     },
     () => false,
   );
-  const enabled = idle && allowed;
+  const isMobile = useSyncExternalStore(
+    () => () => {},
+    () => window.matchMedia("(max-width: 768px)").matches,
+    () => false,
+  );
+  const effectiveSrc = isMobile ? src.replace(/\.mp4$/, "-mobile.mp4") : src;
+
+  // Chargement différé : premier rendu + idle long (mobile plus tardif).
+  useEffect(() => {
+    if (!allowed) return;
+    let cancelIdle: (() => void) | undefined;
+    const delay = window.setTimeout(
+      () => {
+        cancelIdle = whenIdle(() => setReady(true), 3000);
+      },
+      isMobile ? 2500 : 600,
+    );
+    return () => {
+      window.clearTimeout(delay);
+      cancelIdle?.();
+    };
+  }, [allowed, isMobile]);
+
+  const enabled = ready && allowed && inView;
+
+  // Observer permanent (même déchargée) pour recharger au retour.
+  const anchorRef = useRef<HTMLSpanElement | null>(null);
+  useEffect(() => {
+    const el = anchorRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => setInView(entries.some((e) => e.isIntersecting)),
+      { threshold: 0.05 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!enabled || !video) return;
-    let inView = true;
+    // Une seule vidéo à la fois : décharge l'éventuelle autre.
+    if (activeVideo && activeVideo !== video) {
+      activeVideo.pause();
+      activeVideo.removeAttribute("src");
+      activeVideo.load();
+    }
+    activeVideo = video;
+    if (!video.getAttribute("src")) {
+      video.src = effectiveSrc;
+      video.load();
+    }
     const sync = () => {
-      if (inView && !document.hidden) void video.play().catch(() => {});
+      if (!document.hidden) void video.play().catch(() => {});
       else video.pause();
     };
-    const io = new IntersectionObserver(
-      (entries) => {
-        inView = entries.some((e) => e.isIntersecting);
-        sync();
-      },
-      { threshold: 0.12 },
-    );
-    io.observe(video);
+    sync();
     document.addEventListener("visibilitychange", sync);
     return () => {
-      io.disconnect();
       document.removeEventListener("visibilitychange", sync);
+      // Décharge complète : libère le décodeur et la mémoire (iOS).
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      if (activeVideo === video) activeVideo = null;
+      setPlaying(false);
     };
-  }, [enabled]);
+  }, [enabled, effectiveSrc]);
 
-  if (!enabled) return null;
   return (
-    <video
-      ref={videoRef}
-      className={`hero-video ${playing ? "hero-video-on" : ""}`}
-      src={src}
-      poster={poster}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-hidden="true"
-      tabIndex={-1}
-      onCanPlay={() => setPlaying(true)}
-    />
+    <>
+      <span ref={anchorRef} aria-hidden="true" className="hero-video-anchor" />
+      {enabled ? (
+        <video
+          ref={videoRef}
+          className={`hero-video ${playing ? "hero-video-on" : ""}`}
+          poster={poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          tabIndex={-1}
+          onCanPlay={() => setPlaying(true)}
+        />
+      ) : null}
+    </>
   );
 }
 

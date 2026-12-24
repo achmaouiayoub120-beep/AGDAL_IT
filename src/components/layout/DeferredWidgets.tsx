@@ -21,7 +21,31 @@ const AgdalChatbot = dynamic(
   { ssr: false }
 );
 
+import { useEffect, useState } from "react";
+
 export function DeferredWidgets() {
+  // Ne charge les widgets qu'après le premier rendu + idle (mobile : plus
+  // tard), ou dès la première interaction. Évite de concurrencer le hero
+  // et de saturer la mémoire iOS au chargement.
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    let done = false;
+    const reveal = () => {
+      if (!done) {
+        done = true;
+        setShow(true);
+      }
+    };
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const timer = window.setTimeout(reveal, isMobile ? 4000 : 1500);
+    const events: (keyof WindowEventMap)[] = ["pointerdown", "keydown", "touchstart"];
+    events.forEach((e) => window.addEventListener(e, reveal, { once: true, passive: true }));
+    return () => {
+      window.clearTimeout(timer);
+      events.forEach((e) => window.removeEventListener(e, reveal));
+    };
+  }, []);
+  if (!show) return null;
   return (
     <>
       <ScrollProgress />

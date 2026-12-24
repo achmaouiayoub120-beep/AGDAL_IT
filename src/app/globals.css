@@ -935,6 +935,7 @@ html[data-theme="light"] .photo-veil {
   object-fit: cover; object-position: 72% 50%;
 }
 .hero-video { opacity: 0; transition: opacity 1.6s ease; }
+.hero-video-anchor { position: absolute; inset: 0; pointer-events: none; }
 .hero-video-on { opacity: 1; }
 .hero-veil { position: absolute; inset: 0; pointer-events: none;
   background:
@@ -1086,4 +1087,12 @@ html[data-theme="light"] .service-hero--agdal-academy .hero-veil {
   .service-hero--agdal-lab .hero-media img, .service-hero--agdal-lab .hero-video { object-position: 74% 50%; }
   .service-hero--agdal-care .hero-media img, .service-hero--agdal-care .hero-video { object-position: 38% 50%; }
   .service-hero--agdal-academy .hero-media img, .service-hero--agdal-academy .hero-video { object-position: 72% 50%; }
+}
+
+/* Mobile/iOS : allège les flous plein écran (coût GPU/mémoire Safari). */
+@media (max-width: 768px) {
+  .site-header, .glass, .chat-panel {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
 }
