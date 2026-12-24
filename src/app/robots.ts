@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/espace-client", "/api/"],
       },
     ],
-    sitemap: "https://agdal-it.ma/sitemap.xml",
+    sitemap: "https://agdal-it.vercel.app/sitemap.xml",
   };
 }

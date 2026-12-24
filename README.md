@@ -31,8 +31,7 @@ Application disponible sur `http://localhost:3000`.
 2. Framework Preset : **Next.js** (détecté automatiquement).
 3. Ajouter les variables d'environnement dans **Settings → Environment Variables** :
    - `AUTH_SECRET` (obligatoire en production : chaîne aléatoire 32+ caractères pour signer le cookie de session JWT).
-   - `RESEND_API_KEY` (optionnelle : envoi réel des demandes de devis depuis `/contact`).
-   - `GOOGLE_CLIENT_ID` (optionnelle : active l'authentification Google OAuth hors mode démo).
+   - `RESEND_API_KEY` (requise pour que le formulaire `/contact` transmette réellement les demandes ; sans elle, le formulaire affiche une erreur honnête).
 4. Déployer (**Deploy**).
 
 ## Variables d'environnement
@@ -41,13 +40,11 @@ Application disponible sur `http://localhost:3000`.
 |---|---|---|
 | `AUTH_SECRET` | Recommandée en prod | Clé secrète HMAC/JWT pour la session client (`agdal_client_session`) |
 | `RESEND_API_KEY` | Optionnelle | Clé API Resend pour l'envoi réel des formulaires de contact |
-| `GOOGLE_CLIENT_ID` | Optionnelle | Active l'authentification Google OAuth hors mode démo |
+| `GEMINI_API_KEY` | Optionnelle | Chatbot AGDAL AI (voir docs/chatbot-gemini-vercel.md) |
 
-## Compte de démonstration (Espace Client)
+## Espace client
 
-Accessible sur `/espace-client/login` (en mode démo `FEATURE_FLAGS.ENABLE_DEMO_AUTH = true`) :
-- **Email** : `demo@agdal-it.ma`
-- **Mot de passe** : `Demo#2026`
+Portail verrouillé pendant la pré-création : accès sur invitation uniquement, aucun compte de démonstration public. Il rouvrira avec une authentification réelle et des données rattachées à chaque client.
 
 ## Documentation complémentaire
 

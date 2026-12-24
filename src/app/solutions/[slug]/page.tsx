@@ -49,8 +49,9 @@ export async function generateMetadata({
 }
 
 const TRUST_LINE: Record<SolutionV2Slug, string> = {
-  babscan: "Sans engagement · Rapport sous 24 h ouvrées · À distance ou sur site",
+  babscan: "Sans engagement · Synthèse sous 48 h ouvrées · À distance ou sur site",
   babinfra: "Devis ferme après diagnostic · Acompte 50 % · Recette signée",
+  "agdal-lab": "Préparation et tests inclus dans le devis BabInfra · Contrôle qualité documenté",
   "agdal-care": "Support du lundi au vendredi, 9 h – 18 h · Délais écrits · Sans engagement de durée caché",
   "agdal-academy": "Formats adaptés à votre équipe · Sans certification · Lancement N+2 (objectif)",
 };
@@ -106,7 +107,7 @@ export default async function SolutionDetailPage({
             <div className="bg-[#04102A]/95 p-5 md:p-6">
               <span className="mono-label text-[9.5px] text-[#F2B544]/80">Zone</span>
               <p className="mt-2 text-[15px] font-semibold leading-snug text-white md:text-[17px]">
-                Sidi Bennour · El Jadida · à distance
+                El Jadida · Casablanca (agence prévue) · à distance
               </p>
             </div>
           </div>
@@ -180,7 +181,7 @@ export default async function SolutionDetailPage({
                     >
                       {tier.highlight && (
                         <span className="absolute -top-3 left-6 rounded-full bg-[#F2B544] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#021328]">
-                          Le plus choisi
+                          Formule intermédiaire
                         </span>
                       )}
                       <h3 className="text-lg font-semibold text-white">{tier.name}</h3>

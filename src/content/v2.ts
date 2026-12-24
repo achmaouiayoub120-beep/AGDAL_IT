@@ -146,7 +146,7 @@ export const METHOD_STEPS = [
   {
     number: "03",
     title: "Prioriser",
-    duration: "Sous 24 h ouvrées",
+    duration: "Sous 48 h ouvrées",
     description:
       "Vous recevez un rapport lisible par un dirigeant : ce qui est urgent, ce qui peut attendre, et une estimation d'ordre de grandeur des coûts.",
     deliverable: "Rapport et 3 actions à 30 / 90 jours",
@@ -232,7 +232,7 @@ export const ROADMAP = [
     title: "Structurer l'offre et la méthode",
     description:
       "Six associés, une offre lisible, un diagnostic non intrusif, un portail de démonstration et une méthode documentée.",
-    metrics: ["6 associés", "4 offres", "Méthode BabScan formalisée"],
+    metrics: ["6 associés", "5 offres", "Méthode BabScan formalisée"],
     status: "En cours",
   },
   {
@@ -241,7 +241,7 @@ export const ROADMAP = [
     title: "Premiers contrats de proximité",
     description:
       "Acquisition par le Scan gratuit, conversion vers AGDAL Care et BabInfra. Objectif de chiffre d'affaires : 696 kDH.",
-    metrics: ["CA objectif : 696 kDH", "Zone Sidi Bennour – El Jadida", "Récurrence Care"],
+    metrics: ["CA objectif : 696 kDH", "Zone El Jadida – Casablanca", "Récurrence Care"],
     status: "Objectif",
   },
   {
@@ -303,7 +303,7 @@ export const MARKET_FACTS: Array<{
   {
     value: "2",
     label: "Zones de lancement",
-    note: "Sidi Bennour et El Jadida, puis Maroc à distance.",
+    note: "El Jadida, puis Casablanca et Maroc à distance.",
     sourceId: "S13",
   },
   {
@@ -326,7 +326,7 @@ export const MARKET_SEGMENTS = [
     code: "SAM",
     title: "Marché adressable",
     description:
-      "PME, commerces et professions libérales de la zone Sidi Bennour – El Jadida – Doukkala. Taille précise à documenter par enquête terrain.",
+      "PME, commerces et professions libérales de la zone El Jadida – Casablanca – Doukkala. Taille précise à documenter par enquête terrain.",
     sourceId: "S14",
   },
   {
@@ -342,7 +342,7 @@ export const FAQ_ITEMS = [
   {
     question: "Le Scan BabScan est-il réellement gratuit ?",
     answer:
-      "Oui. Le diagnostic dure 60 minutes, se déroule à distance ou sur site et ne demande aucun engagement. Vous recevez un rapport lisible sous 24 h ouvrées, y compris si la conclusion est qu'aucune action critique n'est nécessaire.",
+      "Oui. Le diagnostic dure 60 minutes, se déroule à distance ou sur site et ne demande aucun engagement. Vous recevez un rapport lisible sous 48 h ouvrées, y compris si la conclusion est qu'aucune action critique n'est nécessaire.",
   },
   {
     question: "BabScan est-il un audit de sécurité ou un test d'intrusion ?",
@@ -362,7 +362,7 @@ export const FAQ_ITEMS = [
   {
     question: "Intervenez-vous partout au Maroc ?",
     answer:
-      "Notre zone de proximité est Sidi Bennour et El Jadida. Le diagnostic et le suivi peuvent être réalisés à distance partout au Maroc ; les interventions sur site dépendent du périmètre et sont chiffrées au devis.",
+      "Notre zone de proximité est El Jadida (siège envisagé) ; Casablanca, première agence prévue. Le diagnostic et le suivi peuvent être réalisés à distance partout au Maroc ; les interventions sur site dépendent du périmètre et sont chiffrées au devis.",
   },
   {
     question: "Comment sont traitées mes données ?",
@@ -397,7 +397,7 @@ export const DOSSIER_CARDS = [
     title: "Résumé exécutif",
     points: [
       "Projet entrepreneurial porté par six étudiants de l'EST Sidi Bennour.",
-      "Quatre offres : BabScan, BabInfra, AGDAL Care, AGDAL Academy.",
+      "Cinq offres : BabScan, BabInfra, AGDAL Lab, AGDAL Care, AGDAL Academy.",
       "Ambition : devenir la référence de la cyber-infrastructure de proximité pour les PME marocaines.",
     ],
   },
@@ -426,7 +426,7 @@ export const DOSSIER_CARDS = [
     points: [
       "380 230 entreprises actives au Maroc (2024, Observatoire TPME).",
       "Marché cyber marocain estimé à 144 M$ en 2025 (ordre de grandeur).",
-      "Zone de lancement : Sidi Bennour et El Jadida, puis couverture nationale à distance.",
+      "Zone de lancement : El Jadida, puis Casablanca et couverture nationale à distance.",
     ],
   },
   {
@@ -460,7 +460,7 @@ export const DOSSIER_CARDS = [
     number: "08",
     title: "Risques & mitigation",
     points: [
-      "Cycle de vente long : Scan gratuit et rapport sous 24 h pour raccourcir la décision.",
+      "Cycle de vente long : Scan gratuit et synthèse sous 48 h ouvrées pour raccourcir la décision.",
       "Concentration géographique : couverture nationale à distance à partir de N+3.",
       "Dépendance aux personnes : procédures documentées et formation croisée.",
       "Cyber-risque interne : moindre privilège, sauvegardes testées, journalisation planifiée.",
@@ -474,7 +474,7 @@ export const PRESENTATION_SLIDES = [
     kicker: "AGDAL IT · Mode Jury",
     title: "La confiance comme infrastructure.",
     accent: "infrastructure.",
-    body: "Nous rendons la cybersécurité accessible aux PME marocaines, à commencer par Sidi Bennour et El Jadida.",
+    body: "Nous rendons la cybersécurité accessible aux PME marocaines, à commencer par El Jadida (siège envisagé) ; Casablanca, première agence prévue.",
     notes: "Slide d'ouverture. 15 secondes.",
   },
   {
@@ -488,7 +488,7 @@ export const PRESENTATION_SLIDES = [
   {
     id: "solution",
     kicker: "02 · La solution",
-    title: "Quatre offres, un parcours lisible.",
+    title: "Cinq offres, un parcours lisible.",
     accent: "lisible.",
     body: "BabScan : diagnostic non intrusif de 60 minutes, gratuit. BabInfra : matériel et intégration, commande ferme. AGDAL Care : suivi contractuel de 1 200 à 5 000 DH HT/mois. AGDAL Academy : sensibilisation des équipes.",
     notes: "Insister sur la progressivité : diagnostic → intégration → suivi → formation.",
@@ -498,7 +498,7 @@ export const PRESENTATION_SLIDES = [
     kicker: "03 · Le marché",
     title: "380 230 entreprises actives au Maroc.",
     accent: "380 230",
-    body: "Le marché marocain de la cybersécurité est estimé à 144 M$ en 2025 (ordre de grandeur). Notre cible initiale : les PME de Sidi Bennour et El Jadida, puis le Maroc à distance.",
+    body: "Le marché marocain de la cybersécurité est estimé à 144 M$ en 2025 (ordre de grandeur). Notre cible initiale : les PME de El Jadida, puis Casablanca et le Maroc à distance.",
     notes: "Citations S1 et S2. Rappeler qu'il s'agit d'estimations.",
   },
   {
@@ -514,7 +514,7 @@ export const PRESENTATION_SLIDES = [
     kicker: "05 · Preuve d'exécution",
     title: "Six associés, une méthode, des livrables.",
     accent: "méthode,",
-    body: "Une fiche de cadrage, un indice de résilience /100, un rapport sous 24 h ouvrées, une recette signée, un rapport mensuel. Six étudiants de l'EST Sidi Bennour encadrés par Pr Mehdi GHARRAFI.",
+    body: "Une fiche de cadrage, un indice de résilience /100, un synthèse sous 48 h ouvrées, une recette signée, un rapport mensuel. Six étudiants de l'EST Sidi Bennour encadrés par Pr Mehdi GHARRAFI.",
     notes: "Ne revendiquer aucune certification ni partenariat.",
   },
   {
@@ -530,7 +530,7 @@ export const PRESENTATION_SLIDES = [
     kicker: "07 · L'échange",
     title: "Commencez par un Scan gratuit de 60 minutes.",
     accent: "Scan gratuit",
-    body: "Aucun engagement. Un rapport clair sous 24 h ouvrées. Si aucune action critique n'est nécessaire, nous vous le dirons.",
+    body: "Aucun engagement. Un rapport clair sous 48 h ouvrées. Si aucune action critique n'est nécessaire, nous vous le dirons.",
     notes: "Appel à l'action : contact@agdal-it.ma ou formulaire de contact.",
   },
 ];

@@ -3,8 +3,8 @@
 
 export const FEATURE_FLAGS = {
   // TODO(legal): Afficher les logos de technologies tierces à titre purement indicatif (aucun partenariat officiel revendiqué).
-  SHOW_PARTNER_LOGOS: true,
-  ENABLE_DEMO_AUTH: true,
+  SHOW_PARTNER_LOGOS: false,
+  ENABLE_DEMO_AUTH: false,
 } as const;
 
 export interface NavItem {
@@ -21,25 +21,25 @@ export const SITE_CONFIG = {
   // Coordonnées issues des maquettes : masquées tant qu'elles n'ont pas été confirmées par l'équipe.
   contact: {
     addressLines: [
-      "EST Sidi Bennour",
-      "Sidi Bennour, province d'El Jadida",
+      "Siège envisagé : El Jadida",
+      "Casablanca : première agence prévue",
       "Maroc",
     ],
-    phone: "+212 6 12 34 56 78",
+    phone: "+212 6 29 14 95 33",
     email: "contact@agdal-it.ma",
     hours: "Lun – Ven : 9h00 – 18h00",
     verified: {
-      phone: false,
+      phone: true,
       email: true,
       social: false,
     },
-    // Marqueur carte à confirmer : Sidi Bennour, province d'El Jadida
+    // Marqueur carte : El Jadida, siège envisagé du projet.
     coordinates: {
-      lat: 32.6547,
-      lng: -8.4286,
-      label: "AGDAL IT — Sidi Bennour (à confirmer)",
+      lat: 33.2316,
+      lng: -8.5007,
+      label: "AGDAL IT — El Jadida (siège envisagé)",
       googleMapsUrl:
-        "https://www.google.com/maps/search/?api=1&query=Sidi+Bennour,+Maroc",
+        "https://www.google.com/maps/search/?api=1&query=El+Jadida,+Maroc",
     },
   },
   social: {
@@ -62,6 +62,11 @@ export const SITE_CONFIG = {
           label: "BabInfra",
           description: "Cloud, réseaux, serveurs & intégration",
           href: "/solutions/babinfra",
+        },
+        {
+          label: "AGDAL Lab",
+          description: "Préparation, tests & contrôle qualité",
+          href: "/solutions/agdal-lab",
         },
         {
           label: "AGDAL Care",
@@ -244,54 +249,54 @@ export const ABOUT_CONTENT = {
   },
   teamSection: {
     eyebrow: "Notre Équipe",
-    titleBefore: "Une équipe d'experts au service de ",
-    titleHighlight: "votre réussite.",
+    titleBefore: "Six associés, six pôles, ",
+    titleHighlight: "une même exigence.",
     description:
-      "Six passionnés d'informatique et d'innovation, réunis par un même objectif : faire d'AGDAL IT votre partenaire de confiance.",
+      "Six associés du Bachelor CSTC de l’EST Sidi Bennour, chacun responsable d’un pôle. Pas de titres inventés : des rôles écrits, assumés en public.",
     cta: "Rencontrer l'équipe",
     // TODO(legal): Les titres de poste affichés suivent les maquettes ; selon le Business Plan, l'affectation définitive des fonctions est une décision collective de l'équipe.
     members: [
       {
         id: "p1",
         name: "Ayoub Achmaoui",
-        role: "Chef de Projet",
+        role: "Cybersécurité & Cloud — co-gérant technique",
         photo: "/assets/team-01.jpg",
-        bio: "DUT Génie Informatique (EST Sidi Bennour), Bachelor ISITW filière CSTC. Coordination de projet et architecture de solutions PME.",
+        bio: "Membre fondateur — filière Cybersécurité et Technologies Cloud. Diagnostic, durcissement et architecture Cloud.",
       },
       {
         id: "p2",
         name: "Amira Dolf",
-        role: "Responsable Sécurité",
+        role: "Commerce & Partenariats",
         photo: "/assets/team-02.jpg",
-        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Diagnostic BabScan et sensibilisation.",
+        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Relation PME et partenariats en cours d’évaluation.",
       },
       {
         id: "p3",
         name: "Aicha El Mahdaoui",
-        role: "Responsable Cloud",
+        role: "Support & Parc",
         photo: "/assets/team-03.jpg",
-        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Architectures cloud et migration.",
+        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Assistance, inventaire et suivi du parc.",
       },
       {
         id: "p4",
         name: "Widad El Gharzaz",
-        role: "Développement & Intégration",
+        role: "Formation & Qualité",
         photo: "/assets/team-04.jpg",
-        bio: "Membre cofondateur — filière Cybersécurité et Technologies Cloud. Développement et intégration logicielle.",
+        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Sensibilisation des équipes et contrôle qualité.",
       },
       {
         id: "p5",
         name: "Moadh Elkamel",
-        role: "Architecte Réseau",
+        role: "Systèmes & Réseaux",
         photo: "/assets/team-05.jpg",
-        bio: "Membre cofondateur — filière Cybersécurité et Technologies Cloud. Réseaux, connectivité et supervision.",
+        bio: "Membre fondateur — filière Cybersécurité et Technologies Cloud. Réseaux, serveurs et connectivité.",
       },
       {
         id: "p6",
         name: "Abdelhamid Chagdaly",
-        role: "Responsable Support",
+        role: "Direction & Finance — gérant",
         photo: "/assets/team-06.jpg",
-        bio: "Membre cofondateur — filière Cybersécurité et Technologies Cloud. Suivi opérationnel et support client.",
+        bio: "Membre fondateur — filière Cybersécurité et Technologies Cloud. Pilotage, finances et engagements écrits.",
       },
     ] as TeamMember[],
   },
@@ -318,7 +323,7 @@ export const ABOUT_CONTENT = {
     stats: [
       { value: "380K+", label: "Entreprises au Maroc" },
       { value: "6", label: "Associés fondateurs" },
-      { value: "4", label: "Offres complémentaires" },
+      { value: "5", label: "Offres complémentaires" },
     ],
   },
 };
@@ -550,7 +555,7 @@ export const CONTACT_CONTENT = {
     subtitle:
       "Notre équipe est à votre écoute pour vous conseiller et vous accompagner dans votre transformation digitale.",
     reassurances: [
-      "Réponse rapide sous 24h",
+      "Réponse sous 48 h ouvrées",
       "Conseil personnalisé",
       "Accompagnement de A à Z",
     ],

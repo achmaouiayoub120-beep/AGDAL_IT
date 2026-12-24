@@ -24,23 +24,27 @@ const caveat = localFont({
   ],
   variable: "--font-caveat",
   display: "swap",
+  preload: false,
 });
 
 export const viewport: Viewport = {
-  themeColor: "#020B1D",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF6EC" },
+    { media: "(prefers-color-scheme: dark)", color: "#020B1D" },
+  ],
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://agdal-it.ma"),
+  metadataBase: new URL("https://agdal-it.vercel.app"),
   title: {
     default: "AGDAL IT — La confiance comme infrastructure.",
     template: "%s | AGDAL IT",
   },
   description:
-    "AGDAL IT accompagne les PME marocaines avec des solutions innovantes en cybersécurité, cloud et infrastructure à El Jadida et partout au Maroc.",
+    "AGDAL IT, projet marocain en pré-création (siège envisagé à El Jadida), prépare cinq offres pour les TPE/PME de 5 à 100 postes : BabScan gratuit, BabInfra, AGDAL Lab, AGDAL Care et AGDAL Academy.",
   keywords: [
     "AGDAL IT",
     "cybersécurité Maroc",
@@ -48,6 +52,7 @@ export const metadata: Metadata = {
     "El Jadida",
     "BabScan",
     "BabInfra",
+    "AGDAL Lab",
     "AGDAL Care",
     "AGDAL Academy",
   ],
@@ -57,7 +62,13 @@ export const metadata: Metadata = {
     siteName: "AGDAL IT",
     title: "AGDAL IT — La confiance comme infrastructure.",
     description:
-      "Solutions de cybersécurité, cloud, infrastructure et accompagnement de proximité pour les PME marocaines.",
+      "Cybersécurité, cloud et infrastructure pour les TPE/PME marocaines. BabScan : pré-diagnostic gratuit de 60 minutes, synthèse sous 48 h ouvrées.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AGDAL IT — La confiance comme infrastructure.",
+    description:
+      "BabScan gratuit, BabInfra, AGDAL Lab, AGDAL Care, AGDAL Academy : cinq offres pour les TPE/PME marocaines de 5 à 100 postes.",
   },
   robots: {
     index: true,
@@ -75,7 +86,9 @@ export default function RootLayout({
     "@type": "Organization",
     name: "AGDAL IT",
     slogan: "La confiance comme infrastructure.",
-    url: "https://agdal-it.ma",
+    url: "https://agdal-it.vercel.app",
+    email: "contact@agdal-it.ma",
+    telephone: "+212629149533",
     address: {
       "@type": "PostalAddress",
       addressLocality: "El Jadida",
@@ -84,8 +97,14 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="fr-MA" className={`${poppins.variable} ${caveat.variable} dark`}>
+    <html lang="fr-MA" suppressHydrationWarning data-theme="dark" className={`${poppins.variable} ${caveat.variable}`}>
       <body className="antialiased selection:bg-[#F2B544]/30 selection:text-[#FFD879]">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('agdal-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}

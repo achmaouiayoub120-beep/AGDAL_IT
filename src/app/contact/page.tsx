@@ -21,7 +21,7 @@ import { CONTACT_CONTENT, SITE_CONFIG } from "@/content/site";
 export const metadata: Metadata = {
   title: "Contact & demande de devis",
   description:
-    "Contactez AGDAL IT à Sidi Bennour et El Jadida, ou à distance partout au Maroc, pour un diagnostic BabScan, une infrastructure BabInfra ou un accompagnement AGDAL Care.",
+    "Contactez AGDAL IT à El Jadida, et à Casablanca dès l'ouverture de la première agence prévue, ou à distance partout au Maroc, pour un diagnostic BabScan, une infrastructure BabInfra ou un accompagnement AGDAL Care.",
   alternates: { canonical: "/contact" },
 };
 
@@ -42,9 +42,8 @@ export default async function ContactPage({
       <PageHero
         eyebrow="Contact"
         title="Parlons de votre projet, sans jargon."
-        highlightWords={["projet,", "jargon."]}
         description={hero.subtitle}
-        meta="Réponse sous 24 h ouvrées · À distance ou sur site · Sidi Bennour et El Jadida"
+        meta="Réponse sous 48 h ouvrées · À distance ou sur site · El Jadida et Casablanca"
       >
         <GoldButton href="#formulaire">Remplir le formulaire</GoldButton>
         <OutlineGoldButton href="/demo">Estimer ma résilience</OutlineGoldButton>
@@ -96,6 +95,11 @@ export default async function ContactPage({
                     >
                       {contact.phone}
                     </a>
+                    <p className="mt-1">
+                      <a href="https://wa.me/212629149533" target="_blank" rel="noreferrer" className="font-medium text-[#FFD879] hover:underline">
+                        Écrire sur WhatsApp
+                      </a>
+                    </p>
                   </div>
                 </div>
               )}
@@ -136,7 +140,7 @@ export default async function ContactPage({
               <ol className="mt-3 space-y-3 text-[12.5px] leading-relaxed text-[#B9C5E3]">
                 <li className="flex gap-2.5">
                   <span className="font-mono text-[10px] text-[#FFD879]">01</span>
-                  Nous vous répondons sous 24 h ouvrées pour préciser votre besoin.
+                  Nous vous répondons sous 48 h ouvrées pour préciser votre besoin.
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-mono text-[10px] text-[#FFD879]">02</span>
@@ -201,7 +205,7 @@ export default async function ContactPage({
 
             <div className="mt-6 space-y-2 border-t border-white/10 pt-5 text-[12.5px] leading-relaxed text-[#B9C5E3]">
               <p>
-                <span className="font-medium text-white">Sur site :</span> Sidi Bennour et El Jadida.
+                <span className="font-medium text-white">Sur site :</span> El Jadida (siège envisagé) ; Casablanca, première agence prévue.
               </p>
               <p>
                 <span className="font-medium text-white">À distance :</span> partout au Maroc pour le

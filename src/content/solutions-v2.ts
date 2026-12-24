@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
-import { Cloud, GraduationCap, Headset, ShieldCheck } from "lucide-react";
+import { Cloud, FlaskConical, GraduationCap, Headset, ShieldCheck } from "lucide-react";
 
-export type SolutionV2Slug = "babscan" | "babinfra" | "agdal-care" | "agdal-academy";
+export type SolutionV2Slug = "babscan" | "babinfra" | "agdal-lab" | "agdal-care" | "agdal-academy";
 
 export interface SolutionV2 {
   slug: SolutionV2Slug;
@@ -31,6 +31,7 @@ export const SOLUTION_ICONS: Record<
 > = {
   babscan: ShieldCheck,
   babinfra: Cloud,
+  "agdal-lab": FlaskConical,
   "agdal-care": Headset,
   "agdal-academy": GraduationCap,
 };
@@ -51,8 +52,8 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     image: "/assets/card-babscan.jpg",
     price: "Gratuit · 60 min",
     priceNote:
-      "Sans engagement. À distance ou sur site, à Sidi Bennour et El Jadida. Rapport remis sous 24 h ouvrées.",
-    bullets: ["Non intrusif", "Indice de résilience /100", "Rapport sous 24 h ouvrées"],
+      "Sans engagement. À distance ou sur site, à El Jadida, et à Casablanca dès l'ouverture de la première agence prévue. Synthèse remise sous 48 h ouvrées.",
+    bullets: ["Non intrusif", "Indice de résilience /100", "Synthèse sous 48 h ouvrées"],
     includes: [
       {
         title: "Cadrage de 30 minutes",
@@ -64,7 +65,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       },
       {
         title: "Indice de résilience /100",
-        text: "Une lecture simple de votre niveau de préparation, axe par axe, pour partager un même langage avec votre équipe.",
+        text: "Note /100 calculée sur des domaines pondérés (sauvegardes, accès et authentification, mises à jour, réseau, pratiques de l'équipe). Même grille pour tous, pour suivre l'évolution chez un même client. Limites : périmètre d'une heure, aucun test d'intrusion, note dépendante des informations fournies — ce n'est ni un audit complet ni une garantie de sécurité.",
       },
       {
         title: "Trois priorités classées",
@@ -95,7 +96,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       {
         number: "03",
         title: "Restituer",
-        duration: "Sous 24 h ouvrées",
+        duration: "Sous 48 h ouvrées",
         text: "Vous recevez votre indice /100, trois priorités et une estimation d'ordre de grandeur des coûts.",
       },
     ],
@@ -184,8 +185,48 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     contactSolution: "BabInfra",
   },
   {
-    slug: "agdal-care",
+    slug: "agdal-lab",
     code: "03",
+    name: "AGDAL Lab",
+    kicker: "Préparation & tests",
+    tagline: "Préparé, testé, contrôlé avant le site",
+    headline: "Rien n'arrive chez vous sans avoir été éprouvé.",
+    highlightWords: ["éprouvé."],
+    summary:
+      "L'atelier de préparation d'AGDAL IT : le matériel des projets BabInfra y est pré-configuré, durci, testé et contrôlé avant installation, pour réduire les surprises sur site. En pré-création, le laboratoire est en cours de constitution à El Jadida.",
+    cardDescription:
+      "Préparation, pré-configuration, tests et contrôle qualité du matériel avant installation sur site.",
+    image: "/assets/card-network.jpg",
+    price: "Inclus dans les projets BabInfra",
+    priceNote:
+      "AGDAL Lab n'est pas vendu séparément au lancement : sa préparation est intégrée au devis BabInfra, matériel et prestation détaillés séparément.",
+    bullets: ["Pré-configuration", "Tests de bascule", "Contrôle qualité"],
+    includes: [
+      { title: "Pré-configuration", text: "Postes, serveurs, réseau et pare-feu sont configurés et durcis selon le dossier d'architecture validé." },
+      { title: "Tests fonctionnels", text: "Démarrage, réseau, Wi-Fi, accès et services sont vérifiés un par un avant le déplacement." },
+      { title: "Tests de sauvegarde", text: "Une première sauvegarde et une restauration d'essai valident la chaîne avant la mise en production." },
+      { title: "Contrôle qualité", text: "Checklist signée par équipement : firmware, licences, inventaire et numéros de série documentés." },
+      { title: "Recette préparée", text: "Les scénarios de recette sont écrits au laboratoire pour être rejoués sur site avec votre équipe." },
+      { title: "Traçabilité", text: "Chaque préparation est journalisée et versée au dossier remis à la livraison." },
+    ],
+    steps: [
+      { number: "01", title: "Recevoir", duration: "À la commande", text: "Le matériel commandé après devis validé est réceptionné et inventorié." },
+      { number: "02", title: "Préparer", duration: "AGDAL Lab", text: "Configuration, durcissement et mises à jour selon le dossier d'architecture." },
+      { number: "03", title: "Éprouver", duration: "Tests", text: "Tests fonctionnels, de bascule et de restauration, checklist de contrôle qualité." },
+    ],
+    deliverables: [
+      "Checklist de contrôle qualité par équipement",
+      "Inventaire matériel avec numéros de série",
+      "Scénarios de recette prêts à rejouer sur site",
+    ],
+    scopeNote:
+      "AGDAL Lab prépare et teste l'équipement des constructeurs ; AGDAL IT ne fabrique pas de matériel. Le laboratoire est en cours de constitution dans le cadre du projet en pré-création.",
+    ctaLabel: "Parler d'un projet BabInfra",
+    contactSolution: "AGDAL Lab",
+  },
+  {
+    slug: "agdal-care",
+    code: "04",
     name: "AGDAL Care",
     kicker: "Suivi contractuel",
     tagline: "Un socle maintenu, des délais écrits",
@@ -258,7 +299,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
   },
   {
     slug: "agdal-academy",
-    code: "04",
+    code: "05",
     name: "AGDAL Academy",
     kicker: "Formation & sensibilisation",
     tagline: "Des réflexes simples, ancrés dans l'équipe",

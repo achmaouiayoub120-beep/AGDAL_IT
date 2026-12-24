@@ -115,7 +115,7 @@ export default async function ArticleDetailPage({
               </h2>
               <p className="mt-2 text-[13px] leading-relaxed text-[#B9C5E3]">
                 Le Scan BabScan dure 60 minutes, sans engagement. Vous recevez un rapport clair sous
-                24 h ouvrées.
+                48 h ouvrées.
               </p>
               <GoldButton href="/contact?solution=BabScan" className="mt-4">
                 Réserver mon Scan gratuit

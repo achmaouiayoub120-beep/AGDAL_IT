@@ -8,7 +8,7 @@ import { MARKET_FACTS, MARKET_SEGMENTS } from "@/content/v2";
 export const metadata: Metadata = {
   title: "Marché & opportunité",
   description:
-    "380 230 entreprises actives au Maroc, marché cyber estimé à 144 M$ en 2025 : lecture prudente du marché et zone de lancement Sidi Bennour – El Jadida.",
+    "380 230 entreprises actives au Maroc, marché cyber estimé à 144 M$ en 2025 : lecture prudente du marché et zone de lancement El Jadida – Casablanca.",
   alternates: { canonical: "/marche" },
 };
 
@@ -43,7 +43,7 @@ export default function MarchePage() {
           <div className="mt-14 grid lg:grid-cols-[1fr_1.05fr] gap-8 items-start">
             <div>
               <p className="mono-label text-[#F2B544]">Lecture du marché</p>
-              <h2 className="mt-3 display-section font-bold text-white">Du marché total à nos premiers clients.</h2>
+              <h2 className="mt-3 display-section font-bold text-white">Du marché total à nos premiers clients visés.</h2>
               <div className="mt-6 space-y-4">
                 {MARKET_SEGMENTS.map((segment) => (
                   <article key={segment.code} className="card-bento p-5 md:p-6">
@@ -70,7 +70,7 @@ export default function MarchePage() {
                 <span className="mono-label text-[#B9C5E3]">Schéma illustratif</span>
               </div>
               <p className="text-xs text-[#B9C5E3] mb-4">
-                Sidi Bennour et El Jadida comme point d&apos;ancrage, puis le Maroc à distance à partir de N+3 (objectif).
+                El Jadida comme siège envisagé, Casablanca comme première agence prévue, puis le Maroc à distance à partir de N+3 (objectif).
               </p>
               <svg
                 viewBox="0 0 400 420"
@@ -80,7 +80,7 @@ export default function MarchePage() {
               >
                 <title id="maroc-title">Carte illustrative du Maroc</title>
                 <desc id="maroc-desc">
-                  Schéma non cartographique montrant la zone de lancement Sidi Bennour et El Jadida, et les principales villes.
+                  Schéma non cartographique montrant la zone de lancement El Jadida, puis Casablanca, et les principales villes.
                 </desc>
                 <defs>
                   <radialGradient id="glow" cx="50%" cy="50%" r="50%">
@@ -118,7 +118,6 @@ export default function MarchePage() {
                 <g>
                   <circle cx="152" cy="180" r="10" fill="rgba(255,216,121,0.22)" stroke="#FFD879" strokeWidth="1.2" />
                   <circle cx="152" cy="180" r="4" fill="#FFD879" />
-                  <text x="168" y="178" fill="#FFD879" fontSize="11" fontWeight="700">Sidi Bennour</text>
                   <text x="168" y="192" fill="#FFD879" fontSize="11" fontWeight="700">El Jadida</text>
                 </g>
               </svg>

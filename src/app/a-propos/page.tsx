@@ -17,7 +17,6 @@ import {
 import { SiteShell } from "@/components/layout/SiteShell";
 import { PageHero } from "@/components/ui/PageHero";
 import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
-import { MotionReveal } from "@/components/sections/MotionReveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { SourceLink } from "@/components/ui/SourceLink";
 import { ABOUT_CONTENT } from "@/content/site";
@@ -62,7 +61,6 @@ export default function AboutPage() {
       <PageHero
         eyebrow="À propos"
         title="Six associés, une même exigence."
-        highlightWords={["exigence."]}
         description="AGDAL IT est né d'un constat simple : les PME marocaines utilisent des outils numériques critiques sans toujours disposer d'une équipe dédiée pour relier diagnostic, matériel, sauvegardes et suivi. Nous construisons cette continuité, avec méthode et transparence."
         meta="Projet porté par six étudiants de la filière Cybersécurité et Technologies Cloud (CSTC) de l'EST Sidi Bennour, encadrés par Pr Mehdi GHARRAFI."
       >
@@ -74,7 +72,7 @@ export default function AboutPage() {
       <section className="relative bg-[#020817] py-16 md:py-24">
         <div className="mx-auto max-w-[1240px] px-6 md:px-10">
           <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
-            <MotionReveal className="relative">
+            
               <div className="relative overflow-hidden rounded-[30px] border border-white/10 shadow-[0_30px_80px_rgba(0,4,16,0.6)]">
                 <div className="relative aspect-[4/3]">
                   <Image
@@ -95,14 +93,12 @@ export default function AboutPage() {
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-10 -left-10 -z-10 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(242,181,68,0.16),transparent_70%)]"
               />
-            </MotionReveal>
+            
 
             <div>
-              <p className="mono-label text-[#F2B544]">Notre histoire</p>
               <SplitText
                 as="h2"
                 text="De la salle de cours au terrain."
-                highlightWords={["terrain."]}
                 className="mt-3 display-section font-bold text-white"
               />
               <div className="mt-5 space-y-4">
@@ -175,7 +171,7 @@ export default function AboutPage() {
                 <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" /> Ancrage
               </span>
               <p className="mt-2 text-lg font-semibold leading-tight tracking-[-0.02em] text-white md:text-xl">
-                Sidi Bennour — El Jadida
+                El Jadida — Casablanca
               </p>
               <p className="mt-1.5 text-xs leading-snug text-[#B9C5E3]">
                 Zone de proximité, puis Maroc à distance
@@ -194,11 +190,9 @@ export default function AboutPage() {
         <div className="relative mx-auto max-w-[1240px] px-6 md:px-10">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="mono-label text-[#F2B544]">L&apos;équipe fondatrice</p>
-              <SplitText
+                <SplitText
                 as="h2"
                 text="Des profils complémentaires, une méthode commune."
-                highlightWords={["commune."]}
                 className="mt-3 display-section font-bold text-white"
               />
               <p className="mt-4 text-[15px] leading-relaxed text-[#B9C5E3]">
@@ -212,39 +206,26 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-11 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="editorial-list mt-11">
             {teamSection.members.map((member, index) => (
-              <MotionReveal key={member.id} delay={index * 0.04} className="h-full">
-                <article className="group flex h-full flex-col rounded-[24px] border border-white/10 bg-[#061326]/55 p-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#F2B544]/30 hover:bg-[#07172D]/80">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[17px] border border-white/10">
-                    <Image
-                      src={member.photo}
-                      alt={`Portrait de ${member.name}`}
-                      fill
-                      sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 190px"
-                      className="object-cover grayscale transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-hover:grayscale-0"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#04102A]/85 via-transparent to-transparent" />
-                    <span className="absolute bottom-2.5 left-2.5 font-mono text-[9px] tracking-[0.18em] text-white/55">
-                      0{index + 1}
-                    </span>
+              <article key={member.id} className="editorial-row">
+                <span className="editorial-num">0{index + 1}</span>
+                <div className="flex items-center gap-4">
+                  <span className="team-initials" aria-hidden="true">
+                    {member.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+                  </span>
+                  <div>
+                    <h3>{member.name}</h3>
+                    <p className="mt-1 text-sm font-medium text-[#F2B544]">{member.role}</p>
                   </div>
-                  <h3 className="mt-3 text-[13.5px] font-semibold leading-tight text-white">
-                    {member.name}
-                  </h3>
-                  <p className="mt-1 text-[10.5px] font-medium leading-snug text-[#FFD879]">
-                    {member.role}
-                  </p>
-                  <p className="mt-2 line-clamp-3 text-[10.5px] leading-relaxed text-[#B9C5E3]/75">
-                    {member.bio}
-                  </p>
-                </article>
-              </MotionReveal>
+                </div>
+                <p>{member.bio}</p>
+                <span />
+              </article>
             ))}
           </div>
           <p className="mt-5 text-[11px] leading-relaxed text-[#B9C5E3]/60">
-            Les intitulés de fonction sont en cours de validation collective. Les portraits actuels
-            seront remplacés par des photos professionnelles avant lancement.
+            Rôles décidés collectivement et écrits ici tels quels. Initiales typographiques : aucun visage inventé ; des portraits professionnels viendront après la création.
           </p>
         </div>
       </section>
@@ -253,11 +234,9 @@ export default function AboutPage() {
       <section className="relative border-y border-white/[0.06] bg-[#030B1E] py-16 md:py-20">
         <div className="mx-auto max-w-[1240px] px-6 md:px-10">
           <div className="max-w-2xl">
-            <p className="mono-label text-[#F2B544]">Notre engagement</p>
             <SplitText
               as="h2"
               text="Ce que vous pouvez attendre de nous."
-              highlightWords={["nous."]}
               className="mt-3 display-section font-bold text-white"
             />
           </div>
@@ -265,8 +244,8 @@ export default function AboutPage() {
             {PRINCIPLES.map((principle, index) => {
               const PrincipleIcon = principle.icon;
               return (
-                <MotionReveal key={principle.title} delay={index * 0.05} className="h-full">
-                  <article className="card-bento h-full p-6">
+                
+                  <article key={principle.title} className="card-bento h-full p-6">
                     <div className="flex items-center justify-between gap-3">
                       <span className="icon-tile flex h-10 w-10 items-center justify-center rounded-xl">
                         <PrincipleIcon className="h-4 w-4 text-[#FFD879]" aria-hidden="true" />
@@ -280,7 +259,7 @@ export default function AboutPage() {
                       {principle.text}
                     </p>
                   </article>
-                </MotionReveal>
+                
               );
             })}
           </div>

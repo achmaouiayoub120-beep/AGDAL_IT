@@ -85,7 +85,7 @@ export function SplitText({
             }}
             className={cn(
               "inline-block split-word",
-              isVisible ? "opacity-100 translate-y-0 blur-0" : "opacity-35 translate-y-[0.16em] blur-[3px]",
+              isVisible ? "opacity-100 translate-y-0" : "opacity-40 translate-y-[0.12em]",
               isGold && "dawn-text",
               wordClassName
             )}

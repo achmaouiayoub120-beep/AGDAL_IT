@@ -18,7 +18,7 @@ import { TarifsSimulator } from "./TarifsSimulator";
 export const metadata: Metadata = {
   title: "Tarifs & engagements",
   description:
-    "BabScan gratuit, AGDAL Care de 1 200 à 5 000 DH HT/mois, packs BabInfra et AGDAL Academy : prix indicatifs, délais écrits et périmètre clair.",
+    "BabScan gratuit, AGDAL Care de 1 200 à 5 000 DH HT/mois, packs BabInfra, AGDAL Lab et AGDAL Academy : prix indicatifs, délais écrits et périmètre clair.",
   alternates: { canonical: "/tarifs" },
 };
 
@@ -28,7 +28,6 @@ export default function TarifsPage() {
       <PageHero
         eyebrow="Tarifs & engagements"
         title="Des prix clairs, des délais écrits."
-        highlightWords={["clairs,", "écrits."]}
         description="Pas de forfait surprise ni de promesse floue. Voici les montants indicatifs du Business Plan, les délais contractuels et ce qui est inclus — ou non — dans chaque formule."
         meta="Montants indicatifs issus du Business Plan AGDAL IT, en DH HT, à confirmer au devis. Aucun engagement avant diagnostic."
       >
@@ -46,10 +45,10 @@ export default function TarifsPage() {
                 BabScan — <span className="font-serif-editorial text-[#FFD879]">gratuit</span>, 60 minutes, non intrusif.
               </h2>
               <p className="mt-4 text-sm md:text-[15px] leading-relaxed text-[#B9C5E3] max-w-2xl">
-                Nous observons votre système sans le modifier ni le bloquer : sauvegardes, comptes, mises à jour, réseau et pratiques de l&apos;équipe. Vous recevez un indice de résilience sur 100 et un rapport lisible sous 24 h ouvrées.
+                Nous observons votre système sans le modifier ni le bloquer : sauvegardes, comptes, mises à jour, réseau et pratiques de l&apos;équipe. Vous recevez un indice de résilience sur 100 et un rapport lisible sous 48 h ouvrées.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                {["Sans engagement", "Rapport sous 24 h ouvrées", "Recommandation honnête"].map((item) => (
+                {["Sans engagement", "Synthèse sous 48 h ouvrées", "Recommandation honnête"].map((item) => (
                   <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-xs text-white/90">
                     <Check className="w-3.5 h-3.5 text-[#FFD879]" /> {item}
                   </span>
@@ -88,7 +87,7 @@ export default function TarifsPage() {
               >
                 {tier.highlight && (
                   <span className="absolute -top-3 left-6 rounded-full bg-[#F2B544] px-3 py-1 text-[11px] font-semibold text-[#021328]">
-                    Le plus choisi
+                    Formule intermédiaire
                   </span>
                 )}
                 <h3 className="text-xl font-semibold text-white">{tier.name}</h3>
@@ -132,7 +131,7 @@ export default function TarifsPage() {
               <Server className="w-5 h-5" />
             </span>
             <div>
-              <p className="mono-label text-[#F2B544]">03 · Matériel & intégration</p>
+              <p className="mono-label text-[#F2B544]">02 · Matériel & intégration</p>
               <h2 className="mt-2 display-section font-bold text-white">BabInfra</h2>
               <p className="mt-3 max-w-2xl text-sm md:text-base text-[#B9C5E3]">
                 Quatre packs pour équiper, sécuriser et documenter votre infrastructure. Devis ferme après diagnostic, matériel fourni et installé.
@@ -161,6 +160,7 @@ export default function TarifsPage() {
             <span className="inline-flex items-center gap-2"><Clock className="w-4 h-4 text-[#FFD879]" /> Acompte 50 % à la commande</span>
             <span className="inline-flex items-center gap-2"><FileText className="w-4 h-4 text-[#FFD879]" /> Solde à la recette signée</span>
             <span className="text-[#B9C5E3]/70">Prix sur devis selon matériel et périmètre.</span>
+            <span className="inline-flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#FFD879]" /> AGDAL Lab (03) : préparation et tests inclus dans le devis BabInfra — <Link href="/solutions/agdal-lab" className="text-[#F2B544] hover:text-[#FFD879] underline underline-offset-2">voir l&apos;offre</Link></span>
           </div>
         </div>
       </section>
@@ -173,7 +173,7 @@ export default function TarifsPage() {
               <GraduationCap className="w-5 h-5" />
             </span>
             <div>
-              <p className="mono-label text-[#F2B544]">04 · Formation & sensibilisation</p>
+              <p className="mono-label text-[#F2B544]">05 · Formation & sensibilisation</p>
               <h2 className="mt-2 display-section font-bold text-white">AGDAL Academy</h2>
               <p className="mt-3 max-w-2xl text-sm md:text-base text-[#B9C5E3]">
                 {ACADEMY_OFFER.launch}. Des formats courts pour transformer les bons réflexes en habitude d&apos;équipe.

@@ -17,7 +17,7 @@ export function Footer() {
       <div className="relative max-w-[1440px] mx-auto px-6 md:px-10 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
         <div className="space-y-3">
           <BrandLogo size="sm" />
-          <p className="text-xs leading-relaxed text-[#B9C5E3]/80 max-w-xs">
+          <p className="text-xs leading-relaxed text-[#B9C5E3] max-w-xs">
             Interlocuteur informatique de proximité pour les PME marocaines : diagnostic non intrusif, intégration cloud & infrastructure, suivi et formation.
           </p>
         </div>
@@ -30,6 +30,7 @@ export function Footer() {
             <li><Link href="/solutions" className="hover:text-white transition-colors">Nos solutions</Link></li>
             <li><Link href="/solutions/babscan" className="hover:text-white transition-colors">BabScan — Diagnostic</Link></li>
             <li><Link href="/solutions/babinfra" className="hover:text-white transition-colors">BabInfra — Cloud & Infra</Link></li>
+            <li><Link href="/solutions/agdal-lab" className="hover:text-white transition-colors">AGDAL Lab — Préparation & tests</Link></li>
             <li><Link href="/solutions/agdal-care" className="hover:text-white transition-colors">AGDAL Care — Support</Link></li>
             <li><Link href="/solutions/agdal-academy" className="hover:text-white transition-colors">AGDAL Academy — Formation</Link></li>
             <li><Link href="/tarifs" className="hover:text-white transition-colors">Tarifs & engagements</Link></li>
@@ -83,6 +84,10 @@ export function Footer() {
                 </a>
               </li>
             )}
+            <li className="flex items-center gap-2">
+              <Phone className="w-3.5 h-3.5 text-[#F2B544] shrink-0" />
+              <a href="https://wa.me/212629149533" target="_blank" rel="noreferrer" className="hover:text-white">WhatsApp : {SITE_CONFIG.contact.phone}</a>
+            </li>
             {SITE_CONFIG.contact.verified.email && (
               <li className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#F2B544] shrink-0" />
@@ -96,8 +101,8 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#B9C5E3]/75">
-          <p>© {new Date().getFullYear()} AGDAL IT — Projet entrepreneurial EST Sidi Bennour · El Jadida, Maroc.</p>
+        <div className="max-w-[1440px] mx-auto px-6 md:px-10 pt-4 pb-24 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#B9C5E3]/75">
+          <p>© {new Date().getFullYear()} AGDAL IT — Projet entrepreneurial — siège envisagé à El Jadida, première agence prévue à Casablanca.</p>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/mentions-legales" className="hover:text-white">Mentions légales</Link>
             <Link href="/confidentialite" className="hover:text-white">Politique de confidentialité</Link>

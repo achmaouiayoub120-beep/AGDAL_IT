@@ -121,8 +121,7 @@ async function main() {
       if (item.auth && !loggedIn) {
         await page.setViewportSize({ width: 1672, height: 941 });
         await page.goto(`${BASE_URL}/espace-client/login`, { waitUntil: "networkidle" });
-        await page.fill('input[type="email"]', "demo@agdal-it.ma");
-        await page.fill('input[type="password"]', "Demo#2026");
+        // Portail verrouillé : la page de connexion est une page d'invitation, aucun identifiant.
         await Promise.all([
           page.waitForURL("**/espace-client", { timeout: 15000 }),
           page.click('button[type="submit"]'),

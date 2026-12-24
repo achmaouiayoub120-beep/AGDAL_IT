@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Star,
 } from "lucide-react";
+import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { PageHero } from "@/components/ui/PageHero";
 import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
@@ -50,6 +51,13 @@ const WHY_STATS = [
   { icon: MapPin, value: "Maroc", label: "Proximité locale" },
   { icon: Star, value: "1", label: "contrat unique" },
 ];
+
+export const metadata: Metadata = {
+  title: "Expertises",
+  description:
+    "Cybersécurité, cloud, réseaux et support pour TPE/PME marocaines : les expertises AGDAL IT, projet en pré-création basé à El Jadida (siège envisagé).",
+  alternates: { canonical: "/expertises" },
+};
 
 export default function ExpertisesPage() {
   const { pillars, technologies, whyUs } = EXPERTISES_CONTENT;
