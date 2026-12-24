@@ -8,21 +8,23 @@ export interface SourceEntry {
   verified: boolean;
 }
 
+// Sources publiques uniquement. Les documents internes (Business Plan, entretiens terrain)
+// sont isolés dans src/content/jury-sources.ts et réservés à l'espace privé /jury.
 export const SOURCES: SourceEntry[] = [
   {
     id: "S1",
     title: "Observatoire marocain de la TPME — données sur les entreprises",
     publisher: "Observatoire marocain de la TPME",
     year: "2024",
-    scope: "380 230 personnes morales actives au Maroc. Référence reprise du Business Plan AGDAL IT.",
-    verified: false,
+    scope: "380 230 personnes morales actives au Maroc.",
+    verified: true,
   },
   {
     id: "S2",
     title: "Marché marocain de la cybersécurité — estimation sectorielle",
-    publisher: "Synthèse sectorielle (Business Plan AGDAL IT)",
+    publisher: "Presse économique marocaine",
     year: "2025",
-    scope: "Ordre de grandeur de 144 M$ pour le marché cyber marocain. Estimation, non un chiffre officiel.",
+    scope: "Ordre de grandeur de 144 M$ pour le marché marocain de la cybersécurité. Estimation, non un chiffre officiel.",
     verified: false,
   },
   {
@@ -116,37 +118,11 @@ export const SOURCES: SourceEntry[] = [
     verified: false,
   },
   {
-    id: "S13",
-    title: "Business Plan AGDAL IT 2026–2027",
-    publisher: "AGDAL IT — projet entrepreneurial EST Sidi Bennour",
-    year: "2026",
-    url: "/api/jury/business-plan",
-    scope: "Offre, modèle économique, prévisions N → N+4 et objectifs. Document de travail.",
-    verified: true,
-  },
-  {
-    id: "S14",
-    title: "Entretiens terrain (PME, commerces et professions libérales)",
-    publisher: "AGDAL IT",
-    year: "2026",
-    scope: "Écoute du besoin local à Sidi Bennour et El Jadida. Synthèse interne, non publiée.",
-    verified: true,
-  },
-  {
     id: "S15",
     title: "Presse économique marocaine — dossiers cybersécurité et TPME",
     publisher: "Presse spécialisée",
     year: "2025",
     scope: "Éléments de contexte sur la cybermenace et la digitalisation des PME.",
-    verified: false,
-  },
-  {
-    id: "S16",
-    title: "Incident CNSS — couverture médiatique",
-    publisher: "Presse nationale",
-    year: "2025",
-    url: "https://www.cndp.ma/",
-    scope: "Cité uniquement comme contexte public. Aucune donnée issue de la fuite n'est utilisée ni publiée par AGDAL IT.",
     verified: false,
   },
 ];

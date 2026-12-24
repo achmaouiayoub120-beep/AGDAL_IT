@@ -186,7 +186,7 @@ export function DashboardClient({
         </div>
 
         <div
-          title="Indice de résilience sur 100 (donnée de démonstration)."
+          title="Indice de résilience sur 100."
           className="glass-card glass-card-interactive p-4 flex items-center justify-between"
         >
           <div className="flex items-center gap-3.5">

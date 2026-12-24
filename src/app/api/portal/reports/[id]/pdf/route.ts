@@ -28,7 +28,7 @@ export async function GET(
   const regular = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
   page.drawRectangle({ x: 0, y: 740, width: 595, height: 102, color: rgb(0.01, 0.07, 0.16) });
-  page.drawText("AGDAL IT — RAPPORT CLIENT (DÉMONSTRATION)", {
+  page.drawText("AGDAL IT — RAPPORT CLIENT", {
     x: 42,
     y: 795,
     size: 16,

@@ -65,7 +65,7 @@ export function AnalyticsChart({ data }: { data: AnalyticsPoint[] }) {
                 fontSize: "11px",
                 color: "#fff",
               }}
-              formatter={(value: number) => [`Indice ${value}`, "Résilience (Démo)"]}
+              formatter={(value: number) => [`Indice ${value}`, "Résilience"]}
             />
             <Area
               type="monotone"

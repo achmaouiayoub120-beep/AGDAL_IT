@@ -98,7 +98,7 @@ export function CostSimulator() {
         Combien coûterait un arrêt de quelques jours ?
       </h2>
       <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#B9C5E3]">
-        Un ordre de grandeur pour préparer une décision, pas pour faire peur. Modifiez les hypothèses avec vos chiffres :
+        Un ordre de grandeur pour préparer une décision, pas pour faire peur. Ajustez les montants avec vos chiffres :
         tout reste dans votre navigateur.
       </p>
 

@@ -1,9 +1,11 @@
-// Source unique de vérité pour les textes, mots en or, coordonnées et drapeaux de conformité d'AGDAL IT.
-// Les contenus marqués // TODO(legal) correspondent exactement aux maquettes mais nécessitent une validation juridique/métier avant mise en production.
+import { TEAM } from "@/content/team";
+
+// Source unique de vérité pour les textes, la navigation et les drapeaux de conformité d'AGDAL IT.
+// Les champs légaux non confirmés restent masqués (voir src/content/legal.ts).
 
 export const FEATURE_FLAGS = {
   SHOW_PARTNER_LOGOS: false,
-  // La démo publique est désactivée en V3 : l'espace client est sur invitation.
+  // La connexion par identifiants publics est désactivée en V3 : l'espace client est sur invitation.
   ENABLE_DEMO_AUTH: false,
 } as const;
 
@@ -22,7 +24,7 @@ export const SITE_CONFIG = {
   contact: {
     addressLines: ["Sidi Bennour, province d'El Jadida", "Maroc"],
     phone: "",
-    email: "contact@agdal-it.ma",
+    email: "",
     hours: "Lun – Ven : 9h00 – 18h00",
     verified: {
       phone: false,
@@ -37,11 +39,12 @@ export const SITE_CONFIG = {
         "https://www.google.com/maps/search/?api=1&query=Sidi+Bennour,+Maroc",
     },
   },
+  // Réseaux sociaux laissés vides tant que les comptes officiels ne sont pas confirmés.
   social: {
-    linkedin: "https://www.linkedin.com",
-    github: "https://github.com",
-    youtube: "https://www.youtube.com",
-    x: "https://x.com",
+    linkedin: "",
+    github: "",
+    youtube: "",
+    x: "",
   },
   nav: [
     {
@@ -152,8 +155,8 @@ export const HOME_CONTENT = {
       { id: "proximity", label: "Accompagnement de proximité" },
     ],
     locationBadge: {
-      city: "El Jadida, Maroc",
-      status: "Lancement & développement",
+      city: "Sidi Bennour, province d'El Jadida",
+      status: "Société en cours de constitution",
     },
   },
   solutionsSection: {
@@ -179,12 +182,6 @@ export const HOME_CONTENT = {
         tooltip: "Estimation sectorielle du marché marocain de la cybersécurité en 2025 (ordre de grandeur).",
       },
       {
-        id: "projects",
-        value: "160+",
-        label: "Projets/an — objectif 2031",
-        tooltip: "Objectif prévisionnel du Business Plan à l'horizon N+4 (2031), non un réalisé.",
-      },
-      {
         id: "quality",
         value: "Engagement",
         label: "de moyens et de délais",
@@ -198,7 +195,7 @@ export const HOME_CONTENT = {
     titleBefore: "Un partenaire de confiance pour une ",
     titleHighlight: "transformation digitale réussie.",
     description:
-      "Fondée par six étudiants en Cybersécurité et Technologies Cloud (EST Sidi Bennour), AGDAL IT place l'innovation, la qualité et la proximité au cœur de sa mission : accompagner les PME marocaines dans leur transformation digitale en toute sérénité.",
+      "AGDAL IT réunit six associés fondateurs autour d'une même exigence : diagnostiquer, sécuriser et accompagner les PME marocaines avec des livrables clairs et des délais écrits.",
     cta: "En savoir plus",
     pillars: [
       "Expertise locale",
@@ -239,58 +236,20 @@ export const ABOUT_CONTENT = {
     titleBefore: "Une équipe d'experts au service de ",
     titleHighlight: "votre réussite.",
     description:
-      "Six passionnés d'informatique et d'innovation, réunis par un même objectif : faire d'AGDAL IT votre partenaire de confiance.",
+      "Six associés fondateurs, six responsabilités complémentaires et une même méthode de travail.",
     cta: "Rencontrer l'équipe",
-    // TODO(legal): Les titres de poste affichés suivent les maquettes ; selon le Business Plan, l'affectation définitive des fonctions est une décision collective de l'équipe.
-    members: [
-      {
-        id: "p1",
-        name: "Ayoub Achmaoui",
-        role: "Chef de Projet",
-        photo: "/assets/team-01.jpg",
-        bio: "DUT Génie Informatique (EST Sidi Bennour), Bachelor ISITW filière CSTC. Coordination de projet et architecture de solutions PME.",
-      },
-      {
-        id: "p2",
-        name: "Amira Dolf",
-        role: "Responsable Sécurité",
-        photo: "/assets/team-02.jpg",
-        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Diagnostic BabScan et sensibilisation.",
-      },
-      {
-        id: "p3",
-        name: "Aicha El Mahdaoui",
-        role: "Responsable Cloud",
-        photo: "/assets/team-03.jpg",
-        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Architectures cloud et migration.",
-      },
-      {
-        id: "p4",
-        name: "Widad El Gharzaz",
-        role: "Développement & Intégration",
-        photo: "/assets/team-04.jpg",
-        bio: "Membre cofondateur — filière Cybersécurité et Technologies Cloud. Développement et intégration logicielle.",
-      },
-      {
-        id: "p5",
-        name: "Moadh Elkamel",
-        role: "Architecte Réseau",
-        photo: "/assets/team-05.jpg",
-        bio: "Membre cofondateur — filière Cybersécurité et Technologies Cloud. Réseaux, connectivité et supervision.",
-      },
-      {
-        id: "p6",
-        name: "Abdelhamid Chagdaly",
-        role: "Responsable Support",
-        photo: "/assets/team-06.jpg",
-        bio: "Membre cofondateur — filière Cybersécurité et Technologies Cloud. Suivi opérationnel et support client.",
-      },
-    ] as TeamMember[],
+    members: TEAM.map((member) => ({
+      id: member.id,
+      name: member.name,
+      role: member.role,
+      photo: member.photo,
+      bio: member.responsibility,
+    })) as TeamMember[],
   },
   story: {
     title: "Notre histoire & notre engagement",
     paragraphs: [
-      "Née à El Jadida au sein de la filière Cybersécurité et Technologies Cloud, l'initiative AGDAL IT part d'un constat concret : les PME marocaines de 5 à 100 postes utilisent des outils numériques critiques sans toujours disposer d'une équipe dédiée pour relier diagnostic, matériel, sauvegardes testées et suivi continu.",
+      "AGDAL IT est née d'un constat simple : les PME marocaines de 5 à 100 postes utilisent des outils numériques critiques sans toujours disposer d'une équipe dédiée pour relier diagnostic, matériel, sauvegardes testées et suivi continu.",
       "Notre approche repose sur un principe simple : « Le matériel ouvre la porte, l'abonnement la garde. » Nous privilégions la clarté des périmètres, les autorisations préalables écrites et la preuve régulière plutôt que les promesses irréalistes.",
     ],
   },
@@ -386,19 +345,10 @@ export const EXPERTISES_CONTENT = {
   technologies: {
     label: "Technologies que nous pratiquons",
     disclaimer:
-      "Marques et technologies citées à titre indicatif pour les environnements pratiqués ou intégrés — n'impliquent aucun partenariat officiel ni certification éditeur sans mention explicite.",
+      "Liste des technologies réellement pratiquées par l'équipe. Aucun logo d'éditeur n'est affiché.",
     badge: "Méthode & rigueur",
-    items: [
-      "Microsoft Azure",
-      "AWS",
-      "VMware",
-      "Docker",
-      "Linux",
-      "Fortinet",
-      "Cisco",
-      "Palo Alto",
-    ],
-    practiced: ["VMware", "Docker", "Linux"],
+    items: [] as string[],
+    practiced: [] as string[],
   },
   whyUs: {
     eyebrow: "POURQUOI CHOISIR AGDAL IT ?",
@@ -475,7 +425,7 @@ export const ARTICLES_DATA: ArticleItem[] = [
     tags: ["Transformation digitale", "Gouvernance", "PME Maroc"],
     body: [
       "Digitaliser une PME ne consiste pas à empiler des outils isolés, mais à aligner équipements, réseau, sauvegarde et processus métiers autour d'un schéma cohérent.",
-      "Commencer par un état des lieux objectif (comme BabScan) aide les dirigeants à prioriser les actions selon l'impact opérationnel et le budget disponible.",
+      "Commencer par un état des lieux (comme BabScan) aide les dirigeants à prioriser les actions selon l'impact opérationnel et le budget disponible.",
       "L'accompagnement sur la durée garantit que les équipes adoptent réellement les nouveaux outils en toute confiance.",
     ],
   },

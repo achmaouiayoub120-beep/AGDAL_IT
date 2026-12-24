@@ -60,13 +60,14 @@
   flex-shrink: 0;
 }
 
-.pulseDot::after {
+.pulseDot::after,
+:global(html[data-reduce-motion="true"]) .pulseDot::after {
   content: "";
   position: absolute;
   inset: -4px;
   border-radius: inherit;
   border: 1px solid rgba(214, 168, 73, 0.55);
-  animation: pulseRing 2.8s ease-out infinite;
+  animation: pulseRing 2.8s ease-out infinite !important;
 }
 
 @keyframes pulseRing {
@@ -146,17 +147,30 @@
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   animation-timing-function: linear;
-  animation-iteration-count: infinite;
 }
 
-.trackA {
+/* Le carrousel défile en continu, même si le système ou le menu
+   d'accessibilité demande de réduire les animations. */
+.track {
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+:global(html[data-reduce-motion="true"]) .track {
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+.trackA,
+:global(html[data-reduce-motion="true"]) .trackA {
   animation-name: marqueeLeft;
-  animation-duration: 42s;
+  animation-duration: 42s !important;
 }
 
-.trackB {
+.trackB,
+:global(html[data-reduce-motion="true"]) .trackB {
   animation-name: marqueeRight;
-  animation-duration: 52s;
+  animation-duration: 52s !important;
 }
 
 @keyframes marqueeLeft {
@@ -181,11 +195,13 @@
   .track {
     --logo-gap: 4rem;
   }
-  .trackA {
-    animation-duration: 52s;
+  .trackA,
+  :global(html[data-reduce-motion="true"]) .trackA {
+    animation-duration: 52s !important;
   }
-  .trackB {
-    animation-duration: 64s;
+  .trackB,
+  :global(html[data-reduce-motion="true"]) .trackB {
+    animation-duration: 64s !important;
   }
 }
 
@@ -193,17 +209,14 @@
   .track {
     --logo-gap: 5.5rem;
   }
-  .trackA {
-    animation-duration: 58s;
+  .trackA,
+  :global(html[data-reduce-motion="true"]) .trackA {
+    animation-duration: 58s !important;
   }
-  .trackB {
-    animation-duration: 72s;
+  .trackB,
+  :global(html[data-reduce-motion="true"]) .trackB {
+    animation-duration: 72s !important;
   }
-}
-
-.trackRow:hover .track,
-.trackRow:focus-within .track {
-  animation-play-state: paused;
 }
 
 .sequence {
@@ -339,74 +352,5 @@
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 1.75rem;
-  }
-  .sequence {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding-right: 0;
-    row-gap: 1.75rem;
-  }
-  .sequenceRepeat {
-    display: none;
-  }
-  .viewport {
-    -webkit-mask-image: none;
-    mask-image: none;
-    padding: 1.75rem 1.5rem 1.25rem;
-  }
-  .trackRow + .trackRow {
-    border-top: 1px solid rgba(255, 255, 255, 0.055);
-  }
-  .logoLink:hover .logoImg,
-  .logoLink:focus-visible .logoImg {
-    transform: none;
-  }
-  .pulseDot::after {
-    animation: none;
-    opacity: 0;
-  }
-}
-
-:global(html[data-reduce-motion="true"]) .track {
-  animation: none;
-  width: 100%;
-  flex-wrap: wrap;
-  justify-content: center;
-  row-gap: 1.75rem;
-}
-
-:global(html[data-reduce-motion="true"]) .sequence {
-  width: 100%;
-  flex-wrap: wrap;
-  justify-content: center;
-  padding-right: 0;
-  row-gap: 1.75rem;
-}
-
-:global(html[data-reduce-motion="true"]) .sequenceRepeat {
-  display: none;
-}
-
-:global(html[data-reduce-motion="true"]) .viewport {
-  -webkit-mask-image: none;
-  mask-image: none;
-  padding: 1.75rem 1.5rem 1.25rem;
-}
-
-:global(html[data-reduce-motion="true"]) .logoLink:hover .logoImg,
-:global(html[data-reduce-motion="true"]) .logoLink:focus-visible .logoImg {
-  transform: none;
-}
-
-:global(html[data-reduce-motion="true"]) .pulseDot::after {
-  animation: none;
-  opacity: 0;
-}
+/* Le carrousel défile en continu : aucun arrêt au survol, au focus
+   ou lorsque les animations système sont réduites. */

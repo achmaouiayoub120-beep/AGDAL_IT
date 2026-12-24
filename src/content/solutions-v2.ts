@@ -198,7 +198,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     image: "/assets/card-care.jpg",
     price: "Dès 1 200 DH HT / mois",
     priceNote:
-      "Montants indicatifs : Essentiel 1 200 DH, Pro 2 500 DH, Premium 5 000 DH HT/mois, à confirmer au devis.",
+      "Prix de lancement : Essentiel 1 200 DH, Pro 2 500 DH, Premium 5 000 DH HT/mois, à confirmer au devis.",
     bullets: ["Essentiel, Pro, Premium", "SLA 4 h ouvrées, 1 h en Premium", "Rapport mensuel lisible"],
     includes: [
       {
@@ -252,7 +252,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       "Canal de prise en charge défini au contrat et délai écrit associé",
     ],
     scopeNote:
-      "Les délais s'appliquent sur les heures ouvrées (lundi au vendredi, 9 h – 18 h). Il n'y a pas de support 24/7. La formule Pro inclut un délai de 4 h ouvrées, comme Essentiel ; Premium passe à 1 h ouvrée.",
+      "Les délais s'appliquent sur les heures ouvrées (lundi au vendredi, 9 h – 18 h). Essentiel et Pro : 4 h ouvrées ; Premium : 1 h ouvrée.",
     ctaLabel: "Choisir ma formule Care",
     contactSolution: "AGDAL Care",
   },
@@ -265,13 +265,13 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     headline: "Des réflexes simples, ancrés dans l'équipe.",
     highlightWords: ["réflexes", "simples,"],
     summary:
-      "Des formats courts et concrets pour que vos équipes reconnaissent une fraude, réagissent vite et alertent le bon interlocuteur. Lancement prévu à l'horizon N+2 (objectif), sans certification.",
+      "Des formats courts et concrets pour que vos équipes reconnaissent une fraude, réagissent vite et alertent le bon interlocuteur. Liste d'attente ouverte, sans date d'ouverture annoncée.",
     cardDescription:
       "Des formats courts pour que les équipes reconnaissent une fraude, réagissent vite et alertent le bon interlocuteur.",
     image: "/assets/academy-class.jpg",
-    price: "Sur devis · lancement N+2 (objectif)",
+    price: "Sur devis · liste d'attente ouverte",
     priceNote:
-      "Tarification sur devis selon le format, le nombre de participants et le lieu. AGDAL Academy ne délivre pas de certification.",
+      "Tarification sur devis selon le format, le nombre de participants et le lieu. Aucun diplôme ni titre professionnel n'est délivré.",
     bullets: ["Sensibilisation phishing", "Hygiène numérique", "Atelier de crise"],
     includes: [
       {
@@ -326,7 +326,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       "Évaluation simple avant / après la session",
     ],
     scopeNote:
-      "AGDAL Academy est un programme de sensibilisation et de formation pratique. Il ne délivre pas de certification professionnelle et son lancement est prévu à l'horizon N+2 (objectif).",
+      "AGDAL Academy est un programme de sensibilisation et de formation pratique. Les formats sont annoncés progressivement et les inscriptions se font sur liste d'attente. Aucun diplôme ni titre professionnel n'est délivré.",
     ctaLabel: "Parler d'un atelier Academy",
     contactSolution: "AGDAL Academy",
   },

@@ -1,0 +1,14 @@
+# Secrets et fichiers locaux (ne jamais déployer)
+.env*
+!.env.example
+.vercel
+node_modules
+.next
+
+# Documents internes
+private
+
+# Fichiers de travail locaux exclus du déploiement
+AUDIT_FINAL.md
+Summary_Restauration_Site.md
+src/app/test-minimal

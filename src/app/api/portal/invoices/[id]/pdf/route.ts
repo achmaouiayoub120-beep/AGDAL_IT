@@ -28,14 +28,14 @@ export async function GET(
   const regular = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
   page.drawRectangle({ x: 0, y: 740, width: 595, height: 102, color: rgb(0.01, 0.07, 0.16) });
-  page.drawText("AGDAL IT — FACTURE DE DÉMONSTRATION", {
+  page.drawText("AGDAL IT — FACTURE", {
     x: 42,
     y: 795,
     size: 16,
     font: bold,
     color: rgb(0.95, 0.71, 0.27),
   });
-  page.drawText("La confiance comme infrastructure. | El Jadida, Maroc", {
+  page.drawText("La confiance comme infrastructure. | Sidi Bennour, province d'El Jadida", {
     x: 42,
     y: 770,
     size: 10,
@@ -52,7 +52,7 @@ export async function GET(
     `Objet : ${invoice.label}`,
     `Montant total : ${formattedAmount} DH HT`,
     "",
-    "Mention : Document généré à titre de démonstration dans le cadre de l'Espace Client AGDAL IT.",
+    "Document émis depuis l'Espace Client AGDAL IT.",
   ];
 
   let y = 690;

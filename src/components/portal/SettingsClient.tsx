@@ -160,7 +160,7 @@ export function SettingsClient({
               <Lock className="w-3.5 h-3.5 text-[#F2B544]" />
               <span>Session chiffrée (cookie HTTP-only signé)</span>
             </div>
-            <p>Votre session est active pour ce poste en environnement de démonstration.</p>
+            <p>Votre session est active sur ce poste.</p>
           </div>
           <p className="text-xs text-[#B9C5E3]">
             Pour modifier votre mot de passe ou activer la double authentification (MFA) sur votre compte production, contactez votre interlocuteur AGDAL Care.

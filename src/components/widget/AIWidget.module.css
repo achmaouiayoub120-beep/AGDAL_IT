@@ -1,0 +1,94 @@
+/* Mouvement continu de l'assistant AGDAL AI.
+   Les sélecteurs :global(html[data-reduce-motion="true"]) priment sur la
+   réduction globale des animations afin que le lanceur et l'indicateur
+   de saisie continuent de bouger en toutes circonstances. */
+
+.launcher::before,
+.launcher::after,
+:global(html[data-reduce-motion="true"]) .launcher::before,
+:global(html[data-reduce-motion="true"]) .launcher::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 216, 121, 0.75);
+  pointer-events: none;
+  animation: launcherRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
+}
+
+.launcher::after,
+:global(html[data-reduce-motion="true"]) .launcher::after {
+  animation-delay: 1.3s !important;
+}
+
+@keyframes launcherRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.16, 1.42);
+    opacity: 0;
+  }
+}
+
+.launcherIcon,
+:global(html[data-reduce-motion="true"]) .launcherIcon {
+  animation: launcherIcon 2.8s ease-in-out infinite !important;
+}
+
+@keyframes launcherIcon {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-1.5px) scale(1.07);
+  }
+}
+
+.launcherDot,
+:global(html[data-reduce-motion="true"]) .launcherDot {
+  animation: launcherDot 1.8s ease-in-out infinite !important;
+}
+
+@keyframes launcherDot {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.typingDot,
+:global(html[data-reduce-motion="true"]) .typingDot {
+  animation: typingBounce 1.2s ease-in-out infinite !important;
+}
+
+.typingDot:nth-child(2),
+:global(html[data-reduce-motion="true"]) .typingDot:nth-child(2) {
+  animation-delay: 0.16s !important;
+}
+
+.typingDot:nth-child(3),
+:global(html[data-reduce-motion="true"]) .typingDot:nth-child(3) {
+  animation-delay: 0.32s !important;
+}
+
+@keyframes typingBounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}

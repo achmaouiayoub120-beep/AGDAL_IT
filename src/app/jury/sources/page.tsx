@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CheckCircle2, AlertTriangle, ExternalLink, FileText } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { PageHero } from "@/components/ui/PageHero";
-import { SOURCES } from "@/content/sources";
+import { JURY_SOURCES } from "@/content/jury-sources";
 
 export const metadata: Metadata = {
   title: "Sources & références",
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function SourcesPage() {
-  const verified = SOURCES.filter((source) => source.verified);
-  const pending = SOURCES.filter((source) => !source.verified);
+  const verified = JURY_SOURCES.filter((source) => source.verified);
+  const pending = JURY_SOURCES.filter((source) => !source.verified);
 
   return (
     <SiteShell>

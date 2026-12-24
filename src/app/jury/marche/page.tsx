@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { PageHero } from "@/components/ui/PageHero";
 import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
-import { SourceLink } from "@/components/ui/SourceLink";
-import { MARKET_FACTS, MARKET_SEGMENTS } from "@/content/v2";
+import { JurySourceLink } from "@/components/ui/JurySourceLink";
+import { JURY_MARKET_FACTS, MARKET_SEGMENTS } from "@/content/v2";
 
 export const metadata: Metadata = {
   title: "Marché & opportunité",
@@ -29,12 +29,12 @@ export default function MarchePage() {
       <section className="bg-[#020817] py-14 md:py-20">
         <div className="max-w-[1240px] mx-auto px-6 md:px-10">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {MARKET_FACTS.map((fact) => (
+            {JURY_MARKET_FACTS.map((fact) => (
               <article key={fact.label} className="card-bento p-6">
                 <p className="text-3xl md:text-4xl font-bold text-white tabular-nums">{fact.value}</p>
                 <p className="mt-2 text-sm font-medium text-[#FFD879]">{fact.label}</p>
                 <p className="mt-2 text-xs leading-relaxed text-[#B9C5E3]">
-                  {fact.note} <SourceLink id={fact.sourceId} />
+                  {fact.note} <JurySourceLink id={fact.sourceId} />
                 </p>
               </article>
             ))}
@@ -54,7 +54,7 @@ export default function MarchePage() {
                       <h3 className="text-base md:text-lg font-semibold text-white">{segment.title}</h3>
                     </div>
                     <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#B9C5E3]">
-                      {segment.description} <SourceLink id={segment.sourceId} />
+                      {segment.description} <JurySourceLink id={segment.sourceId} />
                     </p>
                   </article>
                 ))}

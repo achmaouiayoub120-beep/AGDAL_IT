@@ -112,7 +112,7 @@ export function TarifsSimulator() {
       </div>
 
       <p className="mt-4 text-[11px] leading-relaxed text-[#B9C5E3]/75">
-        Tarifs indicatifs du Business Plan AGDAL IT, en dirhams hors taxes. Le devis définitif dépend du périmètre, du matériel et des options. TVA en sus le cas échéant.
+        Prix de lancement AGDAL IT, en dirhams hors taxes. Le devis définitif dépend du périmètre, du matériel et des options. TVA en sus le cas échéant.
       </p>
     </div>
   );

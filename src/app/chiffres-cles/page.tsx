@@ -142,7 +142,7 @@ export default function ChiffresClesPage() {
                 </li>
                 <li className="flex gap-2.5">
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#FFD879]" aria-hidden="true" />
-                  Aucun chiffre de ce page ne constitue une prévision de chiffre d&apos;affaires ni
+                  Aucun chiffre de cette page ne constitue une prévision de chiffre d&apos;affaires ni
                   une promesse de résultat pour AGDAL IT.
                 </li>
               </ul>

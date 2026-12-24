@@ -4,7 +4,9 @@ import { Eyebrow } from "@/components/ui/Primitives";
 
 export const metadata: Metadata = {
   title: "Conditions d'utilisation",
-  description: "Conditions d'utilisation du site et de l'espace client de démonstration AGDAL IT.",
+  description:
+    "Conditions d'utilisation du site AGDAL IT et de l'espace client réservé aux entreprises accompagnées.",
+  alternates: { canonical: "/conditions" },
 };
 
 export default function ConditionsPage() {
@@ -19,10 +21,17 @@ export default function ConditionsPage() {
 
           <div className="glass-card p-6 md:p-8 space-y-4 text-sm text-[#B9C5E3] leading-relaxed">
             <p>
-              L&apos;accès au portail client AGDAL IT est réservé aux utilisateurs disposant d&apos;identifiants valides. En environnement de démonstration, les factures, contrats, tickets et rapports présentés constituent des données fictives illustratives.
+              L&apos;accès à l&apos;espace client AGDAL IT est réservé aux entreprises accompagnées,
+              sur invitation. Chaque accès est nominatif et ne doit pas être partagé.
             </p>
             <p>
-              Toute prestation technique (BabScan, BabInfra, AGDAL Care, AGDAL Academy) fait l&apos;objet d&apos;un devis et d&apos;une autorisation écrite précisant le périmètre, les délais et les responsabilités convenues.
+              Toute prestation technique (BabScan, BabInfra, AGDAL Care, AGDAL Academy) fait
+              l&apos;objet d&apos;un devis et d&apos;une autorisation écrite précisant le périmètre,
+              les délais et les responsabilités convenues.
+            </p>
+            <p>
+              Les contenus publiés sur ce site sont fournis à titre d&apos;information. Ils ne
+              constituent pas une offre contractuelle et ne remplacent pas un devis signé.
             </p>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { AccessibilityMenu } from "@/components/motion/AccessibilityMenu";
+import { AIWidget } from "@/components/widget/AIWidget";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
@@ -16,11 +17,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </a>
         <ScrollProgress />
         <Navbar />
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="flex-1 pt-20">
           {children}
         </main>
         <Footer />
         <AccessibilityMenu />
+        <AIWidget />
       </div>
     </MotionProvider>
   );

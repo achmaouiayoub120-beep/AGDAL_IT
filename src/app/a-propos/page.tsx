@@ -3,12 +3,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArrowRight,
+  BookOpen,
   Building2,
   Compass,
   Eye,
   FileCheck2,
-  GraduationCap,
   Handshake,
+  MapPin,
   ShieldCheck,
   Sparkles,
   Target,
@@ -26,7 +27,7 @@ import { MARKET_FACTS } from "@/content/v2";
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "AGDAL IT : six étudiants de la filière Cybersécurité et Technologies Cloud (EST Sidi Bennour) encadrés par Pr Mehdi GHARRAFI, au service des PME marocaines.",
+    "AGDAL IT, société en cours de constitution à Sidi Bennour, province d'El Jadida : six associés fondateurs au service des PME marocaines.",
   alternates: { canonical: "/a-propos" },
 };
 
@@ -47,7 +48,7 @@ const PRINCIPLES = [
     text: "Si tout va bien, nous le disons. Si un sujet dépasse notre pratique, nous le signalons et orientons si besoin.",
   },
   {
-    icon: GraduationCap,
+    icon: BookOpen,
     title: "Transmission",
     text: "Un socle sécurisé ne sert à rien si l'équipe ne sait pas l'utiliser : nous formons et documentons à chaque étape.",
   },
@@ -64,7 +65,7 @@ export default function AboutPage() {
         title="Six associés, une même exigence."
         highlightWords={["exigence."]}
         description="AGDAL IT est né d'un constat simple : les PME marocaines utilisent des outils numériques critiques sans toujours disposer d'une équipe dédiée pour relier diagnostic, matériel, sauvegardes et suivi. Nous construisons cette continuité, avec méthode et transparence."
-        meta="Projet porté par six étudiants de la filière Cybersécurité et Technologies Cloud (CSTC) de l'EST Sidi Bennour, encadrés par Pr Mehdi GHARRAFI."
+        meta="Six associés fondateurs · Sidi Bennour, province d'El Jadida · Société en cours de constitution."
       >
         <GoldButton href="#equipe">Rencontrer l&apos;équipe</GoldButton>
         <OutlineGoldButton href="/trust-center">Voir le Trust Center</OutlineGoldButton>
@@ -75,20 +76,56 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1240px] px-6 md:px-10">
           <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
             <MotionReveal className="relative">
-              <div className="relative overflow-hidden rounded-[30px] border border-white/10 shadow-[0_30px_80px_rgba(0,4,16,0.6)]">
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src="/assets/building-night.jpg"
-                    alt="Bâtiment de l'EST Sidi Bennour de nuit"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#020817] via-[#020817]/25 to-transparent" />
-                </div>
-                <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#04102A]/80 px-4 py-3 backdrop-blur-md">
-                  <span className="mono-label text-[10px] text-[#FFD879]">EST Sidi Bennour</span>
-                  <span className="text-[11px] text-[#B9C5E3]">Filière CSTC · Promotion 2027</span>
+              <div className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#04102A] p-7 shadow-[0_30px_80px_rgba(0,4,16,0.6)] md:p-9">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(242,181,68,0.16),transparent_50%),radial-gradient(circle_at_0%_100%,rgba(47,128,255,0.14),transparent_55%)]"
+                />
+                <div className="relative">
+                  <p className="mono-label text-[#F2B544]">Notre engagement</p>
+                  <p className="mt-4 text-3xl font-bold leading-tight tracking-[-0.03em] text-white md:text-4xl">
+                    La confiance comme{" "}
+                    <span className="font-serif-editorial font-normal dawn-text">infrastructure.</span>
+                  </p>
+                  <ul className="mt-8 space-y-4">
+                    {[
+                      {
+                        icon: FileCheck2,
+                        title: "Périmètre écrit",
+                        text: "Chaque intervention commence par un cadrage et une autorisation.",
+                      },
+                      {
+                        icon: ShieldCheck,
+                        title: "Preuves documentées",
+                        text: "Rapport lisible, recette signée, restauration testée.",
+                      },
+                      {
+                        icon: Handshake,
+                        title: "Honnêteté technique",
+                        text: "Nous disons ce qui est en place, en cours ou hors de notre pratique.",
+                      },
+                    ].map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <li key={item.title} className="flex items-start gap-3">
+                          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#F2B544]/35 bg-[#F2B544]/10">
+                            <Icon className="h-4 w-4 text-[#FFD879]" aria-hidden="true" />
+                          </span>
+                          <div>
+                            <p className="text-sm font-semibold text-white">{item.title}</p>
+                            <p className="mt-0.5 text-[12.5px] leading-relaxed text-[#B9C5E3]">
+                              {item.text}
+                            </p>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <div className="mt-8 border-t border-white/10 pt-5">
+                    <p className="text-[12px] leading-relaxed text-[#B9C5E3]/80">
+                      Société en cours de constitution · Sidi Bennour, province d&apos;El Jadida
+                    </p>
+                  </div>
                 </div>
               </div>
               <div
@@ -101,7 +138,7 @@ export default function AboutPage() {
               <p className="mono-label text-[#F2B544]">Notre histoire</p>
               <SplitText
                 as="h2"
-                text="De la salle de cours au terrain."
+                text="Une méthode née du terrain."
                 highlightWords={["terrain."]}
                 className="mt-3 display-section font-bold text-white"
               />
@@ -172,7 +209,7 @@ export default function AboutPage() {
             </div>
             <div className="bg-[#04102A]/95 p-5 md:p-6">
               <span className="inline-flex items-center gap-2 mono-label text-[9.5px] text-[#F2B544]/80">
-                <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" /> Ancrage
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> Ancrage
               </span>
               <p className="mt-2 text-lg font-semibold leading-tight tracking-[-0.02em] text-white md:text-xl">
                 Sidi Bennour — El Jadida
@@ -204,11 +241,6 @@ export default function AboutPage() {
               <p className="mt-4 text-[15px] leading-relaxed text-[#B9C5E3]">
                 {teamSection.description}
               </p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs leading-relaxed text-[#B9C5E3]">
-              <span className="mono-label block text-[9.5px] text-[#FFD879]">Encadrement</span>
-              <span className="mt-1 block font-medium text-white">Pr Mehdi GHARRAFI</span>
-              <span>EST Sidi Bennour · Filière CSTC</span>
             </div>
           </div>
 
@@ -242,9 +274,9 @@ export default function AboutPage() {
               </MotionReveal>
             ))}
           </div>
-          <p className="mt-5 text-[11px] leading-relaxed text-[#B9C5E3]/60">
-            Les intitulés de fonction sont en cours de validation collective. Les portraits actuels
-            seront remplacés par des photos professionnelles avant lancement.
+          <p className="mt-5 text-[11px] leading-relaxed text-[#B9C5E3]/65">
+            Six associés fondateurs basés à Sidi Bennour, province d&apos;El Jadida, avec des
+            responsabilités complémentaires.
           </p>
         </div>
       </section>

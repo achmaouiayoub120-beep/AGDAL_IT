@@ -9,7 +9,7 @@ import { FAQ_ITEMS } from "@/content/v2";
 export const metadata: Metadata = {
   title: "Questions fréquentes",
   description:
-    "Scan gratuit, délais de support, traitement des données, paiement BabInfra, certifications : les réponses claires aux questions fréquentes.",
+    "Scan gratuit, délais de support, traitement des données, paiement BabInfra, labels et qualifications : les réponses claires aux questions fréquentes.",
   alternates: { canonical: "/faq" },
 };
 

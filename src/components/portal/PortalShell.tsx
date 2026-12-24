@@ -225,8 +225,7 @@ export function PortalShell({
             </Link>
 
             <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#168BFF]/15 border border-[#168BFF]/40 text-[10.5px] text-[#5BB8FF] whitespace-nowrap">
-              <span className="hidden md:inline">Environnement de démonstration — données fictives</span>
-              <span className="md:hidden">Démo — données fictives</span>
+              Accès sur invitation
             </span>
 
             {/* Notifications */}

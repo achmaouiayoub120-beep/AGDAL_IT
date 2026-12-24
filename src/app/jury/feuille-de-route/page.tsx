@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { PageHero } from "@/components/ui/PageHero";
 import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
 import { ROADMAP } from "@/content/v2";
-import { SourceLink } from "@/components/ui/SourceLink";
+import { JurySourceLink } from "@/components/ui/JurySourceLink";
 
 export const metadata: Metadata = {
   title: "Feuille de route 2026–2031",
@@ -42,7 +42,7 @@ export default function FeuilleDeRoutePage() {
             <div className="md:text-right">
               <p className="mono-label text-[#F2B544]">2031 · N+4</p>
               <p className="mt-2 text-4xl md:text-5xl font-bold dawn-text tabular-nums">7 380 <span className="text-lg font-medium text-[#B9C5E3]">kDH</span></p>
-              <p className="mt-1 text-sm text-[#B9C5E3]">Chiffre d&apos;affaires objectif à horizon N+4 <SourceLink id="S13" /></p>
+              <p className="mt-1 text-sm text-[#B9C5E3]">Chiffre d&apos;affaires objectif à horizon N+4 <JurySourceLink id="S13" /></p>
             </div>
           </div>
 
@@ -66,7 +66,7 @@ export default function FeuilleDeRoutePage() {
                   <h2 className="text-lg md:text-xl font-bold text-white">{phase.title}</h2>
                   <p className="mt-2 text-[14px] leading-relaxed text-[#B9C5E3] max-w-3xl">{phase.description}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {phase.metrics.map((metric) => (
+                    {phase.metrics!.map((metric) => (
                       <span key={metric} className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-xs text-white/90">
                         {metric}
                       </span>

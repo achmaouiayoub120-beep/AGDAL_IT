@@ -14,7 +14,7 @@ export const HOME_V2 = {
       caption: "Aperçu du livrable",
       score: 72,
       scoreLabel: "Indice de résilience",
-      illustrativeLabel: "Aperçu illustratif — données fictives",
+      illustrativeLabel: "Exemple de rapport",
       footnote: "Non intrusif · aucune modification sans autorisation écrite",
       axes: [
         { label: "Sauvegardes", score: 60, detail: "Tests de restauration" },
@@ -72,8 +72,8 @@ export const HOME_V2 = {
   stats: [
     { value: "380 230", label: "Entreprises actives au Maroc", sourceId: "S1", note: "2024" },
     { value: "144 M$", label: "Marché cyber marocain 2025", sourceId: "S2", note: "Ordre de grandeur" },
-    { value: "60 min", label: "Durée du Scan BabScan", sourceId: "S13", note: "Gratuit et non intrusif" },
-    { value: "24 h", label: "Délai de remise du rapport", sourceId: "S13", note: "Heures ouvrées" },
+    { value: "60 min", label: "Durée du Scan BabScan", sourceId: "", note: "Gratuit et non intrusif" },
+    { value: "24 h", label: "Délai de remise du rapport", sourceId: "", note: "Heures ouvrées" },
   ],
   offers: {
     eyebrow: "Les offres",
@@ -117,9 +117,9 @@ export const HOME_V2 = {
         code: "04",
         name: "AGDAL Academy",
         tag: "Formation & sensibilisation",
-        price: "Sur devis · lancement N+2 (objectif)",
+        price: "Sur devis · liste d'attente ouverte",
         description:
-          "Des formats courts pour que les équipes reconnaissent une fraude, réagissent vite et alertent le bon interlocuteur. Sans certification.",
+          "Des formats courts pour que les équipes reconnaissent une fraude, réagissent vite et alertent le bon interlocuteur. Aucun diplôme ni titre professionnel n'est délivré.",
         points: ["Sensibilisation phishing", "Hygiène numérique", "Atelier de crise"],
         href: "/solutions/agdal-academy",
         cta: "Découvrir Academy",
@@ -157,7 +157,7 @@ export const HOME_V2 = {
     eyebrow: "Confiance",
     title: "Ce que nous documentons, pas ce que nous promettons.",
     description:
-      "Notre Trust Center distingue ce qui est déjà en place, ce qui est en cours et ce qui reste planifié. Sans certification inventée ni promesse de « sécurité à 100 % ».",
+      "Notre Trust Center distingue ce qui est déjà en place, ce qui est en cours et ce qui reste planifié. Nous n'affichons que des engagements vérifiables.",
     cta: "Consulter le Trust Center",
   },
   finalCta: {

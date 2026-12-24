@@ -53,10 +53,10 @@ export function Footer() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-64 left-1/2 h-[24rem] w-[110vw] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,154,60,0.10),transparent_58%)]"
+        className="pointer-events-none absolute -bottom-24 left-1/2 h-24 w-[96vw] -translate-x-1/2 rounded-[80%] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,154,60,0.08),transparent_50%)]"
       />
-      <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 gap-9 px-6 py-14 sm:grid-cols-2 md:px-10 lg:grid-cols-[1.35fr_0.9fr_0.9fr_0.9fr_1.1fr]">
-        <div className="space-y-4">
+      <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 gap-6 px-6 py-10 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
+        <div className="space-y-4 col-span-1 sm:col-span-2 lg:col-span-1">
           <BrandLogo size="sm" />
           <p className="max-w-xs text-sm leading-relaxed text-[#B9C5E3]/80">
             AGDAL IT diagnostique, sécurise et accompagne les PME marocaines : diagnostic non
@@ -66,10 +66,10 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#F2B544]">
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#F2B544]">
             Solutions
           </h3>
-          <ul className="space-y-2 text-[13px]">
+          <ul className="space-y-1.5 text-[12px]">
             {SOLUTIONS_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="transition-colors hover:text-white">
@@ -81,10 +81,10 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#F2B544]">
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#F2B544]">
             Ressources
           </h3>
-          <ul className="space-y-2 text-[13px]">
+          <ul className="space-y-1.5 text-[12px]">
             {RESOURCES_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="transition-colors hover:text-white">
@@ -96,10 +96,10 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#F2B544]">
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#F2B544]">
             Entreprise
           </h3>
-          <ul className="space-y-2 text-[13px]">
+          <ul className="space-y-1.5 text-[12px]">
             {COMPANY_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="transition-colors hover:text-white">
@@ -111,10 +111,10 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#F2B544]">
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#F2B544]">
             Contact
           </h3>
-          <ul className="space-y-2.5 text-[13px]">
+          <ul className="space-y-2.5 text-[12px]">
             <li className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2B544]" aria-hidden="true" />
               <span>{contact.addressLines.join(", ")}</span>
@@ -152,11 +152,11 @@ export function Footer() {
       </div>
 
       <div className="relative border-t border-white/10">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-6 py-4 text-[11.5px] text-[#B9C5E3]/70 sm:flex-row md:px-10">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-6 py-3 text-[11px] text-[#B9C5E3]/70 sm:flex-row md:px-10">
           <p>
             © {new Date().getFullYear()} {LEGAL.companyName} — {LEGAL.address}. {LEGAL.status}.
           </p>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <Link href="/mentions-legales" className="hover:text-white">
               Mentions légales
             </Link>

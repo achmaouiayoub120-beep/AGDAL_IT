@@ -1,4 +1,5 @@
 import type { SourceEntry } from "@/content/sources";
+import { TECH_PRACTICED } from "@/content/tech";
 
 export interface CareTier {
   name: string;
@@ -88,15 +89,15 @@ export const INFRA_PACKS = [
   },
   {
     name: "AGDAL Lab",
-    tagline: "Plateforme de test et de démonstration",
+    tagline: "Plateforme de test",
     fit: "Option",
     description:
-      "Environnement hébergé par AGDAL IT pour expérimenter une solution avant déploiement. Périmètre défini avec l'équipe.",
+      "Environnement hébergé par AGDAL IT pour valider une configuration ou une procédure avant déploiement. Périmètre défini avec l'équipe.",
   },
 ];
 
 export const ACADEMY_OFFER = {
-  launch: "Lancement prévu à l'horizon N+2 (objectif)",
+  launch: "Liste d'attente ouverte",
   formats: [
     {
       name: "Sensibilisation phishing",
@@ -123,7 +124,7 @@ export const ACADEMY_OFFER = {
       description: "Construire les réflexes de premier niveau et le lien avec AGDAL Care.",
     },
   ],
-  note: "Tarification sur devis selon le format, le nombre de participants et le lieu. AGDAL Academy ne délivre pas de certification.",
+  note: "Tarification sur devis selon le format, le nombre de participants et le lieu. AGDAL Academy ne délivre aucun diplôme ni titre professionnel.",
 };
 
 export const METHOD_STEPS = [
@@ -176,18 +177,18 @@ export const TRUST_ITEMS = [
     status: "En place" as const,
   },
   {
-    label: "Bandeau « démonstration » permanent sur l'espace client",
-    detail: "Toutes les données affichées dans le portail sont fictives.",
+    label: "Accès au portail client sur invitation",
+    detail: "L'espace client est réservé aux entreprises accompagnées. Aucun identifiant public n'est diffusé.",
     status: "En place" as const,
   },
   {
-    label: "Séparation des environnements de démonstration et de production",
-    detail: "Le portail de démonstration ne contient aucune donnée cliente réelle.",
+    label: "Séparation des accès publics et des espaces privés",
+    detail: "L'espace client et l'espace de travail interne sont protégés par authentification.",
     status: "En place" as const,
   },
   {
     label: "Politique de confidentialité alignée loi 09-08",
-    detail: "Registre des traitements, finalités et durées de conservation à finaliser.",
+    detail: "Politique publiée. Le registre des traitements et les durées de conservation restent à compléter.",
     status: "En cours" as const,
   },
   {
@@ -196,9 +197,9 @@ export const TRUST_ITEMS = [
     status: "En cours" as const,
   },
   {
-    label: "HTTPS obligatoire et en-têtes de sécurité en production",
-    detail: "CSP, HSTS, anti-sniffing et politique de référent seront activés au déploiement.",
-    status: "Planifié" as const,
+    label: "HTTPS obligatoire et en-têtes de sécurité",
+    detail: "CSP à nonce, HSTS, anti-sniffing et politique de référent sont configurés dans l'application.",
+    status: "En place" as const,
   },
   {
     label: "Journalisation des accès au portail",
@@ -218,10 +219,10 @@ export const TRUST_ITEMS = [
 ];
 
 export const TRUST_NON_CLAIMS = [
-  "Aucune certification ISO 27001, SOC 2 ou qualifiée n'est revendiquée à ce jour.",
-  "Aucun partenariat officiel avec un éditeur ou un fournisseur n'est revendiqué.",
-  "Aucun support 24/7 : les délais sont contractuels et s'appliquent sur les heures ouvrées indiquées.",
-  "Aucune promesse de « sécurité à 100 % » ni de « zéro incident ».",
+  "Aucun label ISO 27001, SOC 2 ou qualification professionnelle n'est revendiqué à ce jour.",
+  "Aucun logo d'éditeur n'est affiché et aucun statut de revendeur agréé n'est revendiqué.",
+  "Le support est assuré du lundi au vendredi, de 9 h à 18 h, dans les délais écrits au contrat.",
+  "Nous ne promettons ni sécurité absolue ni zéro incident.",
   "Aucune donnée issue d'une fuite publique n'est utilisée, revendue ou publiée.",
 ];
 
@@ -245,40 +246,44 @@ export const ROADMAP = [
     status: "Objectif",
   },
   {
-    period: "N+1",
+    period: undefined,
+    status: undefined,
+  },
+  {
+    period: undefined,
     label: "Industrialiser",
     title: "Fiabiliser la récurrence",
     description:
       "Standardisation des packs BabInfra, montée en charge du support contractuel et consolidation du portefeuille Care.",
     metrics: ["Offres packagées", "Support à délais écrits", "Rapports mensuels"],
-    status: "Objectif",
+    status: undefined,
   },
   {
-    period: "N+2 · 2029",
+    period: undefined,
     label: "Transmettre",
     title: "Lancement d'AGDAL Academy",
     description:
-      "Formation et sensibilisation des équipes clientes : phishing, hygiène numérique, atelier de crise et référent interne.",
+      "Formation et sensibilisation des équipes clientes : phishing, hygiène numérique, atelier de crise et référent interne. Inscription sur liste d'attente, sans date d'ouverture annoncée.",
     metrics: ["AGDAL Academy", "4 formats", "Sans certification"],
-    status: "Objectif",
+    status: undefined,
   },
   {
-    period: "N+3",
+    period: undefined,
     label: "Étendre",
     title: "Couverture nationale à distance",
     description:
       "Déploiement à distance au-delà de la zone historique, avec un socle de procédures et de supervision homogène.",
     metrics: ["Couverture Maroc", "Processus homogènes", "Partenaires locaux"],
-    status: "Objectif",
+    status: undefined,
   },
   {
-    period: "N+4 · 2031",
+    period: undefined,
     label: "Consolider",
     title: "160+ projets par an",
     description:
-      "Objectif de 160+ projets par an et de 7 380 kDH de chiffre d'affaires, portés par la récurrence Care et les grands comptes.",
-    metrics: ["160+ projets/an (objectif)", "CA objectif : 7 380 kDH", "AGDAL Care + Academy"],
-    status: "Objectif",
+      "Objectif prévisionnel du Business Plan à horizon 2031. Six associés fondateurs au service des PME marocaines.",
+    metrics: ["160+ projets/an", "CA objectif : 7 380 kDH", "AGDAL Care + Academy"],
+    status: undefined,
   },
 ];
 
@@ -300,6 +305,11 @@ export const MARKET_FACTS: Array<{
     note: "Ordre de grandeur, estimation sectorielle.",
     sourceId: "S2",
   },
+];
+
+// Données complémentaires réservées à l'espace privé /jury.
+export const JURY_MARKET_FACTS = [
+  ...MARKET_FACTS,
   {
     value: "2",
     label: "Zones de lancement",
@@ -357,7 +367,7 @@ export const FAQ_ITEMS = [
   {
     question: "Quels sont les délais de support ?",
     answer:
-      "AGDAL Care Essentiel et Pro : 4 h ouvrées. Premium : 1 h ouvrée. Les heures ouvrées sont du lundi au vendredi, de 9 h à 18 h. Il n'y a pas de support 24/7.",
+      "AGDAL Care Essentiel et Pro : 4 h ouvrées. Premium : 1 h ouvrée. Le support est assuré du lundi au vendredi, de 9 h à 18 h, dans les délais écrits au contrat.",
   },
   {
     question: "Intervenez-vous partout au Maroc ?",
@@ -367,12 +377,12 @@ export const FAQ_ITEMS = [
   {
     question: "Comment sont traitées mes données ?",
     answer:
-      "Les informations collectées servent uniquement à réaliser le diagnostic et à vous répondre. L'accès est restreint à l'équipe concernée, aucune donnée n'est revendue, et notre politique s'inscrit dans le cadre de la loi 09-08. Le registre et la politique de confidentialité sont en cours de finalisation.",
+      "Les informations collectées servent uniquement à réaliser le diagnostic et à vous répondre. L'accès est restreint à l'équipe concernée, aucune donnée n'est revendue, et notre politique s'inscrit dans le cadre de la loi 09-08. Notre politique de confidentialité détaille les finalités et vos droits.",
   },
   {
     question: "Quelles technologies couvrez-vous ?",
     answer:
-      "Nous pratiquons principalement Linux, VMware et Docker, ainsi que les environnements Windows, les réseaux et les socles cloud. Les technologies que nous ne maîtrisons pas sont signalées honnêtement et orientées vers un partenaire si besoin.",
+      `Nous pratiquons aujourd'hui ${TECH_PRACTICED.join(", ")}. Les technologies que nous ne maîtrisons pas sont signalées honnêtement et orientées vers un partenaire si besoin.`,
   },
   {
     question: "Comment se passe le paiement pour BabInfra ?",
@@ -380,14 +390,14 @@ export const FAQ_ITEMS = [
       "Après diagnostic, vous recevez un devis ferme. La commande est confirmée par un acompte de 50 %, le solde est réglé à la recette signée, une fois le matériel installé et documenté.",
   },
   {
-    question: "Êtes-vous certifiés ?",
+    question: "Revendiquez-vous des labels professionnels ?",
     answer:
-      "Non. Nous ne revendiquons aucune certification ISO 27001 ou qualification professionnelle à ce jour. Notre équipe est issue du cursus Cybersécurité et Technologies Cloud de l'EST Sidi Bennour et applique une méthode documentée, inspirée des bonnes pratiques ANSSI, OWASP et DGSSI.",
+      "Non. Nous ne revendiquons aucun label ISO 27001 ou qualification professionnelle à ce jour. Notre méthode s'appuie sur les bonnes pratiques ANSSI, OWASP et DGSSI et sur des procédures documentées.",
   },
   {
-    question: "L'espace client contient-il de vraies données ?",
+    question: "Comment accéder à l'espace client ?",
     answer:
-      "Non. L'espace client actuel est un environnement de démonstration : un bandeau permanent le signale et toutes les données affichées sont fictives. La version de production sera ouverte avec les premiers contrats AGDAL Care.",
+      "L'espace client est réservé aux entreprises accompagnées. L'accès se fait sur invitation, avec des identifiants nominatifs remis à votre équipe. Aucun identifiant public n'est distribué.",
   },
 ];
 
@@ -514,7 +524,7 @@ export const PRESENTATION_SLIDES = [
     kicker: "05 · Preuve d'exécution",
     title: "Six associés, une méthode, des livrables.",
     accent: "méthode,",
-    body: "Une fiche de cadrage, un indice de résilience /100, un rapport sous 24 h ouvrées, une recette signée, un rapport mensuel. Six étudiants de l'EST Sidi Bennour encadrés par Pr Mehdi GHARRAFI.",
+    body: "Une fiche de cadrage, un indice de résilience /100, un rapport sous 24 h ouvrées, une recette signée, un rapport mensuel. Six associés fondateurs de l'EST Sidi Bennour.",
     notes: "Ne revendiquer aucune certification ni partenariat.",
   },
   {

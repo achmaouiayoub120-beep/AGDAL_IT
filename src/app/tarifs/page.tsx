@@ -18,7 +18,7 @@ import { TarifsSimulator } from "./TarifsSimulator";
 export const metadata: Metadata = {
   title: "Tarifs & engagements",
   description:
-    "BabScan gratuit, AGDAL Care de 1 200 à 5 000 DH HT/mois, packs BabInfra et AGDAL Academy : prix indicatifs, délais écrits et périmètre clair.",
+    "BabScan gratuit, AGDAL Care de 1 200 à 5 000 DH HT/mois, packs BabInfra et AGDAL Academy : prix de lancement, délais écrits et périmètre clair.",
   alternates: { canonical: "/tarifs" },
 };
 
@@ -29,8 +29,8 @@ export default function TarifsPage() {
         eyebrow="Tarifs & engagements"
         title="Des prix clairs, des délais écrits."
         highlightWords={["clairs,", "écrits."]}
-        description="Pas de forfait surprise ni de promesse floue. Voici les montants indicatifs du Business Plan, les délais contractuels et ce qui est inclus — ou non — dans chaque formule."
-        meta="Montants indicatifs issus du Business Plan AGDAL IT, en DH HT, à confirmer au devis. Aucun engagement avant diagnostic."
+        description="Pas de forfait surprise ni de promesse floue. Voici notre grille tarifaire de lancement, les délais contractuels et ce qui est inclus — ou non — dans chaque formule."
+        meta="Prix de lancement en DH HT, à confirmer au devis. Aucun engagement avant diagnostic."
       >
         <GoldButton href="/contact?solution=BabScan">Réserver mon Scan gratuit</GoldButton>
         <OutlineGoldButton href="#care">Comparer les formules</OutlineGoldButton>

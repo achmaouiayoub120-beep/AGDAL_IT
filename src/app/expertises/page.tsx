@@ -4,13 +4,11 @@ import {
   Check,
   Cloud,
   Handshake,
-  Info,
   MapPin,
   Network,
   Rocket,
   Settings,
   ShieldCheck,
-  Star,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { PageHero } from "@/components/ui/PageHero";
@@ -18,11 +16,7 @@ import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
 import { MotionReveal } from "@/components/sections/MotionReveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { EXPERTISES_CONTENT } from "@/content/site";
-import {
-  TECHNOLOGY_TRACK_1,
-  TECHNOLOGY_TRACK_2,
-  type TechnologyLogo,
-} from "@/content/technology-ecosystem";
+import { TECH_PRACTICED } from "@/content/tech";
 
 const PILLAR_ICONS = {
   shield: ShieldCheck,
@@ -31,36 +25,15 @@ const PILLAR_ICONS = {
   settings: Settings,
 } as const;
 
-const LOGO_LOOKUP: Record<string, string> = {
-  "Microsoft Azure": "Microsoft Azure",
-  AWS: "Amazon Web Services",
-  VMware: "VMware",
-  Docker: "Docker",
-  Linux: "Linux",
-  Fortinet: "Fortinet",
-  Cisco: "Cisco",
-  "Palo Alto": "Palo Alto Networks",
-};
-
-const ALL_LOGOS: readonly TechnologyLogo[] = [...TECHNOLOGY_TRACK_1, ...TECHNOLOGY_TRACK_2];
-
 const WHY_STATS = [
-  { icon: Rocket, value: "6", label: "associés" },
-  { icon: Handshake, value: "4", label: "offres" },
-  { icon: MapPin, value: "Maroc", label: "Proximité locale" },
-  { icon: Star, value: "1", label: "contrat unique" },
+  { icon: Rocket, value: "6", label: "associés fondateurs" },
+  { icon: Handshake, value: "4", label: "offres intégrées" },
+  { icon: ShieldCheck, value: "60 min", label: "Scan gratuit" },
+  { icon: MapPin, value: "Sidi Bennour", label: "Ancrage local" },
 ];
 
 export default function ExpertisesPage() {
   const { pillars, technologies, whyUs } = EXPERTISES_CONTENT;
-
-  const techItems = technologies.items
-    .map((label) => {
-      const logoName = LOGO_LOOKUP[label];
-      const logo = ALL_LOGOS.find((item) => item.name === logoName);
-      return logo ? { label, logo, practiced: technologies.practiced.includes(label) } : null;
-    })
-    .filter((item): item is { label: string; logo: TechnologyLogo; practiced: boolean } => item !== null);
 
   return (
     <SiteShell>
@@ -68,8 +41,8 @@ export default function ExpertisesPage() {
         eyebrow="Expertises & technologies"
         title="Une expertise complète pour un numérique sécurisé."
         highlightWords={["sécurisé."]}
-        description="Chez AGDAL IT, nous concevons, sécurisons et maintenons des infrastructures lisibles et évolutives. Nous pratiquons principalement Linux, VMware et Docker, et intégrons les technologies adaptées à votre socle."
-        meta="Les marques citées le sont à titre indicatif pour désigner les environnements techniques pratiqués ou intégrables — sans partenariat officiel ni certification éditeur implicite."
+        description={`Chez AGDAL IT, nous concevons, sécurisons et maintenons des infrastructures lisibles et évolutives. Nous pratiquons aujourd'hui ${TECH_PRACTICED.join(", ")}.`}
+        meta="Liste des technologies réellement pratiquées par l'équipe, sans logo ni partenariat implicite."
       >
         <GoldButton href="/contact">Échanger sur votre socle</GoldButton>
         <OutlineGoldButton href="#piliers">Explorer les quatre piliers</OutlineGoldButton>
@@ -171,48 +144,20 @@ export default function ExpertisesPage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {techItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.logo.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F2B544]/35 hover:bg-white/[0.05]"
+          <div className="mt-8 flex flex-wrap gap-3">
+            {TECH_PRACTICED.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-full border border-[#F2B544]/35 bg-[#F2B544]/[0.07] px-4 py-2 text-sm font-medium text-white"
               >
-                <span className="flex h-12 items-center justify-center">
-                  <Image
-                    src={item.logo.src}
-                    alt=""
-                    width={item.logo.width}
-                    height={item.logo.height}
-                    unoptimized
-                    className="h-9 w-auto max-w-[110px] object-contain"
-                  />
-                </span>
-                <span>
-                  <span className="block text-[12.5px] font-medium text-white">{item.label}</span>
-                  <span
-                    className={`mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${
-                      item.practiced
-                        ? "border-[#25B26B]/45 bg-[#25B26B]/10 text-[#8FF0C0]"
-                        : "border-white/12 bg-white/[0.03] text-[#B9C5E3]"
-                    }`}
-                  >
-                    {item.practiced ? "Pratiqué régulièrement" : "Pratiqué ou intégré"}
-                  </span>
-                </span>
-              </a>
+                {tech}
+              </span>
             ))}
           </div>
 
-          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD879]" aria-hidden="true" />
-            <p className="text-[11.5px] leading-relaxed text-[#B9C5E3]/75">
-              {technologies.disclaimer} Les logos et marques appartiennent à leurs propriétaires
-              respectifs.
-            </p>
-          </div>
+          <p className="mt-5 max-w-2xl text-[12px] leading-relaxed text-[#B9C5E3]/75">
+            {technologies.disclaimer}
+          </p>
         </div>
       </section>
 

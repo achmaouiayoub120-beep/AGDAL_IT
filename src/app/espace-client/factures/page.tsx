@@ -20,7 +20,7 @@ export default async function FacturesPage() {
       <div>
         <h1 className="text-2xl font-bold text-white">Mes Factures</h1>
         <p className="text-xs text-[#B9C5E3]">
-          Historique des factures et téléchargement des justificatifs PDF (environnement de démonstration).
+          Historique des factures et téléchargement des justificatifs PDF.
         </p>
       </div>
 
