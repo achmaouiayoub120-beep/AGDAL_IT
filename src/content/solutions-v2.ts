@@ -15,6 +15,12 @@ export interface SolutionV2 {
   cardDescription: string;
   image: string;
   imageAlt: string;
+  /** Vidéo boucle de la page service — remplacer ces deux champs suffit
+   *  quand Ayoub envoie sa version ; passer videoBackground à true pour
+   *  la mettre en background plein cadre de l'en-tête (comme BabScan). */
+  video: string;
+  videoPoster: string;
+  videoBackground?: boolean;
   price: string;
   priceNote: string;
   bullets: string[];
@@ -52,6 +58,9 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       "Un scan non intrusif de 60 minutes pour identifier vos angles morts et prioriser trois actions concrètes.",
     image: "/assets/real/bureau-pme-maroc.webp",
     imageAlt: "Illustration : deux professionnels consultent un ordinateur portable dans un bureau lumineux aux arches marocaines",
+    video: "/assets/real/babscan-ayoub.mp4",
+    videoPoster: "/assets/real/babscan-ayoub-poster.jpg",
+    videoBackground: true,
     price: "Gratuit · 60 min",
     priceNote:
       "Sans engagement. À distance ou sur site, à El Jadida, et à Casablanca dès l'ouverture de la première agence prévue. Synthèse remise sous 48 h ouvrées.",
@@ -126,6 +135,8 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       "Postes, réseau, serveurs et sauvegardes : un socle préparé, installé, testé et documenté, prêt pour la suite.",
     image: "/assets/real/reseau-serveur.webp",
     imageAlt: "Illustration : un technicien raccorde des câbles réseau étiquetés dans une baie serveur",
+    video: "/assets/real/babinfra-loop.mp4",
+    videoPoster: "/assets/real/babinfra-poster.jpg",
     price: "Sur devis après diagnostic",
     priceNote:
       "Commande ferme · acompte de 50 % à la commande · solde à la recette signée. Matériel et prestation détaillés séparément.",
@@ -201,6 +212,8 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       "Préparation, pré-configuration, tests et contrôle qualité du matériel avant installation sur site.",
     image: "/assets/real/laboratoire-preparation.webp",
     imageAlt: "Illustration : trois techniciens préparent et testent des ordinateurs portables sur un banc de travail",
+    video: "/assets/real/agdal-lab-loop.mp4",
+    videoPoster: "/assets/real/agdal-lab-poster.jpg",
     price: "Inclus dans les projets BabInfra",
     priceNote:
       "AGDAL Lab n'est pas vendu séparément au lancement : sa préparation est intégrée au devis BabInfra, matériel et prestation détaillés séparément.",
@@ -242,6 +255,8 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       "Un abonnement mensuel pour garder le socle à jour, vérifier les sauvegardes et répondre dans un délai écrit.",
     image: "/assets/real/confiance-partenariat.webp",
     imageAlt: "Illustration : une poignée de main entre un dirigeant et un consultant devant une baie vitrée sur une ville côtière marocaine",
+    video: "/assets/real/agdal-care-loop.mp4",
+    videoPoster: "/assets/real/agdal-care-poster.jpg",
     price: "Dès 1 200 DH HT / mois",
     priceNote:
       "Montants indicatifs : Essentiel 1 200 DH, Pro 2 500 DH, Premium 5 000 DH HT/mois, à confirmer au devis.",
@@ -316,6 +331,8 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       "Des formats courts pour que les équipes reconnaissent une fraude, réagissent vite et alertent le bon interlocuteur.",
     image: "/assets/real/bureau-pme-maroc.webp",
     imageAlt: "Illustration : deux professionnels consultent un ordinateur portable dans un bureau lumineux aux arches marocaines",
+    video: "/assets/real/agdal-academy-loop.mp4",
+    videoPoster: "/assets/real/agdal-academy-poster.jpg",
     price: "Sur devis · lancement N+2 (objectif)",
     priceNote:
       "Tarification sur devis selon le format, le nombre de participants et le lieu. AGDAL Academy ne délivre pas de certification.",

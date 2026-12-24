@@ -1043,3 +1043,12 @@ html[data-reduce-motion="true"] .hero-video { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .tech-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scrollbar-width: thin; }
 }
+
+/* En-tête service plein cadre (BabScan) — vidéo background, zone sombre
+   à gauche pour le titre, sujets à droite. Plus bas que le hero accueil. */
+.service-hero { min-height: min(92svh, 860px); }
+.service-hero .hero-media img, .service-hero .hero-video { object-position: 62% 50%; }
+@media (max-width: 767px) {
+  .service-hero { min-height: min(94svh, 780px); }
+  .service-hero .hero-media img, .service-hero .hero-video { object-position: 66% 50%; }
+}

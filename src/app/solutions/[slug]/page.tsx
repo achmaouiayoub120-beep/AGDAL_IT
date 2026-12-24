@@ -72,40 +72,97 @@ export default async function SolutionDetailPage({
 
   return (
     <SiteShell>
-      <PageHero
-        eyebrow={`${solution.code} · ${solution.name} — ${solution.kicker}`}
-        title={solution.headline}
-        highlightWords={solution.highlightWords}
-        description={solution.summary}
-        meta={solution.priceNote}
-      >
-        <GoldButton href={contactHref}>{solution.ctaLabel}</GoldButton>
-        <OutlineGoldButton href="/solutions">Toutes les solutions</OutlineGoldButton>
-      </PageHero>
-
-      {/* Vidéo boucle du service — poster d'abord, légende honnête */}
-      <section aria-label={`Présentation visuelle ${solution.name}`} className="relative bg-[#020817] pt-4 md:pt-6">
-        <div className="mx-auto max-w-[1240px] px-6 md:px-10">
-          <figure>
-            <div className="photo-frame photo-arch hero-media-frame aspect-[16/10] md:aspect-[21/9]">
-              <Image
-                src={`/assets/real/${solution.slug}-poster.jpg`}
-                alt=""
-                fill
-                priority
-                sizes="(max-width: 1240px) 100vw, 1160px"
-                className="object-cover"
+      {solution.videoBackground ? (
+        /* En-tête plein cadre : vidéo du service en background (poster
+           d'abord, chargement idle), titre et CTA par-dessus, voile par
+           thème. Activer via videoBackground dans solutions-v2.ts. */
+        <section
+          aria-label={`Présentation ${solution.name}`}
+          className="hero-cinema service-hero relative overflow-hidden bg-[#020817] pt-28 md:pt-32"
+        >
+          <div aria-hidden="true" className="hero-media">
+            <Image
+              src={solution.videoPoster}
+              alt=""
+              fill
+              preload
+              fetchPriority="high"
+              sizes="100vw"
+            />
+            <LoopVideo src={solution.video} poster={solution.videoPoster} />
+            <div className="hero-veil" />
+          </div>
+          <div className="relative z-10 mx-auto w-full max-w-[1240px] px-6 pb-24 pt-6 md:px-10">
+            <div className="max-w-[720px]">
+              <p className="inline-flex items-center gap-3 mono-label text-[#F2B544]">
+                <span className="h-px w-8 bg-[#F2B544]/70" aria-hidden="true" />
+                {solution.code} · {solution.name} — {solution.kicker}
+              </p>
+              <SplitText
+                as="h1"
+                text={solution.headline}
+                highlightWords={solution.highlightWords}
+                className="hero-title mt-6 font-bold tracking-[-0.04em] text-white"
               />
-              <LoopVideo src={`/assets/real/${solution.slug}-loop.mp4`} poster={`/assets/real/${solution.slug}-poster.jpg`} />
-              <div aria-hidden="true" className="photo-veil" />
+              <p className="hero-fade mt-5 max-w-[560px] text-base leading-relaxed text-[#D7E0F1] md:text-lg">
+                {solution.summary}
+              </p>
+              <div className="hero-fade mt-9 flex flex-wrap items-center gap-3">
+                <GoldButton href={contactHref}>{solution.ctaLabel}</GoldButton>
+                <OutlineGoldButton href="/solutions">Toutes les solutions</OutlineGoldButton>
+              </div>
+              <ul className="hero-proofs mt-9" aria-label="Ce qui est écrit, noir sur blanc">
+                {solution.bullets.map((bullet) => (
+                  <li key={bullet} className="hero-proof">{bullet}</li>
+                ))}
+              </ul>
+              <p className="mt-5 max-w-[560px] text-sm leading-relaxed text-[#B9C5E3]">
+                {solution.priceNote}
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-[#B9C5E3]/75">
+                Visuel d&apos;illustration — projet en pré-création, aucun client réel représenté.
+              </p>
             </div>
-            <figcaption className="photo-caption mt-3 flex flex-wrap justify-between gap-2">
-              <span>{solution.name} en images — le geste, avant les mots.</span>
-              <span>Visuel d&apos;illustration — projet en pré-création, aucun client réel représenté.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : (
+        <>
+          <PageHero
+            eyebrow={`${solution.code} · ${solution.name} — ${solution.kicker}`}
+            title={solution.headline}
+            highlightWords={solution.highlightWords}
+            description={solution.summary}
+            meta={solution.priceNote}
+          >
+            <GoldButton href={contactHref}>{solution.ctaLabel}</GoldButton>
+            <OutlineGoldButton href="/solutions">Toutes les solutions</OutlineGoldButton>
+          </PageHero>
+
+          {/* Vidéo boucle du service — poster d'abord, légende honnête */}
+          <section aria-label={`Présentation visuelle ${solution.name}`} className="relative bg-[#020817] pt-4 md:pt-6">
+            <div className="mx-auto max-w-[1240px] px-6 md:px-10">
+              <figure>
+                <div className="photo-frame photo-arch hero-media-frame aspect-[16/10] md:aspect-[21/9]">
+                  <Image
+                    src={solution.videoPoster}
+                    alt=""
+                    fill
+                    priority
+                    sizes="(max-width: 1240px) 100vw, 1160px"
+                    className="object-cover"
+                  />
+                  <LoopVideo src={solution.video} poster={solution.videoPoster} />
+                  <div aria-hidden="true" className="photo-veil" />
+                </div>
+                <figcaption className="photo-caption mt-3 flex flex-wrap justify-between gap-2">
+                  <span>{solution.name} en images — le geste, avant les mots.</span>
+                  <span>Visuel d&apos;illustration — projet en pré-création, aucun client réel représenté.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* REPÈRES CLÉS */}
       <section aria-label="Repères clés" className="relative z-20 mt-10 md:mt-12">
