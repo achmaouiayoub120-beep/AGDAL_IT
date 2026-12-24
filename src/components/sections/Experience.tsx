@@ -249,5 +249,5 @@ export function LoopVideo({ src, poster }: { src: string; poster: string }) {
 }
 
 export function HeroVideo() {
-  return <LoopVideo src="/assets/real/hero-porte-loop.mp4" poster="/assets/real/hero-porte-poster.jpg" />;
+  return <LoopVideo src="/assets/real/hero-bab-ayoub.mp4" poster="/assets/real/hero-bab-ayoub-poster.jpg" />;
 }

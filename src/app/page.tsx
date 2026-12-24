@@ -97,7 +97,7 @@ export default function HomePage() {
       <section className="hero-cinema relative overflow-hidden bg-[#020817] pt-28 md:pt-32">
         <div aria-hidden="true" className="hero-media">
           <Image
-            src="/assets/real/hero-porte-poster.jpg"
+            src="/assets/real/hero-bab-ayoub-poster.jpg"
             alt=""
             fill
             priority
