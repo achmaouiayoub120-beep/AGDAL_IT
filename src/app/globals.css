@@ -1096,3 +1096,40 @@ html[data-theme="light"] .service-hero--agdal-academy .hero-veil {
     -webkit-backdrop-filter: blur(6px);
   }
 }
+
+/* Cadrage mobile des vidéos 16:9 : en plein écran portrait, object-fit
+   cover ne montrait que ~20 % de la largeur (sujets coupés, hero de
+   ~1 100 px). Le média devient un bandeau supérieur de 58svh : on voit
+   ~45 % de la largeur, les sujets restent visibles en haut, et le titre
+   se pose sur le bas du bandeau, là où le voile devient opaque. */
+@media (max-width: 767px) {
+  .hero-cinema, .service-hero { min-height: 0; display: block; padding-top: 0; }
+  .hero-cinema .hero-media { height: min(58svh, 520px); bottom: auto; }
+  /* Décale la scène sous le header fixe : les têtes ne sont plus coupées. */
+  .hero-cinema .hero-media img, .hero-cinema .hero-video {
+    top: 72px; height: calc(100% - 72px);
+  }
+  .hero-cinema .hero-content {
+    padding-top: calc(min(58svh, 520px) - 132px);
+    padding-bottom: 56px;
+  }
+  .hero-scroll { display: none; }
+  /* Voile : image claire en haut, fond opaque sous le titre. */
+  .hero-cinema .hero-veil {
+    background: linear-gradient(180deg,
+      rgba(2,8,23,.38) 0%, rgba(2,8,23,.08) 30%,
+      rgba(2,8,23,.55) 62%, rgba(2,8,23,.97) 86%, #020817 100%);
+  }
+  html[data-theme="light"] .hero-cinema .hero-veil {
+    background: linear-gradient(180deg,
+      rgba(250,246,236,.30) 0%, rgba(250,246,236,.04) 30%,
+      rgba(250,246,236,.62) 62%, rgba(250,246,236,.98) 86%, #FAF6EC 100%);
+  }
+  /* Positions par sujet (centres mesurés sur les posters). */
+  .hero-cinema .hero-media img, .hero-cinema .hero-video { object-position: 30% 42%; }
+  .service-hero--babscan .hero-media img, .service-hero--babscan .hero-video { object-position: 68% 42%; }
+  .service-hero--babinfra .hero-media img, .service-hero--babinfra .hero-video { object-position: 76% 42%; }
+  .service-hero--agdal-lab .hero-media img, .service-hero--agdal-lab .hero-video { object-position: 32% 45%; }
+  .service-hero--agdal-care .hero-media img, .service-hero--agdal-care .hero-video { object-position: 42% 40%; }
+  .service-hero--agdal-academy .hero-media img, .service-hero--agdal-academy .hero-video { object-position: 68% 42%; }
+}

@@ -5,13 +5,9 @@ import "./globals.css";
 const poppins = localFont({
   src: [
     { path: "./fonts/poppins-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/poppins-400-ext.woff2", weight: "400", style: "normal" },
     { path: "./fonts/poppins-500.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/poppins-500-ext.woff2", weight: "500", style: "normal" },
     { path: "./fonts/poppins-600.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/poppins-600-ext.woff2", weight: "600", style: "normal" },
     { path: "./fonts/poppins-700.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/poppins-700-ext.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-poppins",
   display: "swap",
@@ -20,7 +16,6 @@ const poppins = localFont({
 const caveat = localFont({
   src: [
     { path: "./fonts/caveat-600.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/caveat-700.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-caveat",
   display: "swap",

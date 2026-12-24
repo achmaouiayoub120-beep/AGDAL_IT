@@ -37,7 +37,7 @@ export const TECHNOLOGIES: TechItem[] = [
   { name: "Oracle", category: "Bases de données & Cloud", logo: "/logos/tech/oracle.svg" },
 ];
 
-function TechCard({ tech, hidden = false }: { tech: TechItem; hidden?: boolean }) {
+function TechCard({ tech, hidden = false, eager = false }: { tech: TechItem; hidden?: boolean; eager?: boolean }) {
   return (
     <li className="tech-card" aria-hidden={hidden || undefined}>
       <span className="tech-logo">
@@ -47,7 +47,8 @@ function TechCard({ tech, hidden = false }: { tech: TechItem; hidden?: boolean }
           width={120}
           height={44}
           className="tech-logo-img"
-          loading="eager"
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
         />
       </span>
       <span className="tech-name">{tech.name}</span>
@@ -64,8 +65,8 @@ function TechRow({ items, reverse = false }: { items: TechItem[]; reverse?: bool
       aria-label="Technologies étudiées ou envisagées, défilement continu"
     >
       <ul className={`tech-track${reverse ? " tech-track--reverse" : ""}`}>
-        {items.map((tech) => (
-          <TechCard key={tech.name} tech={tech} />
+        {items.map((tech, index) => (
+          <TechCard key={tech.name} tech={tech} eager={index < 4} />
         ))}
         {items.map((tech) => (
           <TechCard key={`dup-${tech.name}`} tech={tech} hidden />

@@ -8,6 +8,7 @@ interface BrandLogoProps {
   showTagline?: boolean;
   centered?: boolean;
   className?: string;
+  priority?: boolean;
 }
 
 export function BrandLogo({
@@ -16,6 +17,7 @@ export function BrandLogo({
   showTagline = true,
   centered = false,
   className,
+  priority = false,
 }: BrandLogoProps) {
   const iconSizes = {
     sm: { w: 34, h: 42 },
@@ -44,7 +46,7 @@ export function BrandLogo({
           width={iconSizes.w}
           height={iconSizes.h}
           className="object-contain drop-shadow-[0_0_12px_rgba(242,181,68,0.28)]"
-          priority
+          priority={priority}
         />
       </div>
       <div className="flex flex-col">
@@ -68,7 +70,7 @@ export function BrandLogo({
   if (!href) return content;
 
   return (
-    <Link href={href} className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B544] rounded-lg">
+    <Link prefetch={false} href={href} className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B544] rounded-lg">
       {content}
     </Link>
   );

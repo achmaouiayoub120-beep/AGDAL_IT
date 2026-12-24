@@ -37,7 +37,7 @@ export function DeferredWidgets() {
       }
     };
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    const timer = window.setTimeout(reveal, isMobile ? 4000 : 1500);
+    const timer = window.setTimeout(reveal, isMobile ? 8000 : 2500);
     const events: (keyof WindowEventMap)[] = ["pointerdown", "keydown", "touchstart"];
     events.forEach((e) => window.addEventListener(e, reveal, { once: true, passive: true }));
     return () => {

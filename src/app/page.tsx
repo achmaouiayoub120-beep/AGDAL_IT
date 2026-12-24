@@ -107,7 +107,7 @@ export default function HomePage() {
           <HeroVideo />
           <div className="hero-veil" />
         </div>
-        <div className="relative z-10 mx-auto w-full max-w-[1240px] px-6 pb-28 pt-6 md:px-10">
+        <div className="hero-content relative z-10 mx-auto w-full max-w-[1240px] px-6 pb-28 pt-6 md:px-10">
           <div className="max-w-[720px]">
             <p className="text-sm font-medium text-[#F2B544]">
               Cybersécurité et Cloud pour PME de 5 à 100 postes

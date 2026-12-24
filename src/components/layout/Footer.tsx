@@ -27,15 +27,15 @@ export function Footer() {
             Solutions
           </h3>
           <ul className="space-y-2 text-xs">
-            <li><Link href="/solutions" className="hover:text-white transition-colors">Nos solutions</Link></li>
-            <li><Link href="/solutions/babscan" className="hover:text-white transition-colors">BabScan — Diagnostic</Link></li>
-            <li><Link href="/solutions/babinfra" className="hover:text-white transition-colors">BabInfra — Cloud & Infra</Link></li>
-            <li><Link href="/solutions/agdal-lab" className="hover:text-white transition-colors">AGDAL Lab — Préparation & tests</Link></li>
-            <li><Link href="/solutions/agdal-care" className="hover:text-white transition-colors">AGDAL Care — Support</Link></li>
-            <li><Link href="/solutions/agdal-academy" className="hover:text-white transition-colors">AGDAL Academy — Formation</Link></li>
-            <li><Link href="/tarifs" className="hover:text-white transition-colors">Tarifs & engagements</Link></li>
-            <li><Link href="/methode" className="hover:text-white transition-colors">Notre méthode</Link></li>
-            <li><Link href="/expertises" className="hover:text-white transition-colors">Expertises</Link></li>
+            <li><Link prefetch={false} href="/solutions" className="hover:text-white transition-colors">Nos solutions</Link></li>
+            <li><Link prefetch={false} href="/solutions/babscan" className="hover:text-white transition-colors">BabScan — Diagnostic</Link></li>
+            <li><Link prefetch={false} href="/solutions/babinfra" className="hover:text-white transition-colors">BabInfra — Cloud & Infra</Link></li>
+            <li><Link prefetch={false} href="/solutions/agdal-lab" className="hover:text-white transition-colors">AGDAL Lab — Préparation & tests</Link></li>
+            <li><Link prefetch={false} href="/solutions/agdal-care" className="hover:text-white transition-colors">AGDAL Care — Support</Link></li>
+            <li><Link prefetch={false} href="/solutions/agdal-academy" className="hover:text-white transition-colors">AGDAL Academy — Formation</Link></li>
+            <li><Link prefetch={false} href="/tarifs" className="hover:text-white transition-colors">Tarifs & engagements</Link></li>
+            <li><Link prefetch={false} href="/methode" className="hover:text-white transition-colors">Notre méthode</Link></li>
+            <li><Link prefetch={false} href="/expertises" className="hover:text-white transition-colors">Expertises</Link></li>
           </ul>
         </div>
 
@@ -44,11 +44,11 @@ export function Footer() {
             Marché & preuves
           </h3>
           <ul className="space-y-2 text-xs">
-            <li><Link href="/marche" className="hover:text-white transition-colors">Marché & opportunité</Link></li>
-            <li><Link href="/feuille-de-route" className="hover:text-white transition-colors">Feuille de route</Link></li>
-            <li><Link href="/dossier" className="hover:text-white transition-colors">Dossier & Business Plan</Link></li>
-            <li><Link href="/trust-center" className="hover:text-white transition-colors">Trust Center</Link></li>
-            <li><Link href="/presentation" className="text-[#FFD879] hover:underline">Mode jury — Présentation</Link></li>
+            <li><Link prefetch={false} href="/marche" className="hover:text-white transition-colors">Marché & opportunité</Link></li>
+            <li><Link prefetch={false} href="/feuille-de-route" className="hover:text-white transition-colors">Feuille de route</Link></li>
+            <li><Link prefetch={false} href="/dossier" className="hover:text-white transition-colors">Dossier & Business Plan</Link></li>
+            <li><Link prefetch={false} href="/trust-center" className="hover:text-white transition-colors">Trust Center</Link></li>
+            <li><Link prefetch={false} href="/presentation" className="text-[#FFD879] hover:underline">Mode jury — Présentation</Link></li>
           </ul>
         </div>
 
@@ -57,13 +57,13 @@ export function Footer() {
             Ressources & portail
           </h3>
           <ul className="space-y-2 text-xs">
-            <li><Link href="/etudes-conseils" className="hover:text-white transition-colors">Études & Conseils</Link></li>
-            <li><Link href="/demo" className="hover:text-white transition-colors">Simulateur de résilience</Link></li>
-            <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
-            <li><Link href="/sources" className="hover:text-white transition-colors">Sources & références</Link></li>
-            <li><Link href="/a-propos" className="hover:text-white transition-colors">À propos</Link></li>
-            <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
-            <li><Link href="/espace-client/login" className="text-[#FFD879] hover:underline">Espace Client (démo)</Link></li>
+            <li><Link prefetch={false} href="/etudes-conseils" className="hover:text-white transition-colors">Études & Conseils</Link></li>
+            <li><Link prefetch={false} href="/demo" className="hover:text-white transition-colors">Simulateur de résilience</Link></li>
+            <li><Link prefetch={false} href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
+            <li><Link prefetch={false} href="/sources" className="hover:text-white transition-colors">Sources & références</Link></li>
+            <li><Link prefetch={false} href="/a-propos" className="hover:text-white transition-colors">À propos</Link></li>
+            <li><Link prefetch={false} href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
+            <li><Link prefetch={false} href="/espace-client/login" className="text-[#FFD879] hover:underline">Espace Client (démo)</Link></li>
           </ul>
         </div>
 
@@ -104,9 +104,9 @@ export function Footer() {
         <div className="max-w-[1440px] mx-auto px-6 md:px-10 pt-4 pb-24 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#B9C5E3]/75">
           <p>© {new Date().getFullYear()} AGDAL IT — Projet entrepreneurial — siège envisagé à El Jadida, première agence prévue à Casablanca.</p>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/mentions-legales" className="hover:text-white">Mentions légales</Link>
-            <Link href="/confidentialite" className="hover:text-white">Politique de confidentialité</Link>
-            <Link href="/conditions" className="hover:text-white">Conditions d&apos;utilisation</Link>
+            <Link prefetch={false} href="/mentions-legales" className="hover:text-white">Mentions légales</Link>
+            <Link prefetch={false} href="/confidentialite" className="hover:text-white">Politique de confidentialité</Link>
+            <Link prefetch={false} href="/conditions" className="hover:text-white">Conditions d&apos;utilisation</Link>
           </div>
         </div>
       </div>

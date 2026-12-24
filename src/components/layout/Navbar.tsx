@@ -86,7 +86,7 @@ export function Navbar() {
       )}
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 h-[84px] md:h-[92px] flex items-center justify-between gap-6">
-        <BrandLogo size="md" />
+        <BrandLogo size="md" priority />
 
         {/* Desktop Navigation */}
         <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-3 2xl:gap-5">
@@ -100,7 +100,7 @@ export function Navbar() {
 
             if (!hasDropdown) {
               return (
-                <Link
+                <Link prefetch={false}
                   key={item.href}
                   href={item.href}
                   className={cn(
@@ -132,7 +132,7 @@ export function Navbar() {
                   }
                 }}
               >
-                <Link
+                <Link prefetch={false}
                   href={item.href}
                   aria-expanded={openDropdown === item.label}
                   className={cn(
@@ -159,7 +159,7 @@ export function Navbar() {
                   <div className="absolute left-0 top-full pt-2 w-72 z-50">
                     <div className="glass-card p-2 border border-[#F2B544]/35 shadow-2xl">
                       {item.dropdown.map((sub) => (
-                        <Link
+                        <Link prefetch={false}
                           key={sub.href}
                           href={sub.href}
                           className="block rounded-xl px-3.5 py-2.5 hover:bg-[#F2B544]/12 transition-colors duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879]"
@@ -183,13 +183,13 @@ export function Navbar() {
         {/* Right CTA + Animated Burger Toggle */}
         <div className="flex items-center gap-2.5">
           <ThemeToggle />
-          <Link
+          <Link prefetch={false}
             href="/contact?solution=BabScan"
             className="btn-gold hidden md:inline-flex items-center gap-1.5 px-4 py-2.5 text-[13px] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879]"
           >
             BabScan gratuit
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/espace-client/login"
             className="hidden sm:inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#F2B544]/75 bg-[#071529]/75 text-white text-[14px] font-medium hover:bg-[#F2B544]/14 hover:border-[#FFD879] active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_0_22px_rgba(242,181,68,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] group whitespace-nowrap"
           >
@@ -241,7 +241,7 @@ export function Navbar() {
                 }}
                 className="border-b border-white/10 pb-3"
               >
-                <Link
+                <Link prefetch={false}
                   href={item.href}
                   className={cn(
                     "block py-2 text-lg font-semibold",
@@ -253,7 +253,7 @@ export function Navbar() {
                 {item.dropdown && (
                   <div className="pl-3 mt-1 flex flex-col gap-1.5">
                     {item.dropdown.map((sub) => (
-                      <Link
+                      <Link prefetch={false}
                         key={sub.href}
                         href={sub.href}
                         className="py-1.5 text-sm text-[#B9C5E3] hover:text-[#FFD879]"
@@ -265,14 +265,14 @@ export function Navbar() {
                 )}
               </div>
             ))}
-            <Link
+            <Link prefetch={false}
               href="/presentation"
               className="mt-3 py-2.5 px-5 text-center inline-flex items-center justify-center gap-2 rounded-full border border-[#F2B544]/55 text-sm font-medium text-[#FFD879]"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#FFD879]" aria-hidden="true" />
               Mode Jury — Présentation
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/espace-client/login"
               style={{
                 animation: "mobileNavEnter 450ms cubic-bezier(0.22,1,0.36,1) 360ms both",

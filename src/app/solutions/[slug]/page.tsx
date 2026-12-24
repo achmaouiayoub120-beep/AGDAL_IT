@@ -92,7 +92,7 @@ export default async function SolutionDetailPage({
             <LoopVideo src={solution.video} poster={solution.videoPoster} />
             <div className="hero-veil" />
           </div>
-          <div className="relative z-10 mx-auto w-full max-w-[1240px] px-6 pb-24 pt-6 md:px-10">
+          <div className="hero-content relative z-10 mx-auto w-full max-w-[1240px] px-6 pb-24 pt-6 md:px-10">
             <div className="max-w-[720px]">
               <p className="inline-flex items-center gap-3 mono-label text-[#F2B544]">
                 <span className="h-px w-8 bg-[#F2B544]/70" aria-hidden="true" />

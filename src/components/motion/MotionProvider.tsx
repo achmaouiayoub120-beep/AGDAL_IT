@@ -74,15 +74,18 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       void setup();
     }
 
-    // Différé en idle : le défilement fluide ne doit pas concurrencer
-    // le rendu initial ni le LCP (Lighthouse mobile).
-    let idleId: number | undefined;
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
-    if ("requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(() => void setup(), { timeout: 2500 });
-    } else {
-      timeoutId = setTimeout(() => void setup(), 1200);
-    }
+    // GSAP/Lenis (~110 Ko) ne servent qu'au scroll desktop : on les
+    // charge à la première interaction, ou après 8 s au plus tard,
+    // pour ne pas concurrencer le rendu initial ni le LCP.
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      void setup();
+    };
+    const timeoutId = setTimeout(start, 8000);
+    const events: (keyof WindowEventMap)[] = ["wheel", "pointerdown", "keydown", "touchstart"];
+    events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
     window.addEventListener(PREFERENCES_EVENT, refresh);
 
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -90,8 +93,8 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       cancelled = true;
-      if (idleId !== undefined) window.cancelIdleCallback(idleId);
-      if (timeoutId !== undefined) clearTimeout(timeoutId);
+      clearTimeout(timeoutId);
+      events.forEach((e) => window.removeEventListener(e, start));
       window.removeEventListener(PREFERENCES_EVENT, refresh);
       media.removeEventListener("change", refresh);
       teardown();
