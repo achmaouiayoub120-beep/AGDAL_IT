@@ -15,16 +15,24 @@ export default async function ContratsPage() {
     <PortalShell
       userName={session.name}
       userRole={session.roleLabel}
+      userRoleType={session.role}
       userAvatar={snapshot.user.avatar}
       notifications={snapshot.notifications}
     >
       <div>
-        <h1 className="text-2xl font-bold text-white">Mes Contrats</h1>
+        <h1 className="portal-h1">{session.role === "admin" ? "Contrats" : "Mes contrats"}</h1>
         <p className="text-xs text-[#B9C5E3]">
           Suivi de vos engagements contractuels, périmètres et dates de validité.
         </p>
       </div>
 
+      {snapshot.contracts.length === 0 && (
+        <div className="portal-card p-5"><div className="portal-empty">
+          <span className="p-ico"><FileCheck2 className="w-[18px] h-[18px]" /></span>
+          <div><p className="text-sm font-semibold">Aucun contrat pour le moment</p>
+          <p className="text-xs portal-muted leading-relaxed mt-0.5">Projet en pré-création et validation académique : aucun engagement n&apos;est simulé. Votre contrat apparaîtra ici après signature.</p></div>
+        </div></div>
+      )}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {snapshot.contracts.map((ctr) => (
           <div key={ctr.id} className="glass-card p-6 space-y-4">

@@ -14,11 +14,12 @@ export default async function FacturesPage() {
     <PortalShell
       userName={session.name}
       userRole={session.roleLabel}
+      userRoleType={session.role}
       userAvatar={snapshot.user.avatar}
       notifications={snapshot.notifications}
     >
       <div>
-        <h1 className="text-2xl font-bold text-white">Mes Factures</h1>
+        <h1 className="portal-h1">{session.role === "admin" ? "Factures" : "Mes factures"}</h1>
         <p className="text-xs text-[#B9C5E3]">
           Historique des factures et téléchargement des justificatifs PDF.
         </p>
@@ -31,6 +32,13 @@ export default async function FacturesPage() {
         </span>
       </div>
 
+      {snapshot.invoices.length === 0 ? (
+        <div className="portal-card p-5"><div className="portal-empty">
+          <span className="p-ico"><FileText className="w-[18px] h-[18px]" /></span>
+          <div><p className="text-sm font-semibold">Aucune facture</p>
+          <p className="text-xs portal-muted leading-relaxed mt-0.5">Aucun contrat actif en pré-création : vos factures et justificatifs PDF apparaîtront ici dès la première prestation.</p></div>
+        </div></div>
+      ) : (
       <div className="glass-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs md:text-sm">
@@ -84,6 +92,7 @@ export default async function FacturesPage() {
           </table>
         </div>
       </div>
+      )}
     </PortalShell>
   );
 }

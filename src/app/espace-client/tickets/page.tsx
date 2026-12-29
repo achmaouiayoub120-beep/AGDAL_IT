@@ -13,6 +13,7 @@ export default async function TicketsPage() {
       user={{
         name: session.name,
         roleLabel: session.roleLabel,
+        role: session.role,
         avatar: snapshot.user.avatar,
       }}
       notifications={snapshot.notifications}

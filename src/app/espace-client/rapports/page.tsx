@@ -15,11 +15,12 @@ export default async function RapportsPage() {
     <PortalShell
       userName={session.name}
       userRole={session.roleLabel}
+      userRoleType={session.role}
       userAvatar={snapshot.user.avatar}
       notifications={snapshot.notifications}
     >
       <div>
-        <h1 className="text-2xl font-bold text-white">Rapports &amp; Analyses</h1>
+        <h1 className="portal-h1">{session.role === "admin" ? "Rapports & analyses" : "Mes rapports"}</h1>
         <p className="text-xs text-[#B9C5E3]">
           Rapports BabScan, certificats de test de restauration et éditions du Bulletin du Gardien.
         </p>
@@ -31,6 +32,13 @@ export default async function RapportsPage() {
         </div>
 
         <div className="lg:col-span-7 space-y-3">
+          {snapshot.reports.length === 0 && (
+            <div className="portal-card p-5"><div className="portal-empty">
+              <span className="p-ico"><BarChart3 className="w-[18px] h-[18px]" /></span>
+              <div><p className="text-sm font-semibold">Aucun rapport pour le moment</p>
+              <p className="text-xs portal-muted leading-relaxed mt-0.5">Votre premier rapport BabScan, avec indice de résilience /100 et limites explicites, apparaîtra ici.</p></div>
+            </div></div>
+          )}
           {snapshot.reports.map((rep) => (
             <div
               key={rep.id}

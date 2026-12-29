@@ -13,6 +13,7 @@ export default async function ParametresPage() {
       user={{
         name: session.name,
         roleLabel: session.roleLabel,
+        role: session.role,
         avatar: snapshot.user.avatar,
         company: snapshot.user.company,
         email: session.email,

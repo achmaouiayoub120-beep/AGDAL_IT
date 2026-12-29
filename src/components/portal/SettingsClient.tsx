@@ -11,7 +11,7 @@ export function SettingsClient({
 }: {
   user: {
     name: string;
-    roleLabel: string;
+    roleLabel: string; role: "admin" | "client";
     avatar: string;
     company: string;
     email: string;
@@ -59,11 +59,12 @@ export function SettingsClient({
     <PortalShell
       userName={name}
       userRole={user.roleLabel}
+      userRoleType={user.role}
       userAvatar={user.avatar}
       notifications={notifications}
     >
       <div>
-        <h1 className="text-2xl font-bold text-white">Paramètres</h1>
+        <h1 className="portal-h1">Paramètres</h1>
         <p className="text-xs text-[#B9C5E3]">
           Gérez vos coordonnées, préférences d&apos;alertes et sécurité de session.
         </p>

@@ -1657,3 +1657,64 @@ html[data-theme="light"] .about-hero .contact-direct-card .social-btn {
     -webkit-backdrop-filter: blur(10px) saturate(1.2);
   }
 }
+
+/* ═══ Espace Client — refonte qualité (scopé .portal) ═══
+   Sidebar forteresse navy dans les 2 thèmes (choix de marque),
+   contenu Forteresse/Ivoire via tokens. Aucun hologramme/CGI. */
+.portal { --p-bg:#020B1C; --p-card:linear-gradient(155deg,rgba(14,34,68,.72),rgba(5,14,32,.9));
+  --p-border:rgba(255,255,255,.13); --p-text:#F5F7FA; --p-muted:#C3CFE8; --p-accent:#F2B544;
+  --p-accent-ink:#FFD879; --p-chip:rgba(242,181,68,.12); background:var(--p-bg); color:var(--p-text); }
+html[data-theme="light"] .portal { --p-bg:#FAF6EC;
+  --p-card:linear-gradient(155deg,#FFFFFF,#FBF6E9); --p-border:rgba(10,18,48,.14);
+  --p-text:#0A1230; --p-muted:#33415E; --p-accent:#8A5A00; --p-accent-ink:#7A4E00;
+  --p-chip:rgba(138,90,0,.09); }
+.portal-card { background:var(--p-card); border:1px solid var(--p-border); border-radius:20px;
+  box-shadow:0 14px 36px rgba(0,5,16,.28); }
+html[data-theme="light"] .portal-card { box-shadow:0 12px 30px rgba(74,54,10,.12); }
+.portal-muted { color:var(--p-muted); }
+.portal-accent { color:var(--p-accent-ink); }
+.portal-eyebrow { font-size:.68rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--p-accent-ink); font-weight:700; }
+.portal-h1 { font-size:clamp(1.55rem,2.6vw,2.1rem); font-weight:700; letter-spacing:-.02em; line-height:1.12; }
+.portal-h1 em { font-family:var(--font-serif); font-style:italic; font-weight:600; color:var(--p-accent-ink); }
+.portal-empty { display:flex; gap:.9rem; align-items:flex-start; padding:1rem 1.1rem;
+  border:1px dashed var(--p-border); border-radius:16px; }
+.portal-empty .p-ico { flex:none; width:38px; height:38px; border-radius:12px; display:grid;
+  place-items:center; background:var(--p-chip); color:var(--p-accent-ink);
+  border:1px solid var(--p-border); }
+.portal-kpi { display:grid; grid-template-columns:repeat(2,1fr); }
+@media (min-width:1024px){ .portal-kpi{ grid-template-columns:repeat(4,1fr);} }
+.portal-kpi > div { padding:1.05rem 1.2rem; }
+.portal-kpi > div + div { border-left:1px solid var(--p-border); }
+@media (max-width:1023px){ .portal-kpi > div:nth-child(3){ border-left:none; }
+  .portal-kpi > div:nth-child(n+3){ border-top:1px solid var(--p-border);} }
+.portal-nav a { color:#D7E0F1; }
+.portal-nav a:hover { color:#FFD879; background:rgba(255,255,255,.06); }
+.portal-nav a[data-active="true"] { background:linear-gradient(90deg,#FFD879,#F2B544 55%,#D9932A);
+  color:#0A1230; font-weight:700; box-shadow:0 8px 22px rgba(242,181,68,.32); }
+.portal-nav a[data-active="true"] svg { color:#0A1230; }
+.portal-banner { position:relative; overflow:hidden; border-radius:24px; isolation:isolate;
+  border:1px solid rgba(214,168,73,.45); min-height:210px; display:flex; align-items:flex-end;
+  background:#021328; }
+.portal-banner .hero-video, .portal-banner img.p-poster { position:absolute; inset:0;
+  width:100%; height:100%; object-fit:cover; object-position:72% 50%; z-index:-2; }
+.portal-banner::after { content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,rgba(2,12,30,.94) 0%,rgba(2,12,30,.78) 42%,rgba(2,12,30,.18) 78%,rgba(2,12,30,.05) 100%); }
+@media (max-width:767px){ .portal-banner::after{
+  background:linear-gradient(180deg,rgba(2,12,30,.18) 0%,rgba(2,12,30,.55) 55%,rgba(2,12,30,.94) 100%);} }
+.portal-arch { border-radius:999px 999px 18px 18px; }
+/* Overrides scopés : anciennes pages tickets/paramètres lisibles 2 thèmes */
+html[data-theme="light"] .portal .glass-card { background:linear-gradient(155deg,#FFF,#FBF6E9);
+  border-color:rgba(10,18,48,.14); box-shadow:0 12px 30px rgba(74,54,10,.12); }
+.portal .font-script { font-family:var(--font-serif); font-style:italic; }
+
+/* Itération senior : sidebar navy lisible aussi en Ivoire (le remap
+   global text-white->navy ne doit pas s'y appliquer). */
+html[data-theme="light"] .portal aside .text-white { color:#F5F7FA !important; }
+html[data-theme="light"] .portal aside .gold-text {
+  background:linear-gradient(180deg,#FFE296,#F2B544 55%,#D69026);
+  -webkit-background-clip:text; background-clip:text; }
+.portal-banner .hero-video, .portal-banner img.p-poster { filter:brightness(1.12) saturate(1.05); }
+@media (max-width:767px){ .portal-h1{ font-size:1.5rem; } .portal-banner{ min-height:0; } }
+.portal-card { transition:border-color 300ms var(--ease-awwwards), box-shadow 300ms var(--ease-awwwards); }
+@media (prefers-reduced-motion: reduce){ .portal-card{ transition:none; } }

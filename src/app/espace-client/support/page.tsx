@@ -16,11 +16,12 @@ export default async function SupportPage() {
     <PortalShell
       userName={session.name}
       userRole={session.roleLabel}
+      userRoleType={session.role}
       userAvatar={snapshot.user.avatar}
       notifications={snapshot.notifications}
     >
       <div>
-        <h1 className="text-2xl font-bold text-white">Centre de Support</h1>
+        <h1 className="portal-h1">{session.role === "admin" ? "Actions support" : "Centre de support"}</h1>
         <p className="text-xs text-[#B9C5E3]">
           Accès direct à votre équipe AGDAL Care et aux ressources d&apos;assistance.
         </p>

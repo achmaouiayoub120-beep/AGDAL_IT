@@ -30,12 +30,13 @@ export default async function ServicesPage() {
     <PortalShell
       userName={session.name}
       userRole={session.roleLabel}
+      userRoleType={session.role}
       userAvatar={snapshot.user.avatar}
       notifications={snapshot.notifications}
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Mes Services</h1>
+          <h1 className="portal-h1">{session.role === "admin" ? "Offres & services" : "Mes services"}</h1>
           <p className="text-xs text-[#B9C5E3]">
             Vue consolidée de vos abonnements, intégrations et dates d&apos;échéance.
           </p>
@@ -49,6 +50,18 @@ export default async function ServicesPage() {
         </Link>
       </div>
 
+      {snapshot.services.length === 0 && (
+        <div className="portal-card p-5">
+          <div className="portal-empty">
+            <span className="p-ico"><ShieldCheck className="w-[18px] h-[18px]" /></span>
+            <div>
+              <p className="text-sm font-semibold">Aucun service actif pour le moment</p>
+              <p className="text-xs portal-muted leading-relaxed mt-0.5">AGDAL IT est en pré-création. Commencez par le BabScan gratuit : 60 minutes, synthèse sous 48 h ouvrées, indice de résilience /100 documenté.</p>
+              <Link href="/solutions/babscan" className="inline-flex items-center gap-1.5 mt-2 text-xs font-bold portal-accent hover:underline">Découvrir BabScan <ArrowRight className="w-3.5 h-3.5" /></Link>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {snapshot.services.map((srv) => {
           const Icon = icons[srv.iconType];

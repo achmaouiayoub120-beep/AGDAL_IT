@@ -96,6 +96,13 @@ export const portalRepository = {
         href: string;
       }>,
       // Vue admin honnête : comptes configurés (sans aucun secret).
+      demandes:
+        session.role === "admin"
+          ? {
+              contacts: [...store.contactSubmissions].reverse(),
+              newsletterCount: store.newsletterSubscribers.length,
+            }
+          : { contacts: [], newsletterCount: 0 },
       accounts:
         session.role === "admin"
           ? (getPortalUsers() ?? []).map((u) => ({

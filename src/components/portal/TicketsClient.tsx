@@ -24,7 +24,7 @@ export function TicketsClient({
   notifications,
   initialTickets,
 }: {
-  user: { name: string; roleLabel: string; avatar: string };
+  user: { name: string; roleLabel: string; role: "admin" | "client"; avatar: string };
   notifications: PortalNotification[];
   initialTickets: ClientTicket[];
 }) {
@@ -109,12 +109,13 @@ export function TicketsClient({
     <PortalShell
       userName={user.name}
       userRole={user.roleLabel}
+      userRoleType={user.role}
       userAvatar={user.avatar}
       notifications={notifications}
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Mes Tickets</h1>
+          <h1 className="portal-h1">{user.role === "admin" ? "Tickets — tous comptes" : "Mes tickets"}</h1>
           <p className="text-xs text-[#B9C5E3]">
             Créez et suivez vos demandes d&apos;assistance technique en temps réel.
           </p>
@@ -152,6 +153,13 @@ export function TicketsClient({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Ticket List */}
         <div className="lg:col-span-5 space-y-3">
+          {visibleTickets.length === 0 && (
+            <div className="portal-card p-5"><div className="portal-empty">
+              <span className="p-ico"><MessageSquare className="w-[18px] h-[18px]" /></span>
+              <div><p className="text-sm font-semibold">Aucun ticket dans ce filtre</p>
+              <p className="text-xs portal-muted leading-relaxed mt-0.5">Créez votre première demande : l&apos;équipe répond selon les délais de votre formule.</p></div>
+            </div></div>
+          )}
           {visibleTickets.map((t) => (
             <button
               key={t.id}
@@ -185,7 +193,7 @@ export function TicketsClient({
         </div>
 
         {/* Conversation Panel */}
-        <div className="lg:col-span-7 glass-card p-5 flex flex-col justify-between min-h-[420px]">
+        <div className="lg:col-span-7 glass-card p-5 flex flex-col justify-between min-h-[320px]">
           {activeTicket ? (
             <>
               <div className="space-y-4">

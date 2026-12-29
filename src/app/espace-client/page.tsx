@@ -21,6 +21,7 @@ export default async function ClientDashboardPage() {
       user={{
         name: session.name,
         roleLabel: session.roleLabel,
+        role: session.role,
         avatar: snapshot.user.avatar,
       }}
       tickets={snapshot.tickets}
@@ -29,6 +30,8 @@ export default async function ClientDashboardPage() {
       notifications={snapshot.notifications}
       analytics={snapshot.analytics}
       announcement={snapshot.announcements[0] ?? null}
+      accounts={snapshot.accounts}
+      demandes={snapshot.demandes}
     />
   );
 }
