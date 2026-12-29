@@ -108,7 +108,7 @@ export default async function ArticleDetailPage({
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-[1.15fr_0.85fr]">
-            <div className="rounded-[24px] border border-[#F2B544]/35 bg-[linear-gradient(150deg,rgba(14,33,64,0.8),rgba(5,15,34,0.95))] p-6">
+            <div className="rounded-[24px] border border-[#F2B544]/35 card-navy-gradient p-6">
               <p className="mono-label text-[10px] text-[#F2B544]">Diagnostic gratuit</p>
               <h2 className="mt-2 text-xl font-semibold text-white">
                 Besoin d&apos;évaluer votre environnement informatique ?

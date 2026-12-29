@@ -1134,10 +1134,40 @@ html[data-theme="light"] .service-hero--agdal-academy .hero-veil {
   .service-hero--agdal-academy .hero-media img, .service-hero--agdal-academy .hero-video { object-position: 68% 42%; }
 }
 
-/* Contact : hero compact, coordonnées visibles dès le premier écran */
-.contact-page-hero { padding-top: 7.5rem; padding-bottom: 3rem; }
-@media (min-width: 768px) {
-  .contact-page-hero { padding-top: 8.5rem; padding-bottom: 3.5rem; }
+/* Contact : vidéo d'Ayoub en background plein cadre (porte navy/or qui
+   s'ouvre sur l'accueil), titre à gauche, carte contact direct à droite.
+   Femme d'accueil centre-droit, collègue headset au centre : cadrage
+   décalé et voile gauche renforcé pour le contraste AA du titre. */
+.contact-hero { min-height: min(92svh, 860px); }
+.contact-hero .hero-media img, .contact-hero .hero-video { object-position: 60% 50%; }
+.contact-hero .hero-veil {
+  background:
+    linear-gradient(180deg, rgba(2,8,23,.58) 0%, transparent 26%, transparent 58%, rgba(2,8,23,.92) 100%),
+    linear-gradient(90deg, rgba(2,8,23,.96) 0%, rgba(2,8,23,.9) 44%, rgba(2,8,23,.42) 70%, rgba(2,8,23,.2) 100%);
+}
+html[data-theme="light"] .contact-hero .hero-veil {
+  background:
+    linear-gradient(180deg, rgba(250,246,236,.54) 0%, transparent 26%, transparent 60%, rgba(250,246,236,.95) 100%),
+    linear-gradient(90deg, rgba(250,246,236,.97) 0%, rgba(250,246,236,.93) 46%, rgba(250,246,236,.46) 72%, rgba(250,246,236,.18) 100%);
+}
+/* Carte contact direct posée sur la vidéo : fond quasi opaque + flou
+   léger pour rester lisible AA quel que soit le plan derrière. */
+.contact-direct-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(242, 181, 68, 0.12), transparent 45%),
+    linear-gradient(155deg, rgba(8, 22, 46, 0.88), rgba(3, 10, 24, 0.94));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+html[data-theme="light"] .contact-direct-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(242, 181, 68, 0.16), transparent 45%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(251, 246, 233, 0.94));
+}
+@media (max-width: 767px) {
+  /* Bandeau supérieur (règles hero-cinema) : femme d'accueil visible. */
+  .contact-hero .hero-media img, .contact-hero .hero-video { object-position: 58% 40%; }
+  .contact-direct-card { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 }
 /* Header Ivoire : le dégradé est porté par le header lui-même (pas un descendant) */
 html[data-theme="light"] header.bg-gradient-to-b {
@@ -1147,3 +1177,395 @@ html[data-theme="light"] header[class*="backdrop-blur"] {
   background-color: rgba(255,253,247,0.94) !important;
   box-shadow: 0 10px 36px rgba(74,54,10,0.12) !important;
 }
+
+/* À propos : présence humaine en background voilé, équipe fondatrice
+   visible dès le premier écran (même traitement que Contact). */
+.about-hero { min-height: min(92svh, 860px); }
+.about-hero .hero-media img, .about-hero .hero-video { object-position: 62% 50%; }
+.about-hero .hero-veil {
+  background:
+    linear-gradient(180deg, rgba(2,8,23,.58) 0%, transparent 26%, transparent 58%, rgba(2,8,23,.92) 100%),
+    linear-gradient(90deg, rgba(2,8,23,.96) 0%, rgba(2,8,23,.9) 44%, rgba(2,8,23,.42) 70%, rgba(2,8,23,.2) 100%);
+}
+html[data-theme="light"] .about-hero .hero-veil {
+  background:
+    linear-gradient(180deg, rgba(250,246,236,.54) 0%, transparent 26%, transparent 60%, rgba(250,246,236,.95) 100%),
+    linear-gradient(90deg, rgba(250,246,236,.97) 0%, rgba(250,246,236,.93) 46%, rgba(250,246,236,.46) 72%, rgba(250,246,236,.18) 100%);
+}
+@media (max-width: 767px) {
+  .about-hero .hero-media img, .about-hero .hero-video { object-position: 60% 40%; }
+}
+
+/* Boutons sociaux équipe : pastille navy, liseré or, 44px. En attente
+   d'URL réelle : décoratif, légèrement estompé, non cliquable. */
+.social-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 999px; flex: none;
+  background: linear-gradient(155deg, rgba(10,26,52,.92), rgba(4,12,28,.96));
+  border: 1px solid rgba(242,181,68,.45);
+  transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+}
+a.social-btn:hover {
+  transform: translateY(-2px); border-color: #F2B544;
+  box-shadow: 0 8px 22px rgba(242,181,68,.28);
+}
+a.social-btn:focus-visible { outline: 2px solid #FFD879; outline-offset: 3px; }
+.social-btn-pending { opacity: .55; cursor: default; }
+.social-github-mark { fill: #F5EEDD; }
+html[data-theme="light"] .social-btn {
+  background: linear-gradient(155deg, #FFFFFF, #FBF3DE);
+  border-color: rgba(138,90,0,.5);
+  box-shadow: 0 4px 14px rgba(74,54,10,.12);
+}
+html[data-theme="light"] a.social-btn:hover { border-color: #8A5A00; }
+html[data-theme="light"] .social-github-mark { fill: #181717; }
+
+/* ===== Ivoire global : aucune carte sombre orpheline, aucun texte invisible =====
+   Les fonds navy arbitraires (y compris variantes /opacité, non couvertes
+   par les remaps de base) deviennent ivoire en thème clair ; les textes
+   pastel pensés pour fond sombre sont foncés au contraste AA. */
+.card-navy-gradient {
+  background: linear-gradient(155deg, rgba(14,33,64,0.92), rgba(5,15,34,0.97));
+}
+html[data-theme="light"] .card-navy-gradient {
+  background: linear-gradient(155deg, #FFFFFF 0%, #FBF3DE 100%);
+  box-shadow: 0 24px 60px rgba(74,54,10,0.14);
+}
+html[data-theme="light"] .bg-\[\#010612\]\/50,
+html[data-theme="light"] .bg-\[\#010612\]\/60,
+html[data-theme="light"] .bg-\[\#010612\]\/65,
+html[data-theme="light"] .bg-\[\#010612\]\/70,
+html[data-theme="light"] .bg-\[\#010612\]\/72,
+html[data-theme="light"] .bg-\[\#010612\]\/75,
+html[data-theme="light"] .bg-\[\#010612\]\/80,
+html[data-theme="light"] .bg-\[\#010612\]\/82,
+html[data-theme="light"] .bg-\[\#010612\]\/85,
+html[data-theme="light"] .bg-\[\#010612\]\/88,
+html[data-theme="light"] .bg-\[\#010612\]\/90,
+html[data-theme="light"] .bg-\[\#010612\]\/95,
+html[data-theme="light"] .bg-\[\#010612\]\/96,
+html[data-theme="light"] .bg-\[\#010B1C\]\/50,
+html[data-theme="light"] .bg-\[\#010B1C\]\/60,
+html[data-theme="light"] .bg-\[\#010B1C\]\/65,
+html[data-theme="light"] .bg-\[\#010B1C\]\/70,
+html[data-theme="light"] .bg-\[\#010B1C\]\/72,
+html[data-theme="light"] .bg-\[\#010B1C\]\/75,
+html[data-theme="light"] .bg-\[\#010B1C\]\/80,
+html[data-theme="light"] .bg-\[\#010B1C\]\/82,
+html[data-theme="light"] .bg-\[\#010B1C\]\/85,
+html[data-theme="light"] .bg-\[\#010B1C\]\/88,
+html[data-theme="light"] .bg-\[\#010B1C\]\/90,
+html[data-theme="light"] .bg-\[\#010B1C\]\/95,
+html[data-theme="light"] .bg-\[\#010B1C\]\/96,
+html[data-theme="light"] .bg-\[\#020817\]\/50,
+html[data-theme="light"] .bg-\[\#020817\]\/60,
+html[data-theme="light"] .bg-\[\#020817\]\/65,
+html[data-theme="light"] .bg-\[\#020817\]\/70,
+html[data-theme="light"] .bg-\[\#020817\]\/72,
+html[data-theme="light"] .bg-\[\#020817\]\/75,
+html[data-theme="light"] .bg-\[\#020817\]\/80,
+html[data-theme="light"] .bg-\[\#020817\]\/82,
+html[data-theme="light"] .bg-\[\#020817\]\/85,
+html[data-theme="light"] .bg-\[\#020817\]\/88,
+html[data-theme="light"] .bg-\[\#020817\]\/90,
+html[data-theme="light"] .bg-\[\#020817\]\/95,
+html[data-theme="light"] .bg-\[\#020817\]\/96,
+html[data-theme="light"] .bg-\[\#020B1C\]\/50,
+html[data-theme="light"] .bg-\[\#020B1C\]\/60,
+html[data-theme="light"] .bg-\[\#020B1C\]\/65,
+html[data-theme="light"] .bg-\[\#020B1C\]\/70,
+html[data-theme="light"] .bg-\[\#020B1C\]\/72,
+html[data-theme="light"] .bg-\[\#020B1C\]\/75,
+html[data-theme="light"] .bg-\[\#020B1C\]\/80,
+html[data-theme="light"] .bg-\[\#020B1C\]\/82,
+html[data-theme="light"] .bg-\[\#020B1C\]\/85,
+html[data-theme="light"] .bg-\[\#020B1C\]\/88,
+html[data-theme="light"] .bg-\[\#020B1C\]\/90,
+html[data-theme="light"] .bg-\[\#020B1C\]\/95,
+html[data-theme="light"] .bg-\[\#020B1C\]\/96,
+html[data-theme="light"] .bg-\[\#020B1D\]\/50,
+html[data-theme="light"] .bg-\[\#020B1D\]\/60,
+html[data-theme="light"] .bg-\[\#020B1D\]\/65,
+html[data-theme="light"] .bg-\[\#020B1D\]\/70,
+html[data-theme="light"] .bg-\[\#020B1D\]\/72,
+html[data-theme="light"] .bg-\[\#020B1D\]\/75,
+html[data-theme="light"] .bg-\[\#020B1D\]\/80,
+html[data-theme="light"] .bg-\[\#020B1D\]\/82,
+html[data-theme="light"] .bg-\[\#020B1D\]\/85,
+html[data-theme="light"] .bg-\[\#020B1D\]\/88,
+html[data-theme="light"] .bg-\[\#020B1D\]\/90,
+html[data-theme="light"] .bg-\[\#020B1D\]\/95,
+html[data-theme="light"] .bg-\[\#020B1D\]\/96,
+html[data-theme="light"] .bg-\[\#020B1E\]\/50,
+html[data-theme="light"] .bg-\[\#020B1E\]\/60,
+html[data-theme="light"] .bg-\[\#020B1E\]\/65,
+html[data-theme="light"] .bg-\[\#020B1E\]\/70,
+html[data-theme="light"] .bg-\[\#020B1E\]\/72,
+html[data-theme="light"] .bg-\[\#020B1E\]\/75,
+html[data-theme="light"] .bg-\[\#020B1E\]\/80,
+html[data-theme="light"] .bg-\[\#020B1E\]\/82,
+html[data-theme="light"] .bg-\[\#020B1E\]\/85,
+html[data-theme="light"] .bg-\[\#020B1E\]\/88,
+html[data-theme="light"] .bg-\[\#020B1E\]\/90,
+html[data-theme="light"] .bg-\[\#020B1E\]\/95,
+html[data-theme="light"] .bg-\[\#020B1E\]\/96,
+html[data-theme="light"] .bg-\[\#021328\]\/50,
+html[data-theme="light"] .bg-\[\#021328\]\/60,
+html[data-theme="light"] .bg-\[\#021328\]\/65,
+html[data-theme="light"] .bg-\[\#021328\]\/70,
+html[data-theme="light"] .bg-\[\#021328\]\/72,
+html[data-theme="light"] .bg-\[\#021328\]\/75,
+html[data-theme="light"] .bg-\[\#021328\]\/80,
+html[data-theme="light"] .bg-\[\#021328\]\/82,
+html[data-theme="light"] .bg-\[\#021328\]\/85,
+html[data-theme="light"] .bg-\[\#021328\]\/88,
+html[data-theme="light"] .bg-\[\#021328\]\/90,
+html[data-theme="light"] .bg-\[\#021328\]\/95,
+html[data-theme="light"] .bg-\[\#021328\]\/96,
+html[data-theme="light"] .bg-\[\#030B1E\]\/50,
+html[data-theme="light"] .bg-\[\#030B1E\]\/60,
+html[data-theme="light"] .bg-\[\#030B1E\]\/65,
+html[data-theme="light"] .bg-\[\#030B1E\]\/70,
+html[data-theme="light"] .bg-\[\#030B1E\]\/72,
+html[data-theme="light"] .bg-\[\#030B1E\]\/75,
+html[data-theme="light"] .bg-\[\#030B1E\]\/80,
+html[data-theme="light"] .bg-\[\#030B1E\]\/82,
+html[data-theme="light"] .bg-\[\#030B1E\]\/85,
+html[data-theme="light"] .bg-\[\#030B1E\]\/88,
+html[data-theme="light"] .bg-\[\#030B1E\]\/90,
+html[data-theme="light"] .bg-\[\#030B1E\]\/95,
+html[data-theme="light"] .bg-\[\#030B1E\]\/96,
+html[data-theme="light"] .bg-\[\#03102A\]\/50,
+html[data-theme="light"] .bg-\[\#03102A\]\/60,
+html[data-theme="light"] .bg-\[\#03102A\]\/65,
+html[data-theme="light"] .bg-\[\#03102A\]\/70,
+html[data-theme="light"] .bg-\[\#03102A\]\/72,
+html[data-theme="light"] .bg-\[\#03102A\]\/75,
+html[data-theme="light"] .bg-\[\#03102A\]\/80,
+html[data-theme="light"] .bg-\[\#03102A\]\/82,
+html[data-theme="light"] .bg-\[\#03102A\]\/85,
+html[data-theme="light"] .bg-\[\#03102A\]\/88,
+html[data-theme="light"] .bg-\[\#03102A\]\/90,
+html[data-theme="light"] .bg-\[\#03102A\]\/95,
+html[data-theme="light"] .bg-\[\#03102A\]\/96,
+html[data-theme="light"] .bg-\[\#031024\]\/50,
+html[data-theme="light"] .bg-\[\#031024\]\/60,
+html[data-theme="light"] .bg-\[\#031024\]\/65,
+html[data-theme="light"] .bg-\[\#031024\]\/70,
+html[data-theme="light"] .bg-\[\#031024\]\/72,
+html[data-theme="light"] .bg-\[\#031024\]\/75,
+html[data-theme="light"] .bg-\[\#031024\]\/80,
+html[data-theme="light"] .bg-\[\#031024\]\/82,
+html[data-theme="light"] .bg-\[\#031024\]\/85,
+html[data-theme="light"] .bg-\[\#031024\]\/88,
+html[data-theme="light"] .bg-\[\#031024\]\/90,
+html[data-theme="light"] .bg-\[\#031024\]\/95,
+html[data-theme="light"] .bg-\[\#031024\]\/96,
+html[data-theme="light"] .bg-\[\#04102A\]\/50,
+html[data-theme="light"] .bg-\[\#04102A\]\/60,
+html[data-theme="light"] .bg-\[\#04102A\]\/65,
+html[data-theme="light"] .bg-\[\#04102A\]\/70,
+html[data-theme="light"] .bg-\[\#04102A\]\/72,
+html[data-theme="light"] .bg-\[\#04102A\]\/75,
+html[data-theme="light"] .bg-\[\#04102A\]\/80,
+html[data-theme="light"] .bg-\[\#04102A\]\/82,
+html[data-theme="light"] .bg-\[\#04102A\]\/85,
+html[data-theme="light"] .bg-\[\#04102A\]\/88,
+html[data-theme="light"] .bg-\[\#04102A\]\/90,
+html[data-theme="light"] .bg-\[\#04102A\]\/95,
+html[data-theme="light"] .bg-\[\#04102A\]\/96,
+html[data-theme="light"] .bg-\[\#051225\]\/50,
+html[data-theme="light"] .bg-\[\#051225\]\/60,
+html[data-theme="light"] .bg-\[\#051225\]\/65,
+html[data-theme="light"] .bg-\[\#051225\]\/70,
+html[data-theme="light"] .bg-\[\#051225\]\/72,
+html[data-theme="light"] .bg-\[\#051225\]\/75,
+html[data-theme="light"] .bg-\[\#051225\]\/80,
+html[data-theme="light"] .bg-\[\#051225\]\/82,
+html[data-theme="light"] .bg-\[\#051225\]\/85,
+html[data-theme="light"] .bg-\[\#051225\]\/88,
+html[data-theme="light"] .bg-\[\#051225\]\/90,
+html[data-theme="light"] .bg-\[\#051225\]\/95,
+html[data-theme="light"] .bg-\[\#051225\]\/96,
+html[data-theme="light"] .bg-\[\#061326\]\/50,
+html[data-theme="light"] .bg-\[\#061326\]\/60,
+html[data-theme="light"] .bg-\[\#061326\]\/65,
+html[data-theme="light"] .bg-\[\#061326\]\/70,
+html[data-theme="light"] .bg-\[\#061326\]\/72,
+html[data-theme="light"] .bg-\[\#061326\]\/75,
+html[data-theme="light"] .bg-\[\#061326\]\/80,
+html[data-theme="light"] .bg-\[\#061326\]\/82,
+html[data-theme="light"] .bg-\[\#061326\]\/85,
+html[data-theme="light"] .bg-\[\#061326\]\/88,
+html[data-theme="light"] .bg-\[\#061326\]\/90,
+html[data-theme="light"] .bg-\[\#061326\]\/95,
+html[data-theme="light"] .bg-\[\#061326\]\/96,
+html[data-theme="light"] .bg-\[\#071528\]\/50,
+html[data-theme="light"] .bg-\[\#071528\]\/60,
+html[data-theme="light"] .bg-\[\#071528\]\/65,
+html[data-theme="light"] .bg-\[\#071528\]\/70,
+html[data-theme="light"] .bg-\[\#071528\]\/72,
+html[data-theme="light"] .bg-\[\#071528\]\/75,
+html[data-theme="light"] .bg-\[\#071528\]\/80,
+html[data-theme="light"] .bg-\[\#071528\]\/82,
+html[data-theme="light"] .bg-\[\#071528\]\/85,
+html[data-theme="light"] .bg-\[\#071528\]\/88,
+html[data-theme="light"] .bg-\[\#071528\]\/90,
+html[data-theme="light"] .bg-\[\#071528\]\/95,
+html[data-theme="light"] .bg-\[\#071528\]\/96,
+html[data-theme="light"] .bg-\[\#071529\]\/50,
+html[data-theme="light"] .bg-\[\#071529\]\/60,
+html[data-theme="light"] .bg-\[\#071529\]\/65,
+html[data-theme="light"] .bg-\[\#071529\]\/70,
+html[data-theme="light"] .bg-\[\#071529\]\/72,
+html[data-theme="light"] .bg-\[\#071529\]\/75,
+html[data-theme="light"] .bg-\[\#071529\]\/80,
+html[data-theme="light"] .bg-\[\#071529\]\/82,
+html[data-theme="light"] .bg-\[\#071529\]\/85,
+html[data-theme="light"] .bg-\[\#071529\]\/88,
+html[data-theme="light"] .bg-\[\#071529\]\/90,
+html[data-theme="light"] .bg-\[\#071529\]\/95,
+html[data-theme="light"] .bg-\[\#071529\]\/96,
+html[data-theme="light"] .bg-\[\#07172D\]\/50,
+html[data-theme="light"] .bg-\[\#07172D\]\/60,
+html[data-theme="light"] .bg-\[\#07172D\]\/65,
+html[data-theme="light"] .bg-\[\#07172D\]\/70,
+html[data-theme="light"] .bg-\[\#07172D\]\/72,
+html[data-theme="light"] .bg-\[\#07172D\]\/75,
+html[data-theme="light"] .bg-\[\#07172D\]\/80,
+html[data-theme="light"] .bg-\[\#07172D\]\/82,
+html[data-theme="light"] .bg-\[\#07172D\]\/85,
+html[data-theme="light"] .bg-\[\#07172D\]\/88,
+html[data-theme="light"] .bg-\[\#07172D\]\/90,
+html[data-theme="light"] .bg-\[\#07172D\]\/95,
+html[data-theme="light"] .bg-\[\#07172D\]\/96,
+html[data-theme="light"] .bg-\[\#071832\]\/50,
+html[data-theme="light"] .bg-\[\#071832\]\/60,
+html[data-theme="light"] .bg-\[\#071832\]\/65,
+html[data-theme="light"] .bg-\[\#071832\]\/70,
+html[data-theme="light"] .bg-\[\#071832\]\/72,
+html[data-theme="light"] .bg-\[\#071832\]\/75,
+html[data-theme="light"] .bg-\[\#071832\]\/80,
+html[data-theme="light"] .bg-\[\#071832\]\/82,
+html[data-theme="light"] .bg-\[\#071832\]\/85,
+html[data-theme="light"] .bg-\[\#071832\]\/88,
+html[data-theme="light"] .bg-\[\#071832\]\/90,
+html[data-theme="light"] .bg-\[\#071832\]\/95,
+html[data-theme="light"] .bg-\[\#071832\]\/96,
+html[data-theme="light"] .bg-\[\#081528\]\/50,
+html[data-theme="light"] .bg-\[\#081528\]\/60,
+html[data-theme="light"] .bg-\[\#081528\]\/65,
+html[data-theme="light"] .bg-\[\#081528\]\/70,
+html[data-theme="light"] .bg-\[\#081528\]\/72,
+html[data-theme="light"] .bg-\[\#081528\]\/75,
+html[data-theme="light"] .bg-\[\#081528\]\/80,
+html[data-theme="light"] .bg-\[\#081528\]\/82,
+html[data-theme="light"] .bg-\[\#081528\]\/85,
+html[data-theme="light"] .bg-\[\#081528\]\/88,
+html[data-theme="light"] .bg-\[\#081528\]\/90,
+html[data-theme="light"] .bg-\[\#081528\]\/95,
+html[data-theme="light"] .bg-\[\#081528\]\/96,
+html[data-theme="light"] .bg-\[\#0A1930\]\/50,
+html[data-theme="light"] .bg-\[\#0A1930\]\/60,
+html[data-theme="light"] .bg-\[\#0A1930\]\/65,
+html[data-theme="light"] .bg-\[\#0A1930\]\/70,
+html[data-theme="light"] .bg-\[\#0A1930\]\/72,
+html[data-theme="light"] .bg-\[\#0A1930\]\/75,
+html[data-theme="light"] .bg-\[\#0A1930\]\/80,
+html[data-theme="light"] .bg-\[\#0A1930\]\/82,
+html[data-theme="light"] .bg-\[\#0A1930\]\/85,
+html[data-theme="light"] .bg-\[\#0A1930\]\/88,
+html[data-theme="light"] .bg-\[\#0A1930\]\/90,
+html[data-theme="light"] .bg-\[\#0A1930\]\/95,
+html[data-theme="light"] .bg-\[\#0A1930\]\/96,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/50,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/60,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/65,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/70,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/72,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/75,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/80,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/82,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/85,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/88,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/90,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/95,
+html[data-theme="light"] .bg-\[\#0B1E3D\]\/96,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/50,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/60,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/65,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/70,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/72,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/75,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/80,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/82,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/85,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/88,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/90,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/95,
+html[data-theme="light"] .bg-\[\#0B1F3C\]\/96,
+html[data-theme="light"] .bg-\[\#010714\]\/50,
+html[data-theme="light"] .bg-\[\#010714\]\/60,
+html[data-theme="light"] .bg-\[\#010714\]\/65,
+html[data-theme="light"] .bg-\[\#010714\]\/70,
+html[data-theme="light"] .bg-\[\#010714\]\/72,
+html[data-theme="light"] .bg-\[\#010714\]\/75,
+html[data-theme="light"] .bg-\[\#010714\]\/80,
+html[data-theme="light"] .bg-\[\#010714\]\/82,
+html[data-theme="light"] .bg-\[\#010714\]\/85,
+html[data-theme="light"] .bg-\[\#010714\]\/88,
+html[data-theme="light"] .bg-\[\#010714\]\/90,
+html[data-theme="light"] .bg-\[\#010714\]\/95,
+html[data-theme="light"] .bg-\[\#010714\]\/96,
+html[data-theme="light"] .bg-\[\#000C1F\]\/50,
+html[data-theme="light"] .bg-\[\#000C1F\]\/60,
+html[data-theme="light"] .bg-\[\#000C1F\]\/65,
+html[data-theme="light"] .bg-\[\#000C1F\]\/70,
+html[data-theme="light"] .bg-\[\#000C1F\]\/72,
+html[data-theme="light"] .bg-\[\#000C1F\]\/75,
+html[data-theme="light"] .bg-\[\#000C1F\]\/80,
+html[data-theme="light"] .bg-\[\#000C1F\]\/82,
+html[data-theme="light"] .bg-\[\#000C1F\]\/85,
+html[data-theme="light"] .bg-\[\#000C1F\]\/88,
+html[data-theme="light"] .bg-\[\#000C1F\]\/90,
+html[data-theme="light"] .bg-\[\#000C1F\]\/95,
+html[data-theme="light"] .bg-\[\#000C1F\]\/96,
+html[data-theme="light"] .bg-\[\#010E23\]\/50,
+html[data-theme="light"] .bg-\[\#010E23\]\/60,
+html[data-theme="light"] .bg-\[\#010E23\]\/65,
+html[data-theme="light"] .bg-\[\#010E23\]\/70,
+html[data-theme="light"] .bg-\[\#010E23\]\/72,
+html[data-theme="light"] .bg-\[\#010E23\]\/75,
+html[data-theme="light"] .bg-\[\#010E23\]\/80,
+html[data-theme="light"] .bg-\[\#010E23\]\/82,
+html[data-theme="light"] .bg-\[\#010E23\]\/85,
+html[data-theme="light"] .bg-\[\#010E23\]\/88,
+html[data-theme="light"] .bg-\[\#010E23\]\/90,
+html[data-theme="light"] .bg-\[\#010E23\]\/95,
+html[data-theme="light"] .bg-\[\#010E23\]\/96 {
+  background-color: rgba(255, 253, 247, 0.94) !important;
+}
+html[data-theme="light"] .text-\[\#8FF0C0\] { color: #0B6B3A !important; }
+html[data-theme="light"] .text-\[\#34D399\] { color: #047857 !important; }
+html[data-theme="light"] .text-\[\#6EE7B7\] { color: #047857 !important; }
+html[data-theme="light"] .text-\[\#25B26B\] { color: #0B6B3A !important; }
+html[data-theme="light"] .text-\[\#FFE2A8\] { color: #7A4D00 !important; }
+html[data-theme="light"] .text-\[\#FBBF24\] { color: #92400E !important; }
+html[data-theme="light"] .text-\[\#E6ECF8\] { color: #33415E !important; }
+html[data-theme="light"] .text-\[\#E8EEF9\] { color: #33415E !important; }
+html[data-theme="light"] .text-\[\#5BB8FF\] { color: #075985 !important; }
+html[data-theme="light"] .text-\[\#60A5FA\] { color: #1D4ED8 !important; }
+html[data-theme="light"] .text-\[\#FF9E8A\] { color: #B91C1C !important; }
+html[data-theme="light"] .text-\[\#FF9A9A\] { color: #B91C1C !important; }
+html[data-theme="light"] .text-\[\#FF7A7A\] { color: #B91C1C !important; }
+html[data-theme="light"] .text-\[\#B9C5E3\]\/45, html[data-theme="light"] .text-\[\#D7E0F1\]\/45 { color: #46536E !important; }
+html[data-theme="light"] .text-\[\#B9C5E3\]\/55, html[data-theme="light"] .text-\[\#D7E0F1\]\/55 { color: #46536E !important; }
+html[data-theme="light"] .text-\[\#B9C5E3\]\/60, html[data-theme="light"] .text-\[\#D7E0F1\]\/60 { color: #46536E !important; }
+html[data-theme="light"] .text-\[\#B9C5E3\]\/65, html[data-theme="light"] .text-\[\#D7E0F1\]\/65 { color: #46536E !important; }
+html[data-theme="light"] .text-\[\#B9C5E3\]\/70, html[data-theme="light"] .text-\[\#D7E0F1\]\/70 { color: #46536E !important; }
+html[data-theme="light"] .text-\[\#B9C5E3\]\/75, html[data-theme="light"] .text-\[\#D7E0F1\]\/75 { color: #46536E !important; }
+html[data-theme="light"] .text-\[\#B9C5E3\]\/80, html[data-theme="light"] .text-\[\#D7E0F1\]\/80 { color: #46536E !important; }
+html[data-theme="light"] .text-amber-300, html[data-theme="light"] .text-amber-200 { color: #92400E !important; }
+html[data-theme="light"] .text-emerald-300, html[data-theme="light"] .text-green-300 { color: #047857 !important; }
+html[data-theme="light"] .text-red-300, html[data-theme="light"] .text-rose-300 { color: #B91C1C !important; }
+html[data-theme="light"] .text-sky-300, html[data-theme="light"] .text-blue-300 { color: #075985 !important; }

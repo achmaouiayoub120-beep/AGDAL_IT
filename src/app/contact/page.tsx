@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -13,7 +14,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
-import { PageHero } from "@/components/ui/PageHero";
+import { LoopVideo } from "@/components/sections/Experience";
+import { SplitText } from "@/components/motion/SplitText";
 import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { ContactMapLoader } from "@/components/sections/ContactMapLoader";
@@ -40,14 +42,52 @@ export default async function ContactPage({
 
   return (
     <SiteShell>
-      <PageHero
-        eyebrow="Contact"
-        title="Parlons de votre projet, sans jargon."
-        description={hero.subtitle}
-        meta="Réponse sous 48 h ouvrées · À distance ou sur site · El Jadida et Casablanca"
-        className="contact-page-hero"
-        aside={
-          <aside aria-label="Coordonnées directes" className="card-bento relative p-6 md:p-7">
+      {/* En-tête plein cadre : vidéo contact d'Ayoub en background
+         (poster d'abord, chargement différé via LoopVideo), titre et
+         carte contact direct par-dessus, voile par thème. */}
+      <section
+        aria-label="Contact AGDAL IT"
+        className="hero-cinema contact-hero relative overflow-hidden bg-[#020817] pt-28 md:pt-32"
+      >
+        <div aria-hidden="true" className="hero-media">
+          <Image
+            src="/assets/real/contact-ayoub-poster.jpg"
+            alt=""
+            fill
+            preload
+            fetchPriority="high"
+            sizes="100vw"
+          />
+          <LoopVideo src="/assets/real/contact-ayoub.mp4" poster="/assets/real/contact-ayoub-poster.jpg" />
+          <div className="hero-veil" />
+        </div>
+        <div className="hero-content relative z-10 mx-auto w-full max-w-[1240px] px-6 pb-16 pt-6 md:px-10 md:pb-20">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14">
+            <div>
+              <p className="inline-flex items-center gap-3 mono-label text-[#F2B544]">
+                <span className="h-px w-8 bg-[#F2B544]/70" aria-hidden="true" />
+                Contact
+              </p>
+              <SplitText
+                as="h1"
+                text="Parlons de votre projet, sans jargon."
+                className="hero-title mt-5 font-bold tracking-[-0.04em] text-white"
+              />
+              <p className="hero-fade mt-5 max-w-[560px] text-base leading-relaxed text-[#D7E0F1] md:text-lg">
+                {hero.subtitle}
+              </p>
+              <div className="hero-fade mt-8 flex flex-wrap items-center gap-3">
+                <GoldButton href="#formulaire">Remplir le formulaire</GoldButton>
+                <OutlineGoldButton href="/demo">Estimer ma résilience</OutlineGoldButton>
+              </div>
+              <p className="mt-8 max-w-2xl border-l-2 border-[#F2B544]/60 pl-3.5 text-[13px] font-medium leading-relaxed text-[#D7E0F1]">
+                Réponse sous 48 h ouvrées · À distance ou sur site · El Jadida et Casablanca
+              </p>
+              <p className="mt-4 text-xs leading-relaxed text-[#B9C5E3]">
+                Visuel d&apos;illustration — projet en pré-création, aucun client réel représenté.
+              </p>
+            </div>
+          <aside aria-label="Coordonnées directes" className="card-bento contact-direct-card relative p-6 md:p-7">
             <p className="mono-label text-[10px] text-[#F2B544]">Contact direct</p>
             <h2 className="mt-2 text-xl font-semibold text-white">Nous joindre maintenant</h2>
             <div className="mt-5 space-y-2.5">
@@ -76,11 +116,9 @@ export default async function ContactPage({
             </dl>
             <p className="mt-5 text-xs leading-relaxed text-[#B9C5E3]">Projet en pré-création — validation académique.</p>
           </aside>
-        }
-      >
-        <GoldButton href="#formulaire">Remplir le formulaire</GoldButton>
-        <OutlineGoldButton href="/demo">Estimer ma résilience</OutlineGoldButton>
-      </PageHero>
+          </div>
+        </div>
+      </section>
 
       <section className="relative bg-[#020817] py-10 md:py-14">
         <div

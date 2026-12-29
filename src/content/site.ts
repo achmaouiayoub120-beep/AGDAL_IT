@@ -262,6 +262,8 @@ export const ABOUT_CONTENT = {
         role: "Cybersécurité & Cloud — co-gérant technique",
         photo: "/assets/team-01.jpg",
         bio: "Membre fondateur — filière Cybersécurité et Technologies Cloud. Diagnostic, durcissement et architecture Cloud.",
+        github: "https://github.com/achmaouiayoub120-beep",
+        // linkedin: à ajouter quand l'URL réelle sera fournie (idem pour les 5 autres membres).
       },
       {
         id: "p2",

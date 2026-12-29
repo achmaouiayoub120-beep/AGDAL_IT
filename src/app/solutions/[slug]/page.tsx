@@ -421,7 +421,7 @@ export default async function SolutionDetailPage({
 
           {/* COLONNE LATÉRALE */}
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="overflow-hidden rounded-[28px] border border-[#F2B544]/35 bg-[linear-gradient(155deg,rgba(14,33,64,0.9),rgba(5,15,34,0.97))] shadow-[0_24px_70px_rgba(0,4,16,0.55)]">
+            <div className="overflow-hidden rounded-[28px] border border-[#F2B544]/35 card-navy-gradient shadow-[0_24px_70px_rgba(0,4,16,0.55)]">
               <div className="photo-frame relative h-52">
                 <Image
                   src={solution.image}
