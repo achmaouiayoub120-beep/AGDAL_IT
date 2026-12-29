@@ -1,4 +1,4 @@
-import { scrypt, timingSafeEqual } from "node:crypto";
+import { createHash, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 
 const scryptAsync = promisify(scrypt) as (
@@ -14,23 +14,42 @@ export interface PortalUser {
   email: string;
   name: string;
   role: PortalRole;
-  passwordHash: string;
+  /** Hash scrypt (comptes PORTAL_USERS_JSON). */
+  passwordHash?: string;
+  /** Mot de passe env serveur (compte admin simple) — jamais exposé/loggé. */
+  envPassword?: string;
 }
 
 /**
- * Comptes définis UNIQUEMENT par l'environnement serveur :
- * PORTAL_USERS_JSON = [{"email":"...","passwordHash":"scrypt$N$r$p$saltB64$hashB64","name":"...","role":"admin|client"}]
- * Aucun mot de passe en clair, aucun compte codé en dur.
+ * Comptes définis UNIQUEMENT par l'environnement serveur, deux voies :
+ * 1. Admin simple : PORTAL_ADMIN_EMAIL + PORTAL_ADMIN_PASSWORD
+ *    (+ PORTAL_ADMIN_NAME optionnel), variables Vercel "sensitive".
+ * 2. Multi-comptes : PORTAL_USERS_JSON =
+ *    [{"email":"...","passwordHash":"scrypt$N$r$p$saltB64$hashB64","name":"...","role":"admin|client"}]
+ * Aucun secret dans le code/repo/chat. L'admin env prime sur un doublon JSON.
  */
+function getEnvAdmin(): PortalUser | null {
+  const email = process.env.PORTAL_ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.PORTAL_ADMIN_PASSWORD;
+  if (!email || !email.includes("@") || !password || password.length < 12) return null;
+  return {
+    email,
+    name: process.env.PORTAL_ADMIN_NAME?.trim() || "Administrateur",
+    role: "admin",
+    envPassword: password,
+  };
+}
+
 export function getPortalUsers(): PortalUser[] | null {
+  const admin = getEnvAdmin();
   const raw = process.env.PORTAL_USERS_JSON;
-  if (!raw) return null;
+  if (!raw) return admin ? [admin] : null;
   try {
     const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed) || parsed.length === 0) return null;
+    if (!Array.isArray(parsed) || parsed.length === 0) return admin ? [admin] : null;
     const users: PortalUser[] = [];
     for (const entry of parsed) {
-      if (typeof entry !== "object" || entry === null) return null;
+      if (typeof entry !== "object" || entry === null) return admin ? [admin] : null;
       const e = entry as Record<string, unknown>;
       if (
         typeof e.email !== "string" ||
@@ -39,7 +58,7 @@ export function getPortalUsers(): PortalUser[] | null {
         typeof e.name !== "string" ||
         (e.role !== "admin" && e.role !== "client")
       ) {
-        return null;
+        return admin ? [admin] : null;
       }
       users.push({
         email: e.email.trim().toLowerCase(),
@@ -48,9 +67,13 @@ export function getPortalUsers(): PortalUser[] | null {
         passwordHash: e.passwordHash,
       });
     }
+    if (admin) {
+      const rest = users.filter((u) => u.email !== admin.email);
+      return [admin, ...rest];
+    }
     return users;
   } catch {
-    return null;
+    return admin ? [admin] : null;
   }
 }
 
@@ -91,6 +114,12 @@ export async function authenticatePortalUser(
   const users = getPortalUsers();
   if (!users) return null;
   const user = users.find((u) => u.email === email.trim().toLowerCase());
+  if (user?.envPassword) {
+    // Timing-safe : SHA-256 des deux côtés, comparaison à temps constant.
+    const given = createHash("sha256").update(password).digest();
+    const expected = createHash("sha256").update(user.envPassword).digest();
+    return timingSafeEqual(given, expected) ? user : null;
+  }
   const ok = await verifyScrypt(password, user?.passwordHash ?? DUMMY_HASH);
   return ok && user ? user : null;
 }

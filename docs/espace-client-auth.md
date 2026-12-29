@@ -11,7 +11,14 @@ Project `agdal-it` → Settings → Environment Variables (Production + Preview)
 | Variable | Valeur |
 | --- | --- |
 | `AUTH_SECRET` | Chaîne aléatoire de 32 caractères minimum (ex. générée par un gestionnaire de mots de passe). Signe les sessions JWT HS256. |
-| `PORTAL_USERS_JSON` | Tableau JSON des comptes, voir ci-dessous. |
+| `PORTAL_ADMIN_EMAIL` | Email du compte admin simple. |
+| `PORTAL_ADMIN_PASSWORD` | Mot de passe admin (12 caractères minimum), variable **sensitive**. Jamais dans le code, le repo ou le chat. |
+| `PORTAL_ADMIN_NAME` | Optionnel : nom affiché de l'admin. |
+
+Ces 3 variables (+ nom optionnel) suffisent pour ouvrir l'accès admin.
+Alternative multi-comptes (clients) : `PORTAL_USERS_JSON`, tableau JSON
+de comptes à hash scrypt, voir ci-dessous. Les deux voies coexistent ;
+l'admin env prime en cas de doublon d'email.
 
 ```json
 [
@@ -25,7 +32,7 @@ Project `agdal-it` → Settings → Environment Variables (Production + Preview)
 - `role: "client"` : ne voit que ses propres données (ownership par email,
   vérifiée côté serveur).
 
-Sans ces deux variables, la page de connexion affiche honnêtement
+Sans `AUTH_SECRET` + au moins un compte (admin env ou JSON), la page de connexion affiche honnêtement
 « en cours de configuration » et aucun accès n'est possible.
 
 ## Générer un hash de mot de passe
@@ -61,5 +68,5 @@ Copier le hash `scrypt$...` dans `PORTAL_USERS_JSON`, puis redéployer.
 - Pas d'inscription publique : les comptes sont créés par l'admin via l'env.
 - Pas de réinitialisation par email (aucun fournisseur transactionnel
   branché pour le portail) : l'admin régénère un hash et met à jour l'env.
-- Changer un mot de passe = nouveau hash dans `PORTAL_USERS_JSON` + redéploiement.
+- Changer le mot de passe admin = nouvelle valeur `PORTAL_ADMIN_PASSWORD` + redéploiement ; compte JSON = nouveau hash + redéploiement.
 - Changer `AUTH_SECRET` invalide toutes les sessions en cours.

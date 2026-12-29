@@ -10,7 +10,7 @@ import {
 
 /**
  * Connexion réelle Espace Client.
- * Comptes définis par PORTAL_USERS_JSON (hash scrypt, env serveur uniquement),
+ * Comptes env serveur uniquement (admin simple PORTAL_ADMIN_* ou PORTAL_USERS_JSON scrypt),
  * session JWT HS256 signée avec AUTH_SECRET, cookie httpOnly/secure/sameSite.
  * Erreurs génériques (aucune énumération de comptes), rate-limit par IP+email.
  * Sans configuration env : message honnête, aucun accès.
