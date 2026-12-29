@@ -1133,3 +1133,17 @@ html[data-theme="light"] .service-hero--agdal-academy .hero-veil {
   .service-hero--agdal-care .hero-media img, .service-hero--agdal-care .hero-video { object-position: 42% 40%; }
   .service-hero--agdal-academy .hero-media img, .service-hero--agdal-academy .hero-video { object-position: 68% 42%; }
 }
+
+/* Contact : hero compact, coordonnées visibles dès le premier écran */
+.contact-page-hero { padding-top: 7.5rem; padding-bottom: 3rem; }
+@media (min-width: 768px) {
+  .contact-page-hero { padding-top: 8.5rem; padding-bottom: 3.5rem; }
+}
+/* Header Ivoire : le dégradé est porté par le header lui-même (pas un descendant) */
+html[data-theme="light"] header.bg-gradient-to-b {
+  background-image: linear-gradient(to bottom, rgba(255,253,247,0.96), rgba(255,253,247,0.82), rgba(255,253,247,0)) !important;
+}
+html[data-theme="light"] header[class*="backdrop-blur"] {
+  background-color: rgba(255,253,247,0.94) !important;
+  box-shadow: 0 10px 36px rgba(74,54,10,0.12) !important;
+}

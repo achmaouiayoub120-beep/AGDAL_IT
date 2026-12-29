@@ -6,6 +6,7 @@ import {
   Clock,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Send,
   ShieldCheck,
@@ -44,12 +45,44 @@ export default async function ContactPage({
         title="Parlons de votre projet, sans jargon."
         description={hero.subtitle}
         meta="Réponse sous 48 h ouvrées · À distance ou sur site · El Jadida et Casablanca"
+        className="contact-page-hero"
+        aside={
+          <aside aria-label="Coordonnées directes" className="card-bento relative p-6 md:p-7">
+            <p className="mono-label text-[10px] text-[#F2B544]">Contact direct</p>
+            <h2 className="mt-2 text-xl font-semibold text-white">Nous joindre maintenant</h2>
+            <div className="mt-5 space-y-2.5">
+              <a href="https://wa.me/212629149533" target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-3 rounded-xl border border-[#F2B544]/40 px-4 py-2.5 font-semibold text-white transition-colors hover:border-[#F2B544] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879]">
+                <MessageCircle className="h-5 w-5 shrink-0 text-[#F2B544]" aria-hidden="true" />
+                WhatsApp · {contact.phone}
+              </a>
+              <a href={`tel:${contact.phone.replace(/\s+/g, "")}`} className="flex min-h-11 items-center gap-3 rounded-xl border border-white/15 px-4 py-2.5 font-medium text-white transition-colors hover:border-[#F2B544]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879]">
+                <Phone className="h-5 w-5 shrink-0 text-[#F2B544]" aria-hidden="true" />
+                {contact.phone}
+              </a>
+              <a href={`mailto:${contact.email}`} className="flex min-h-11 items-center gap-3 break-all rounded-xl border border-white/15 px-4 py-2.5 font-medium text-white transition-colors hover:border-[#F2B544]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879]">
+                <Mail className="h-5 w-5 shrink-0 text-[#F2B544]" aria-hidden="true" />
+                {contact.email}
+              </a>
+            </div>
+            <dl className="mt-5 space-y-3 border-t border-white/10 pt-5 text-[13.5px] leading-relaxed text-[#D7E0F1]">
+              <div className="flex gap-3">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B544]" aria-hidden="true" />
+                <div><dt className="font-semibold text-white">Horaires</dt><dd>{contact.hours} · réponse sous 48 h ouvrées</dd></div>
+              </div>
+              <div className="flex gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B544]" aria-hidden="true" />
+                <div><dt className="font-semibold text-white">Implantation envisagée</dt><dd>El Jadida, siège envisagé · Casablanca, première agence prévue</dd></div>
+              </div>
+            </dl>
+            <p className="mt-5 text-xs leading-relaxed text-[#B9C5E3]">Projet en pré-création — validation académique.</p>
+          </aside>
+        }
       >
         <GoldButton href="#formulaire">Remplir le formulaire</GoldButton>
         <OutlineGoldButton href="/demo">Estimer ma résilience</OutlineGoldButton>
       </PageHero>
 
-      <section className="relative bg-[#020817] py-16 md:py-24">
+      <section className="relative bg-[#020817] py-10 md:py-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_500px_at_5%_0%,rgba(47,128,255,0.08),transparent_60%)]"
