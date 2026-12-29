@@ -1569,3 +1569,91 @@ html[data-theme="light"] .text-amber-300, html[data-theme="light"] .text-amber-2
 html[data-theme="light"] .text-emerald-300, html[data-theme="light"] .text-green-300 { color: #047857 !important; }
 html[data-theme="light"] .text-red-300, html[data-theme="light"] .text-rose-300 { color: #B91C1C !important; }
 html[data-theme="light"] .text-sky-300, html[data-theme="light"] .text-blue-300 { color: #075985 !important; }
+
+/* ===== Contact + À propos : vidéo visible, cartes verre transparent =====
+   Demande Ayoub : la vidéo background doit se voir au premier regard.
+   Voile réduit à une zone minimale derrière le texte (gauche + bas),
+   cartes en verre semi-transparent flouté, bordure or fine. Portée
+   strictement limitée à ces deux en-têtes : le fix Ivoire global et
+   les autres pages ne sont pas touchés. */
+.contact-hero .hero-veil,
+.about-hero .hero-veil {
+  background:
+    linear-gradient(180deg, rgba(2,8,23,.28) 0%, transparent 22%, transparent 72%, rgba(2,8,23,.55) 100%),
+    linear-gradient(90deg, rgba(2,8,23,.78) 0%, rgba(2,8,23,.52) 34%, rgba(2,8,23,.14) 58%, transparent 74%);
+}
+html[data-theme="light"] .contact-hero .hero-veil,
+html[data-theme="light"] .about-hero .hero-veil {
+  background:
+    linear-gradient(180deg, rgba(250,246,236,.34) 0%, transparent 22%, transparent 74%, rgba(250,246,236,.58) 100%),
+    linear-gradient(90deg, rgba(250,246,236,.84) 0%, rgba(250,246,236,.6) 34%, rgba(250,246,236,.16) 58%, transparent 74%);
+}
+/* Lisibilité du texte sur vidéo claire : ombre portée, pas de voile plein. */
+.contact-hero .hero-content,
+.about-hero .hero-content {
+  text-shadow: 0 2px 18px rgba(2,8,23,.55), 0 1px 4px rgba(2,8,23,.45);
+}
+html[data-theme="light"] .contact-hero .hero-content,
+html[data-theme="light"] .about-hero .hero-content {
+  text-shadow: 0 1px 14px rgba(255,253,247,.85), 0 1px 3px rgba(255,253,247,.9);
+}
+/* Cartes verre : fond léger, flou, liseré or — la vidéo traverse. */
+.contact-hero .contact-direct-card,
+.about-hero .contact-direct-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(242,181,68,.14), transparent 50%),
+    linear-gradient(155deg, rgba(8,22,46,.34), rgba(3,10,24,.44));
+  border: 1px solid rgba(242,181,68,.5);
+  box-shadow: 0 24px 60px rgba(0,4,16,.35), inset 0 1px 0 rgba(255,255,255,.14);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  text-shadow: 0 1px 10px rgba(2,8,23,.6);
+}
+html[data-theme="light"] .contact-hero .contact-direct-card,
+html[data-theme="light"] .about-hero .contact-direct-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(242,181,68,.18), transparent 50%),
+    linear-gradient(155deg, rgba(255,255,255,.38), rgba(251,246,233,.46));
+  border: 1px solid rgba(138,90,0,.55);
+  box-shadow: 0 24px 60px rgba(74,54,10,.18), inset 0 1px 0 rgba(255,255,255,.65);
+  text-shadow: 0 1px 10px rgba(255,253,247,.9);
+}
+/* Éléments internes des cartes verre : transparents eux aussi. */
+.about-hero .contact-direct-card .team-initials {
+  background: rgba(8,22,46,.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+html[data-theme="light"] .about-hero .contact-direct-card .team-initials {
+  background: rgba(255,255,255,.35);
+}
+.about-hero .contact-direct-card .social-btn {
+  background: linear-gradient(155deg, rgba(10,26,52,.38), rgba(4,12,28,.48));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+html[data-theme="light"] .about-hero .contact-direct-card .social-btn {
+  background: linear-gradient(155deg, rgba(255,255,255,.45), rgba(251,243,222,.5));
+  box-shadow: 0 4px 14px rgba(74,54,10,.1);
+}
+@media (max-width: 767px) {
+  /* Bandeau vidéo supérieur : quasi aucun voile en haut (vidéo pleine),
+     fondu seulement là où le titre se pose. */
+  .contact-hero .hero-veil,
+  .about-hero .hero-veil {
+    background: linear-gradient(180deg,
+      rgba(2,8,23,.16) 0%, transparent 34%,
+      rgba(2,8,23,.42) 68%, rgba(2,8,23,.92) 90%, #020817 100%);
+  }
+  html[data-theme="light"] .contact-hero .hero-veil,
+  html[data-theme="light"] .about-hero .hero-veil {
+    background: linear-gradient(180deg,
+      rgba(250,246,236,.18) 0%, transparent 34%,
+      rgba(250,246,236,.5) 68%, rgba(250,246,236,.96) 90%, #FAF6EC 100%);
+  }
+  .contact-hero .contact-direct-card,
+  .about-hero .contact-direct-card {
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  }
+}
