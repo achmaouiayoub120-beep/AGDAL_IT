@@ -1,12 +1,16 @@
 import { NextResponse } from "next/server";
 
-/** Portail verrouillé : aucun compte n'existe, aucune réinitialisation. */
+/**
+ * Pas de réinitialisation par email à ce stade (aucun fournisseur email
+ * transactionnel branché pour le portail). Réponse honnête, sans révéler
+ * si un compte existe : l'administrateur régénère le hash du compte.
+ */
 export async function POST() {
   return NextResponse.json(
     {
       error:
-        "Espace client en préparation : aucun compte n'existe encore. Contactez-nous au +212 6 29 14 95 33 ou à contact@agdal-it.ma.",
-      code: "portal_locked",
+        "La réinitialisation automatique n'est pas encore disponible. Contactez-nous au +212 6 29 14 95 33 ou à contact@agdal-it.ma pour régénérer votre accès.",
+      code: "reset_unavailable",
     },
     { status: 503 }
   );

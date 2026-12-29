@@ -37,7 +37,7 @@ export default async function ServicesPage() {
         <div>
           <h1 className="text-2xl font-bold text-white">Mes Services</h1>
           <p className="text-xs text-[#B9C5E3]">
-            Vue consolidée de vos abonnements, intégrations et dates d&apos;échéance (données de démonstration).
+            Vue consolidée de vos abonnements, intégrations et dates d&apos;échéance.
           </p>
         </div>
         <Link

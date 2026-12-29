@@ -14,7 +14,7 @@ export default async function ClientDashboardPage() {
     redirect("/espace-client/login");
   }
 
-  const snapshot = portalRepository.getDashboardSnapshot();
+  const snapshot = portalRepository.getDashboardSnapshot(session);
 
   return (
     <DashboardClient
@@ -28,7 +28,7 @@ export default async function ClientDashboardPage() {
       invoices={snapshot.invoices}
       notifications={snapshot.notifications}
       analytics={snapshot.analytics}
-      announcement={snapshot.announcements[0]}
+      announcement={snapshot.announcements[0] ?? null}
     />
   );
 }

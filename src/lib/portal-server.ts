@@ -7,7 +7,7 @@ export async function requirePortalContext() {
   if (!session) {
     redirect("/espace-client/login");
   }
-  const snapshot = portalRepository.getDashboardSnapshot();
+  const snapshot = portalRepository.getDashboardSnapshot(session);
   return {
     session,
     snapshot,

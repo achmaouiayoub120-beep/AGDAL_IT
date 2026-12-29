@@ -45,7 +45,7 @@ interface DashboardProps {
     excerpt: string;
     image: string;
     href: string;
-  };
+  } | null;
 }
 
 const ticketIcons = {
@@ -116,12 +116,12 @@ export function DashboardClient({
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-3 max-w-xl">
-            <h1 className="text-2xl md:text-[34px] font-bold text-white leading-tight">
+            <h1 className="text-2xl md:text-[34px] font-bold leading-tight" style={{ color: "#FFFFFF" }}>
               Bienvenue sur votre
               <br />
               <span className="gold-text">Espace Client</span> AGDAL IT
             </h1>
-            <p className="text-xs md:text-sm text-[#D7E0F1]/90">
+            <p className="text-xs md:text-sm" style={{ color: "rgba(215,224,241,.92)" }}>
               Gérez vos services, suivez vos demandes et restez connecté avec notre équipe.
             </p>
             <div>
@@ -131,7 +131,7 @@ export function DashboardClient({
             </div>
           </div>
 
-          <p className="font-script text-2xl md:text-[28px] text-white text-right leading-tight">
+          <p className="font-script text-2xl md:text-[28px] text-right leading-tight" style={{ color: "#FFFFFF" }}>
             Votre partenaire pour une entreprise{" "}
             <span className="text-[#FFD879]">plus sécurisée.</span>
           </p>
@@ -150,7 +150,7 @@ export function DashboardClient({
               <div className="text-xs text-[#B9C5E3]">Services actifs</div>
             </div>
           </div>
-          <span className="tabular-nums text-xs font-semibold text-[#25B26B]">↑ +1</span>
+          <span className="text-xs text-[#B9C5E3]">Pré-création</span>
         </div>
 
         <div className="glass-card glass-card-interactive p-4 flex items-center justify-between">
@@ -186,7 +186,7 @@ export function DashboardClient({
         </div>
 
         <div
-          title="Indice de résilience sur 100 (donnée de démonstration)."
+          title="Aucun BabScan réalisé pour ce compte pour le moment."
           className="glass-card glass-card-interactive p-4 flex items-center justify-between"
         >
           <div className="flex items-center gap-3.5">
@@ -194,8 +194,8 @@ export function DashboardClient({
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <div className="tabular-nums text-2xl font-bold text-white">72<span className="text-sm font-semibold text-[#B9C5E3]">/100</span></div>
-              <div className="text-xs text-[#B9C5E3]">Indice de résilience</div>
+              <div className="tabular-nums text-2xl font-bold text-white">—<span className="text-sm font-semibold text-[#B9C5E3]">/100</span></div>
+              <div className="text-xs text-[#B9C5E3]">Indice de résilience (BabScan à réaliser)</div>
             </div>
           </div>
           <CheckCircle2 className="w-5 h-5 text-[#F2B544]" />
@@ -397,6 +397,7 @@ export function DashboardClient({
             </Link>
           </div>
 
+          {announcement ? (
           <Link
             href={announcement.href}
             className="flex items-center gap-3.5 p-2 rounded-xl hover:bg-white/5 transition-colors group"
@@ -419,6 +420,13 @@ export function DashboardClient({
               </p>
             </div>
           </Link>
+          ) : (
+            <p className="text-xs leading-relaxed text-[#B9C5E3]">
+              Aucune annonce pour le moment. AGDAL IT est en pré-création :
+              vos services, rapports et factures apparaîtront ici dès
+              l&apos;ouverture de votre contrat.
+            </p>
+          )}
         </div>
       </section>
 

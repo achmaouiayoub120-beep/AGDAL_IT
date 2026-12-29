@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Connexion — Espace client (démo)",
+  title: "Connexion — Espace client",
   description:
-    "Accès à l'environnement de démonstration de l'espace client AGDAL IT. Données fictives, aucune donnée cliente réelle.",
+    "Connexion sécurisée à l'espace client AGDAL IT, sur invitation.",
   alternates: { canonical: "/espace-client/login" },
   robots: { index: false, follow: false },
 };

@@ -21,7 +21,7 @@ export default async function ContratsPage() {
       <div>
         <h1 className="text-2xl font-bold text-white">Mes Contrats</h1>
         <p className="text-xs text-[#B9C5E3]">
-          Suivi de vos engagements contractuels, périmètres et dates de validité (démonstration).
+          Suivi de vos engagements contractuels, périmètres et dates de validité.
         </p>
       </div>
 

@@ -18,7 +18,7 @@ export async function PATCH(request: Request) {
         { status: 400 }
       );
     }
-    const updated = portalRepository.updateProfile(parsed.data);
+    const updated = portalRepository.updateProfile(session, parsed.data);
     return NextResponse.json({ ok: true, user: updated });
   } catch {
     return NextResponse.json(

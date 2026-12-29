@@ -225,8 +225,8 @@ export function PortalShell({
             </Link>
 
             <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#168BFF]/15 border border-[#168BFF]/40 text-[10.5px] text-[#5BB8FF] whitespace-nowrap">
-              <span className="hidden md:inline">Environnement de démonstration — données fictives</span>
-              <span className="md:hidden">Démo — données fictives</span>
+              <span className="hidden md:inline">Pré-création — aucun contrat actif pour le moment</span>
+              <span className="md:hidden">Pré-création</span>
             </span>
 
             {/* Notifications */}
@@ -283,13 +283,19 @@ export function PortalShell({
                 }}
                 className="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full hover:bg-white/5 transition-colors cursor-pointer"
               >
-                <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#F2B544]">
-                  <Image
-                    src={userAvatar}
-                    alt={userName}
-                    fill
-                    className="object-cover"
-                  />
+                <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#F2B544] grid place-items-center bg-[#0A1930] text-xs font-bold text-[#FFD879]">
+                  {userAvatar ? (
+                    <Image
+                      src={userAvatar}
+                      alt={userName}
+                      fill
+                      className="object-cover"
+                    />
+                  ) : (
+                    <span aria-hidden="true">
+                      {userName.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+                    </span>
+                  )}
                 </div>
                 <div className="hidden sm:block text-left leading-tight">
                   <div className="text-xs font-semibold text-white">{userName}</div>

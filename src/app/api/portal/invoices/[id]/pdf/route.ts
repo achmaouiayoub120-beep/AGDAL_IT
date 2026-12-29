@@ -17,7 +17,7 @@ export async function GET(
   }
 
   const { id } = await params;
-  const invoice = portalRepository.getInvoice(id);
+  const invoice = portalRepository.getInvoice(session, id);
   if (!invoice) {
     return NextResponse.json({ error: "Facture introuvable" }, { status: 404 });
   }

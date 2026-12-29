@@ -8,7 +8,7 @@ export async function GET() {
   if (!session) {
     return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
   }
-  const snapshot = portalRepository.getDashboardSnapshot();
+  const snapshot = portalRepository.getDashboardSnapshot(session);
   return NextResponse.json({ tickets: snapshot.tickets });
 }
 
@@ -30,6 +30,7 @@ export async function POST(request: Request) {
         );
       }
       const updated = portalRepository.replyToTicket(
+        session,
         parsedReply.data.ticketId,
         parsedReply.data.message
       );
@@ -53,7 +54,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const ticket = portalRepository.createTicket(parsed.data);
+    const ticket = portalRepository.createTicket(session, parsed.data);
     return NextResponse.json({ ok: true, ticket }, { status: 201 });
   } catch {
     return NextResponse.json(

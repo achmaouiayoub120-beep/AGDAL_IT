@@ -35,10 +35,13 @@ export function AnalyticsChart({ data }: { data: AnalyticsPoint[] }) {
         </select>
       </div>
 
+      {visibleData.length === 0 ? (
+        <p className="flex h-[120px] items-center text-xs leading-relaxed text-[#B9C5E3]">
+          Aucune donnée pour le moment : l&apos;évolution de votre indice de
+          résilience apparaîtra ici après votre premier BabScan.
+        </p>
+      ) : (
       <div className="relative h-[120px] w-full">
-        <div className="tabular-nums absolute right-2 top-0.5 z-10 px-2.5 py-1 rounded-xl bg-[#071528]/95 border border-[#F2B544]/75 text-xs font-bold text-[#FFD879] shadow-[0_0_16px_rgba(242,181,68,0.28)]">
-          +32% ↗
-        </div>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={visibleData} margin={{ top: 18, right: 10, left: 10, bottom: 0 }}>
             <defs>
@@ -65,7 +68,7 @@ export function AnalyticsChart({ data }: { data: AnalyticsPoint[] }) {
                 fontSize: "11px",
                 color: "#fff",
               }}
-              formatter={(value: number) => [`Indice ${value}`, "Résilience (Démo)"]}
+              formatter={(value: number) => [`Indice ${value}`, "Résilience"]}
             />
             <Area
               type="monotone"
@@ -79,6 +82,7 @@ export function AnalyticsChart({ data }: { data: AnalyticsPoint[] }) {
           </AreaChart>
         </ResponsiveContainer>
       </div>
+      )}
     </div>
   );
 }

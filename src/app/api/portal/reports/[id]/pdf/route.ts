@@ -17,7 +17,7 @@ export async function GET(
   }
 
   const { id } = await params;
-  const report = portalRepository.getReport(id);
+  const report = portalRepository.getReport(session, id);
   if (!report) {
     return NextResponse.json({ error: "Rapport introuvable" }, { status: 404 });
   }
