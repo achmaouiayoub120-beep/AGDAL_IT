@@ -10,58 +10,104 @@ export interface CareTier {
   summary: string;
   features: string[];
   highlight?: boolean;
+  badge?: string;
+  formula: string;
+}
+
+/** Prix Care DH HT/mois selon la grille V21. Essentiel plafonné à 50 postes. */
+export function carePrice(tierName: string, posts: number): number | null {
+  const p = Math.max(1, Math.round(posts));
+  const seg = (from: number, to: number, rate: number) =>
+    Math.max(0, Math.min(p, to) - from) * rate;
+  if (tierName === "Essentiel") {
+    if (p > 50) return null;
+    return 1200 + seg(5, 20, 110) + seg(20, 50, 105);
+  }
+  if (tierName === "Pro") {
+    return 1800 + seg(5, 20, 140) + seg(20, 50, 125) + Math.max(0, p - 50) * 115;
+  }
+  if (tierName === "Premium") {
+    return 2900 + seg(5, 20, 220) + seg(20, 50, 190) + Math.max(0, p - 50) * 170;
+  }
+  return null;
 }
 
 export const CARE_TIERS: CareTier[] = [
   {
     name: "Essentiel",
     price: "1 200",
-    period: "DH HT / mois",
-    posts: "Jusqu'à 10 postes",
-    maxPosts: 10,
-    sla: "SLA 4 h ouvrées",
+    period: "DH HT / mois jusqu'à 5 postes",
+    posts: "1 à 50 postes maximum",
+    maxPosts: 50,
+    sla: "Prise en charge visée : 8 h ouvrées",
     summary: "Le socle de sérénité pour une petite structure.",
+    formula: "1 200 DH jusqu'à 5 postes, +110 DH/poste de 6 à 20, +105 DH/poste de 21 à 50 (50 postes maximum).",
     features: [
-      "Supervision de base des postes et de la sauvegarde",
-      "Mises à jour de sécurité accompagnées",
-      "Vérification des sauvegardes",
-      "Assistance à distance sur heures ouvrées",
-      "Rapport mensuel lisible par le dirigeant",
+      "Tickets : 0,4 par poste et par mois, minimum 3",
+      "Prise en charge visée : 8 h ouvrées (lundi au vendredi, 9 h – 18 h)",
+      "1 visite par trimestre",
+      "Supervision des postes",
+      "Serveurs inclus : 0",
+      "Contrôle des sauvegardes : 1 fois par mois",
+      "Test de restauration : 1 fois par an",
+      "Sensibilisation : bulletin mensuel",
+      "Rapport mensuel et alerte quotidienne en cas d'échec de sauvegarde",
     ],
   },
   {
     name: "Pro",
-    price: "2 500",
-    period: "DH HT / mois",
-    posts: "Jusqu'à 30 postes",
-    maxPosts: 30,
-    sla: "SLA 4 h ouvrées",
-    summary: "Le suivi proactif pour une PME équipée.",
+    price: "1 800",
+    period: "DH HT / mois jusqu'à 5 postes",
+    posts: "Dès 1 poste · plus de 50 postes à partir de 2029",
+    maxPosts: 50,
+    sla: "Prise en charge visée : 4 h ouvrées",
+    summary: "Le suivi renforcé pour une PME équipée.",
+    formula: "1 800 DH jusqu'à 5 postes, +140 DH/poste de 6 à 20, +125 DH/poste de 21 à 50, +115 DH/poste au-delà de 50 (à partir de 2029).",
     features: [
-      "Tout Essentiel",
-      "Supervision proactive des postes, serveurs et réseau",
-      "Gestion des comptes et des droits",
-      "Procédure de réponse à incident",
-      "Revue mensuelle et plan d'actions priorisé",
+      "Tickets : 0,6 par poste et par mois, minimum 4",
+      "Prise en charge visée : 4 h ouvrées (lundi au vendredi, 9 h – 18 h)",
+      "1 visite par mois",
+      "Supervision des postes et du réseau",
+      "Serveurs inclus : 1",
+      "Contrôle des sauvegardes : 1 fois par semaine",
+      "Test de restauration : 1 fois par trimestre",
+      "Sensibilisation : 1 atelier en ligne par an (AGDAL Academy inclus)",
+      "Rapport mensuel et alerte quotidienne en cas d'échec de sauvegarde",
     ],
     highlight: true,
   },
   {
     name: "Premium",
-    price: "5 000",
-    period: "DH HT / mois",
-    posts: "Jusqu'à 100 postes",
-    maxPosts: 100,
-    sla: "SLA 1 h ouvrée",
-    summary: "Le contrat de continuité pour les organisations critiques.",
+    price: "2 900",
+    period: "DH HT / mois jusqu'à 5 postes",
+    posts: "Dès 1 poste · plus de 50 postes à partir de 2029",
+    maxPosts: 50,
+    sla: "Prise en charge visée : 2 h ouvrées",
+    summary: "Le niveau le plus complet, sous conditions.",
+    formula: "2 900 DH jusqu'à 5 postes, +220 DH/poste de 6 à 20, +190 DH/poste de 21 à 50, +170 DH/poste au-delà de 50.",
+    badge: "Disponible à partir de 2029 sous conditions",
     features: [
-      "Tout Pro",
-      "Supervision avancée et alertes priorisées",
-      "Plan de continuité et tests de restauration",
-      "Interlocuteur dédié",
-      "Revue trimestrielle avec la direction",
+      "Tickets : 1 par poste et par mois, minimum 8",
+      "Prise en charge visée : 2 h ouvrées (lundi au vendredi, 9 h – 18 h)",
+      "2 visites par mois",
+      "Supervision des postes, du réseau et des serveurs",
+      "Serveurs inclus : 2",
+      "Contrôle des sauvegardes : 1 fois par jour ouvré",
+      "Test de restauration : 1 fois par mois",
+      "Sensibilisation : 1 atelier sur site par an (AGDAL Academy inclus)",
+      "Rapport mensuel et alerte quotidienne en cas d'échec de sauvegarde",
     ],
   },
+];
+
+export const CARE_TERMS = [
+  "Support du lundi au vendredi, de 9 h à 18 h. Pas de support 24/24.",
+  "Les délais de prise en charge sont des délais visés, pas des délais contractuels : ils seront mesurés pendant les 3 premiers mois, puis écrits dans les contrats.",
+  "Mise en service : 100 DH HT par poste, minimum 500 DH HT.",
+  "Intervention hors tickets inclus : 300 DH HT par heure. Déplacement : 150 DH HT.",
+  "Serveur supplémentaire : 500 DH HT par mois.",
+  "Engagement de 12 mois, préavis de 2 mois.",
+  "Premium et les parcs de plus de 50 postes ne sont pas proposés avant 2029.",
 ];
 
 export const INFRA_PACKS = [
@@ -75,7 +121,7 @@ export const INFRA_PACKS = [
   {
     name: "Borj",
     tagline: "Socle réseau et serveur",
-    fit: "6 à 20 postes",
+    fit: "6 à 19 postes",
     description:
       "Commutation, Wi-Fi professionnel, pare-feu, serveur de fichiers et sauvegarde. Matériel fourni et installé.",
   },
@@ -86,17 +132,10 @@ export const INFRA_PACKS = [
     description:
       "Serveurs, virtualisation, stockage, réseau et continuité. Architecture conçue après diagnostic et recette signée.",
   },
-  {
-    name: "AGDAL Lab",
-    tagline: "Plateforme de test et de démonstration",
-    fit: "Option",
-    description:
-      "Environnement hébergé par AGDAL IT pour expérimenter une solution avant déploiement. Périmètre défini avec l'équipe.",
-  },
 ];
 
 export const ACADEMY_OFFER = {
-  launch: "Lancement prévu à l'horizon N+2 (objectif)",
+  launch: "Ateliers inclus dans AGDAL Care Pro et Premium",
   formats: [
     {
       name: "Sensibilisation phishing",
@@ -123,7 +162,7 @@ export const ACADEMY_OFFER = {
       description: "Construire les réflexes de premier niveau et le lien avec AGDAL Care.",
     },
   ],
-  note: "Tarification sur devis selon le format, le nombre de participants et le lieu. AGDAL Academy ne délivre pas de certification.",
+  note: "Les ateliers sont inclus dans AGDAL Care Pro (1 atelier en ligne par an) et Premium (1 atelier sur site par an). Une offre Academy payante séparée est envisagée en 2031, prix non fixé. AGDAL Academy ne délivre pas de certification.",
 };
 
 export const METHOD_STEPS = [
@@ -140,7 +179,7 @@ export const METHOD_STEPS = [
     title: "Diagnostiquer",
     duration: "60 min · BabScan non intrusif",
     description:
-      "Nous observons sans bloquer ni modifier votre système : sauvegardes, comptes, mises à jour, réseau, pratiques de l'équipe.",
+      "Nous observons sans bloquer ni modifier votre système : sauvegardes, comptes, postes, réseau, messagerie et données.",
     deliverable: "Indice de résilience /100",
   },
   {
@@ -148,15 +187,15 @@ export const METHOD_STEPS = [
     title: "Prioriser",
     duration: "Sous 48 h ouvrées",
     description:
-      "Vous recevez un rapport lisible par un dirigeant : ce qui est urgent, ce qui peut attendre, et une estimation d'ordre de grandeur des coûts.",
-    deliverable: "Rapport et 3 actions à 30 / 90 jours",
+      "Vous recevez une synthèse de 2 pages, lisible par un dirigeant : ce qui est urgent, ce qui peut attendre, et une estimation d'ordre de grandeur des coûts.",
+    deliverable: "Synthèse de 2 pages et 3 actions à 30 / 90 jours",
   },
   {
     number: "04",
     title: "Protéger & intégrer",
     duration: "BabInfra · commande ferme",
     description:
-      "Devis ferme, acompte de 50 % à la commande, solde à la recette signée. Matériel fourni, installé et documenté.",
+      "Projets de 6 000 à 40 000 DH HT sur devis, acompte de 50 % à la commande, solde à la recette signée. Matériel fourni, installé et documenté.",
     deliverable: "Recette signée et dossier d'exploitation",
   },
   {
@@ -164,15 +203,15 @@ export const METHOD_STEPS = [
     title: "Transmettre & suivre",
     duration: "AGDAL Academy + AGDAL Care",
     description:
-      "Les équipes sont formées aux bons réflexes, puis le suivi contractuel prend le relais avec des délais écrits.",
+      "Les équipes sont formées aux bons réflexes, puis le suivi AGDAL Care prend le relais, du lundi au vendredi de 9 h à 18 h.",
     deliverable: "Rapport mensuel et revue de contrat",
   },
 ];
 
 export const TRUST_ITEMS = [
   {
-    label: "Diagnostic BabScan non intrusif et documenté",
-    detail: "Aucune modification de votre système sans autorisation écrite.",
+    label: "Méthode BabScan documentée",
+    detail: "Diagnostic non intrusif documenté ; premiers diagnostics en 2028. Aucune modification de votre système sans autorisation écrite.",
     status: "En place" as const,
   },
   {
@@ -186,18 +225,18 @@ export const TRUST_ITEMS = [
     status: "En place" as const,
   },
   {
+    label: "HTTPS et en-têtes de sécurité sur le site en ligne",
+    detail: "Vérifiés sur le site en ligne : HTTPS, HSTS, CSP, anti-sniffing (X-Content-Type-Options), X-Frame-Options, Referrer-Policy et Permissions-Policy sont actifs.",
+    status: "En place" as const,
+  },
+  {
     label: "Politique de confidentialité alignée loi 09-08",
     detail: "Registre des traitements, finalités et durées de conservation à finaliser.",
     status: "En cours" as const,
   },
   {
     label: "Chiffrement des sauvegardes clients",
-    detail: "Standard retenu : chiffrement au repos et clés séparées.",
-    status: "En cours" as const,
-  },
-  {
-    label: "HTTPS obligatoire et en-têtes de sécurité en production",
-    detail: "CSP, HSTS, anti-sniffing et politique de référent seront activés au déploiement.",
+    detail: "Standard retenu : chiffrement au repos et clés séparées, à mettre en place avec les premiers clients.",
     status: "Planifié" as const,
   },
   {
@@ -220,64 +259,65 @@ export const TRUST_ITEMS = [
 export const TRUST_NON_CLAIMS = [
   "Aucune certification ISO 27001, SOC 2 ou qualifiée n'est revendiquée à ce jour.",
   "Aucun partenariat officiel avec un éditeur ou un fournisseur n'est revendiqué.",
-  "Aucun support 24/7 : les délais sont contractuels et s'appliquent sur les heures ouvrées indiquées.",
+  "Aucun support 24/24 : le support est prévu du lundi au vendredi, de 9 h à 18 h, avec des délais de prise en charge visés, mesurés pendant 3 mois puis écrits dans les contrats.",
   "Aucune promesse de « sécurité à 100 % » ni de « zéro incident ».",
   "Aucune donnée issue d'une fuite publique n'est utilisée, revendue ou publiée.",
+  "Projet en pré-création, validation académique : aucun client n'est revendiqué et aucune vente n'est prévue en 2027.",
 ];
 
 export const ROADMAP = [
   {
-    period: "2026",
+    period: "2027",
     label: "Préparation",
-    title: "Structurer l'offre et la méthode",
+    title: "Préparer, sans vendre",
     description:
-      "Six associés, une offre lisible, un diagnostic non intrusif, un portail de démonstration et une méthode documentée.",
-    metrics: ["6 associés", "5 offres", "Méthode BabScan formalisée"],
+      "Année de préparation, sans vente : diplômes, stages, 20 à 25 entretiens prévus avec des entreprises, recherche d'un investisseur associé, devis, statuts, puis décision en décembre 2027.",
+    metrics: ["Diplômes et stages", "20 à 25 entretiens prévus", "Décision en décembre 2027"],
     status: "En cours",
   },
   {
-    period: "2027 · N",
-    label: "Lancement",
-    title: "Premiers contrats de proximité",
+    period: "2028",
+    label: "Création et lancement",
+    title: "Premiers clients",
     description:
-      "Acquisition par le Scan gratuit, conversion vers AGDAL Care et BabInfra. Objectif de chiffre d'affaires : 696 kDH.",
-    metrics: ["CA objectif : 696 kDH", "Zone El Jadida – Casablanca", "Récurrence Care"],
+      "Création de l'entreprise et lancement, si la décision de décembre 2027 est positive. Objectifs : 45 BabScan, 10 projets BabInfra, 5 abonnés AGDAL Care et 238 000 DH de chiffre d'affaires.",
+    metrics: ["45 BabScan (objectif)", "10 projets (objectif)", "5 abonnés Care (objectif)", "CA objectif : 238 000 DH"],
     status: "Objectif",
   },
   {
-    period: "N+1",
-    label: "Industrialiser",
-    title: "Fiabiliser la récurrence",
+    period: "2029",
+    label: "Développement",
+    title: "Consolider la récurrence",
     description:
-      "Standardisation des packs BabInfra, montée en charge du support contractuel et consolidation du portefeuille Care.",
-    metrics: ["Offres packagées", "Support à délais écrits", "Rapports mensuels"],
+      "Objectifs : 18 projets, 13 abonnés AGDAL Care et 568 000 DH de chiffre d'affaires. La formule Premium et les parcs de plus de 50 postes deviennent possibles, sous conditions.",
+    metrics: ["18 projets (objectif)", "13 abonnés Care (objectif)", "CA objectif : 568 000 DH"],
     status: "Objectif",
   },
   {
-    period: "N+2 · 2029",
-    label: "Transmettre",
-    title: "Lancement d'AGDAL Academy",
+    period: "2030",
+    label: "Développement",
+    title: "Atteindre 25 abonnés",
     description:
-      "Formation et sensibilisation des équipes clientes : phishing, hygiène numérique, atelier de crise et référent interne.",
-    metrics: ["AGDAL Academy", "4 formats", "Sans certification"],
+      "Objectifs : 28 projets, 25 abonnés AGDAL Care et 1 014 000 DH de chiffre d'affaires.",
+    metrics: ["28 projets (objectif)", "25 abonnés Care (objectif)", "CA objectif : 1 014 000 DH"],
     status: "Objectif",
   },
   {
-    period: "N+3",
-    label: "Étendre",
-    title: "Couverture nationale à distance",
+    period: "2031",
+    label: "Horizon",
+    title: "Étudier la suite",
     description:
-      "Déploiement à distance au-delà de la zone historique, avec un socle de procédures et de supervision homogène.",
-    metrics: ["Couverture Maroc", "Processus homogènes", "Partenaires locaux"],
+      "Environ 35 abonnés visés. Étude d'une première embauche et d'une offre AGDAL Academy payante séparée, prix non fixé.",
+    metrics: ["Environ 35 abonnés (objectif)", "Étude d'embauche", "Academy payante envisagée"],
     status: "Objectif",
   },
   {
-    period: "N+4 · 2031",
-    label: "Consolider",
-    title: "160+ projets par an",
+    period: "2032–2033",
+    label: "Horizon",
+    title: "Étudier une agence à Casablanca",
     description:
-      "Objectif de 160+ projets par an et de 7 380 kDH de chiffre d'affaires, portés par la récurrence Care et les grands comptes.",
-    metrics: ["160+ projets/an (objectif)", "CA objectif : 7 380 kDH", "AGDAL Care + Academy"],
+      "Environ 45 abonnés visés. Une agence à Casablanca serait étudiée après 2030, selon les résultats réels.",
+    metrics: ["Environ 45 abonnés (objectif)", "Agence Casablanca étudiée après 2030"],
     status: "Objectif",
   },
 ];
@@ -295,21 +335,21 @@ export const MARKET_FACTS: Array<{
     sourceId: "S1",
   },
   {
-    value: "144 M$",
+    value: "144,6 M$",
     label: "Marché cyber marocain 2025",
-    note: "Ordre de grandeur, estimation sectorielle.",
+    note: "Estimation Mordor Intelligence ; 238,1 M$ visés en 2031 selon la même source.",
     sourceId: "S2",
   },
   {
-    value: "2",
-    label: "Zones de lancement",
-    note: "El Jadida, puis Casablanca et Maroc à distance.",
-    sourceId: "S13",
+    value: "3 393",
+    label: "Avis d'information informatique au Maroc",
+    note: "Avis publiés sur 12 mois, relevés sur BidTender au 1er janvier 2027.",
+    sourceId: "S17",
   },
   {
-    value: "160+",
-    label: "Projets par an — objectif 2031",
-    note: "Objectif prévisionnel du Business Plan (N+4), non un réalisé.",
+    value: "25",
+    label: "Abonnés Care visés fin 2030",
+    note: "Objectif prévisionnel, non un réalisé. Soit environ 0,19 % des PME de l'axe visé.",
     sourceId: "S13",
   },
 ];
@@ -317,67 +357,67 @@ export const MARKET_FACTS: Array<{
 export const MARKET_SEGMENTS = [
   {
     code: "TAM",
-    title: "Marché total",
+    title: "Marché total théorique",
     description:
-      "Dépenses de cybersécurité des entreprises marocaines. Ordre de grandeur 2025 : 144 M$ (estimation sectorielle).",
-    sourceId: "S2",
+      "Environ 20 900 PME au Maroc. À 2 000 DH par mois et par PME, cela représente un marché théorique de 501,6 millions de DH par an.",
+    sourceId: "S13",
   },
   {
     code: "SAM",
-    title: "Marché adressable",
+    title: "Marché de l'axe visé",
     description:
-      "PME, commerces et professions libérales de la zone El Jadida – Casablanca – Doukkala. Taille précise à documenter par enquête terrain.",
-    sourceId: "S14",
+      "Environ 13 500 PME sur l'axe Tanger–Casablanca–El Jadida. À 2 000 DH par mois, cela représente 324 millions de DH par an.",
+    sourceId: "S13",
   },
   {
     code: "SOM",
     title: "Objectif atteignable",
     description:
-      "160+ projets par an à horizon 2031 (objectif Business Plan), soit une fraction très modeste du marché adressable.",
+      "25 abonnés AGDAL Care fin 2030 (objectif), soit 600 000 DH par an et environ 0,19 % des PME de l'axe visé.",
     sourceId: "S13",
   },
 ];
 
 export const FAQ_ITEMS = [
   {
-    question: "Le Scan BabScan est-il réellement gratuit ?",
+    question: "Quand AGDAL IT va-t-il démarrer ?",
     answer:
-      "Oui. Le diagnostic dure 60 minutes, se déroule à distance ou sur site et ne demande aucun engagement. Vous recevez un rapport lisible sous 48 h ouvrées, y compris si la conclusion est qu'aucune action critique n'est nécessaire.",
+      "AGDAL IT est un projet en pré-création, en validation académique. L'année 2027 est une année de préparation, sans vente : diplômes, stages et 20 à 25 entretiens prévus avec des entreprises. La décision de création est prévue en décembre 2027, pour une création et un lancement en 2028 si la décision est positive. Les premiers BabScan commenceront en 2028.",
+  },
+  {
+    question: "Le BabScan est-il réellement gratuit ?",
+    answer:
+      "Oui. À partir de 2028, le diagnostic durera 60 minutes, à distance ou sur site. Vous recevrez une synthèse de 2 pages sous 48 h ouvrées, avec un indice de résilience sur 100 : sauvegardes 20 points, comptes 20, postes 15, réseau 15, messagerie 15 et données 15.",
   },
   {
     question: "BabScan est-il un audit de sécurité ou un test d'intrusion ?",
     answer:
-      "Non. BabScan est un diagnostic non intrusif : nous observons la configuration, les sauvegardes, les comptes, les mises à jour et les pratiques, sans bloquer ni modifier votre système. Un test d'intrusion relève d'une prestation distincte, uniquement sur autorisation écrite et périmètre défini.",
+      "Non. BabScan est un diagnostic non intrusif : nous observons la configuration, les sauvegardes, les comptes, les postes, le réseau, la messagerie et les données, sans bloquer ni modifier votre système. Un audit approfondi ou un test d'intrusion sont des prestations externes, uniquement avec votre accord et un périmètre écrit.",
   },
   {
-    question: "Que se passe-t-il après le rapport ?",
+    question: "Combien coûte AGDAL Care ?",
     answer:
-      "Nous vous présentons les priorités et une estimation d'ordre de grandeur des coûts. Vous décidez librement : ne rien faire, corriger en interne, ou confier l'intégration à BabInfra et le suivi à AGDAL Care.",
+      "Essentiel : 1 200 DH HT/mois jusqu'à 5 postes, +110 DH/poste de 6 à 20, +105 DH/poste de 21 à 50 (50 postes maximum). Pro : 1 800 DH HT/mois jusqu'à 5 postes, +140 DH/poste de 6 à 20, +125 DH/poste de 21 à 50, +115 DH/poste au-delà de 50. Premium : 2 900 DH HT/mois jusqu'à 5 postes, +220, +190 puis +170 DH/poste selon la tranche — disponible à partir de 2029 sous conditions, comme les parcs de plus de 50 postes. Mise en service : 100 DH HT/poste, minimum 500 DH HT. Engagement de 12 mois, préavis de 2 mois.",
   },
   {
     question: "Quels sont les délais de support ?",
     answer:
-      "AGDAL Care Essentiel et Pro : 4 h ouvrées. Premium : 1 h ouvrée. Les heures ouvrées sont du lundi au vendredi, de 9 h à 18 h. Il n'y a pas de support 24/7.",
+      "Le support est prévu du lundi au vendredi, de 9 h à 18 h. Pas de support 24/24. La prise en charge visée est de 8 h ouvrées en Essentiel, 4 h ouvrées en Pro et 2 h ouvrées en Premium. Ce sont des délais visés, pas des délais contractuels : ils seront mesurés pendant les 3 premiers mois, puis écrits dans les contrats.",
   },
   {
-    question: "Intervenez-vous partout au Maroc ?",
+    question: "Où interviendrez-vous ?",
     answer:
-      "Notre zone de proximité est El Jadida (siège envisagé) ; Casablanca, première agence prévue. Le diagnostic et le suivi peuvent être réalisés à distance partout au Maroc ; les interventions sur site dépendent du périmètre et sont chiffrées au devis.",
+      "Le siège est envisagé à El Jadida, sur l'axe Tanger–Casablanca–El Jadida. Une agence à Casablanca serait étudiée après 2030, selon les résultats réels. Les interventions sur site dépendent du périmètre et sont chiffrées au devis (déplacement : 150 DH HT).",
   },
   {
     question: "Comment sont traitées mes données ?",
     answer:
-      "Les informations collectées servent uniquement à réaliser le diagnostic et à vous répondre. L'accès est restreint à l'équipe concernée, aucune donnée n'est revendue, et notre politique s'inscrit dans le cadre de la loi 09-08. Le registre et la politique de confidentialité sont en cours de finalisation.",
-  },
-  {
-    question: "Quelles technologies couvrez-vous ?",
-    answer:
-      "Nous pratiquons principalement Linux, VMware et Docker, ainsi que les environnements Windows, les réseaux et les socles cloud. Les technologies que nous ne maîtrisons pas sont signalées honnêtement et orientées vers un partenaire si besoin.",
+      "Les informations collectées servent uniquement à vous répondre et, le moment venu, à réaliser le diagnostic. L'accès est restreint à l'équipe concernée, aucune donnée n'est revendue, et notre politique s'inscrit dans le cadre de la loi 09-08. Le registre et la politique de confidentialité sont en cours de finalisation.",
   },
   {
     question: "Comment se passe le paiement pour BabInfra ?",
     answer:
-      "Après diagnostic, vous recevez un devis ferme. La commande est confirmée par un acompte de 50 %, le solde est réglé à la recette signée, une fois le matériel installé et documenté.",
+      "Les projets BabInfra sont estimés entre 6 000 et 40 000 DH HT, sur devis après diagnostic. La commande est confirmée par un acompte de 50 %, le solde est réglé à la recette signée, une fois le matériel installé et documenté. AGDAL Lab (préparation et tests) est inclus dans les projets BabInfra.",
   },
   {
     question: "Êtes-vous certifiés ?",
@@ -387,7 +427,7 @@ export const FAQ_ITEMS = [
   {
     question: "L'espace client contient-il de vraies données ?",
     answer:
-      "Non. L'espace client actuel est un environnement de démonstration : un bandeau permanent le signale et toutes les données affichées sont fictives. La version de production sera ouverte avec les premiers contrats AGDAL Care.",
+      "Non. L'espace client actuel est un environnement de démonstration : un bandeau permanent le signale et toutes les données affichées sont fictives.",
   },
 ];
 
@@ -396,9 +436,9 @@ export const DOSSIER_CARDS = [
     number: "01",
     title: "Résumé exécutif",
     points: [
-      "Projet entrepreneurial porté par six étudiants de l'EST Sidi Bennour.",
+      "Projet en pré-création, validation académique, porté par six étudiants de l'EST Sidi Bennour.",
+      "2027 : préparation sans vente. Décision en décembre 2027, création et lancement envisagés en 2028.",
       "Cinq offres : BabScan, BabInfra, AGDAL Lab, AGDAL Care, AGDAL Academy.",
-      "Ambition : devenir la référence de la cyber-infrastructure de proximité pour les PME marocaines.",
     ],
   },
   {
@@ -406,7 +446,7 @@ export const DOSSIER_CARDS = [
     title: "Problème & opportunité",
     points: [
       "Les PME sont ciblées par des attaques accessibles mais manquent de temps et de compétences internes.",
-      "Les offres existantes sont souvent pensées pour les grands comptes.",
+      "Les offres existantes sont souvent pensées pour de grandes structures.",
       "Un diagnostic gratuit et non intrusif lève la barrière d'entrée.",
     ],
   },
@@ -414,27 +454,28 @@ export const DOSSIER_CARDS = [
     number: "03",
     title: "Offre & modèle économique",
     points: [
-      "BabScan : acquisition par un diagnostic gratuit de 60 minutes.",
-      "BabInfra : vente de matériel et d'intégration, commande ferme.",
-      "AGDAL Care : abonnement récurrent de 1 200 à 5 000 DH HT/mois.",
-      "AGDAL Academy : formation et sensibilisation, lancement à N+2 (objectif).",
+      "BabScan : diagnostic gratuit de 60 minutes, synthèse de 2 pages sous 48 h ouvrées, à partir de 2028.",
+      "BabInfra : projets de 6 000 à 40 000 DH HT sur devis, acompte de 50 %. AGDAL Lab inclus.",
+      "AGDAL Care : dès 1 200 DH HT/mois (Essentiel), 1 800 DH (Pro), 2 900 DH (Premium, à partir de 2029 sous conditions).",
+      "AGDAL Academy : ateliers inclus dans Care Pro et Premium ; offre payante séparée envisagée en 2031, prix non fixé.",
     ],
   },
   {
     number: "04",
     title: "Marché & positionnement",
     points: [
-      "380 230 entreprises actives au Maroc (2024, Observatoire TPME).",
-      "Marché cyber marocain estimé à 144 M$ en 2025 (ordre de grandeur).",
-      "Zone de lancement : El Jadida, puis Casablanca et couverture nationale à distance.",
+      "Marché total théorique : environ 20 900 PME, soit 501,6 millions de DH par an à 2 000 DH/mois.",
+      "Axe Tanger–Casablanca–El Jadida : environ 13 500 PME, soit 324 millions de DH par an.",
+      "Objectif fin 2030 : 25 abonnés Care, soit 600 000 DH par an et environ 0,19 % des PME de l'axe.",
+      "Siège envisagé à El Jadida ; agence à Casablanca étudiée après 2030.",
     ],
   },
   {
     number: "05",
     title: "Go-to-market",
     points: [
-      "Entrée par le Scan gratuit et la recommandation locale.",
-      "Contenus pédagogiques (articles, FAQ, checklists) pour rassurer.",
+      "2027 : 20 à 25 entretiens prévus avec des entreprises, sans vente.",
+      "À partir de 2028 : entrée par le BabScan gratuit et la recommandation locale.",
       "Conversion progressive vers BabInfra puis AGDAL Care.",
     ],
   },
@@ -442,26 +483,28 @@ export const DOSSIER_CARDS = [
     number: "06",
     title: "Équipe & gouvernance",
     points: [
-      "Six associés aux rôles complémentaires, encadrés par Pr Mehdi GHARRAFI.",
-      "Responsabilités réparties entre développement, infrastructure, sécurité, relation client et formation.",
-      "Décisions collégiales et documentation systématique des livrables.",
+      "Ayoub Achmaoui, gérant (direction et finance) ; Amira Dolf, administration, contrats, factures et lien avec le cabinet comptable ; Aicha El Mahdaoui, ressources humaines et suivi client.",
+      "Widad El Gharzaz, marketing, communication et Academy ; Mouadh Elkamel, technique et laboratoire ; Abdelhamid Chagdaly, commerce et cybersécurité.",
+      "Un seul gérant. La comptabilité sera confiée à un cabinet externe, à choisir.",
+      "Encadrement académique : Pr Mehdi GHARRAFI.",
     ],
   },
   {
     number: "07",
     title: "Prévisions financières — objectifs",
     points: [
-      "Chiffre d'affaires objectif : 696 kDH en N (2027) → 7 380 kDH en N+4 (2031).",
-      "160+ projets par an à horizon 2031 : objectif prévisionnel, non un réalisé.",
-      "La récurrence AGDAL Care est le moteur de la marge.",
+      "Chiffre d'affaires objectif : 238 000 DH en 2028, 568 000 DH en 2029, 1 014 000 DH en 2030.",
+      "Résultat net prévisionnel : -42 462 DH en 2028, +32 504 DH en 2029, +94 138 DH en 2030.",
+      "Besoin de financement : 212 000 DH, sans emprunt. Fondateurs : 72 000 DH (12 000 DH chacun, 72 %). Investisseur associé à trouver en 2027 : 140 000 DH (28 %).",
+      "Une aide de l'État est une option non demandée et non comptée dans ces prévisions.",
     ],
   },
   {
     number: "08",
     title: "Risques & mitigation",
     points: [
-      "Cycle de vente long : Scan gratuit et synthèse sous 48 h ouvrées pour raccourcir la décision.",
-      "Concentration géographique : couverture nationale à distance à partir de N+3.",
+      "Cycle de vente long : BabScan gratuit et synthèse sous 48 h ouvrées pour raccourcir la décision.",
+      "Concentration géographique : axe Tanger–Casablanca–El Jadida, agence Casablanca étudiée après 2030 seulement.",
       "Dépendance aux personnes : procédures documentées et formation croisée.",
       "Cyber-risque interne : moindre privilège, sauvegardes testées, journalisation planifiée.",
     ],
@@ -474,7 +517,7 @@ export const PRESENTATION_SLIDES = [
     kicker: "AGDAL IT · Mode Jury",
     title: "La confiance comme infrastructure.",
     accent: "infrastructure.",
-    body: "Nous rendons la cybersécurité accessible aux PME marocaines, à commencer par El Jadida (siège envisagé) ; Casablanca, première agence prévue.",
+    body: "Projet en pré-création, validation académique. Siège envisagé à El Jadida, sur l'axe Tanger–Casablanca–El Jadida. Préparation en 2027, création et lancement envisagés en 2028.",
     notes: "Slide d'ouverture. 15 secondes.",
   },
   {
@@ -482,7 +525,7 @@ export const PRESENTATION_SLIDES = [
     kicker: "01 · Le problème",
     title: "Les PME sont devenues des cibles, sans les moyens des grands groupes.",
     accent: "cibles,",
-    body: "Rançongiciels, phishing, sauvegardes jamais testées : les attaques sont accessibles, mais les PME manquent de temps et de compétences internes. Les offres classiques sont souvent pensées pour les grands comptes.",
+    body: "Rançongiciels, phishing, sauvegardes jamais testées : les attaques sont accessibles, mais les PME manquent de temps et de compétences internes.",
     notes: "Ancrer le problème dans le vécu local, sans utiliser de données issues d'une fuite.",
   },
   {
@@ -490,47 +533,55 @@ export const PRESENTATION_SLIDES = [
     kicker: "02 · La solution",
     title: "Cinq offres, un parcours lisible.",
     accent: "lisible.",
-    body: "BabScan : diagnostic non intrusif de 60 minutes, gratuit. BabInfra : matériel et intégration, commande ferme. AGDAL Care : suivi contractuel de 1 200 à 5 000 DH HT/mois. AGDAL Academy : sensibilisation des équipes.",
-    notes: "Insister sur la progressivité : diagnostic → intégration → suivi → formation.",
+    body: "BabScan : diagnostic gratuit de 60 minutes, synthèse de 2 pages sous 48 h ouvrées. BabInfra : projets de 6 000 à 40 000 DH HT sur devis, Lab inclus. AGDAL Care : dès 1 200 DH HT/mois. AGDAL Academy : ateliers inclus en Pro et Premium.",
+    notes: "Insister sur la progressivité : diagnostic, intégration, suivi, formation.",
   },
   {
     id: "market",
     kicker: "03 · Le marché",
-    title: "380 230 entreprises actives au Maroc.",
-    accent: "380 230",
-    body: "Le marché marocain de la cybersécurité est estimé à 144 M$ en 2025 (ordre de grandeur). Notre cible initiale : les PME de El Jadida, puis Casablanca et le Maroc à distance.",
-    notes: "Citations S1 et S2. Rappeler qu'il s'agit d'estimations.",
+    title: "Environ 20 900 PME, un marché théorique de 501,6 M DH par an.",
+    accent: "20 900",
+    body: "À 2 000 DH par mois et par PME. Sur l'axe Tanger–Casablanca–El Jadida : environ 13 500 PME, soit 324 M DH par an. Notre objectif fin 2030 : 25 abonnés, soit 600 000 DH par an et environ 0,19 % des PME de l'axe.",
+    notes: "Ce sont des calculs théoriques et des objectifs, pas des réalisés.",
   },
   {
     id: "model",
     kicker: "04 · Le modèle",
-    title: "Le scan gratuit ouvre la relation, Care la fait durer.",
+    title: "Le BabScan gratuit ouvre la relation, Care la fait durer.",
     accent: "dure.",
-    body: "Acquisition par BabScan, conversion vers BabInfra puis AGDAL Care. Objectif de chiffre d'affaires : 696 kDH en 2027, 7 380 kDH en 2031. Ce sont des objectifs du Business Plan, pas des réalisés.",
+    body: "Objectifs de chiffre d'affaires : 238 000 DH en 2028, 568 000 DH en 2029, 1 014 000 DH en 2030. Résultat net prévisionnel : -42 462 DH, puis +32 504 DH, puis +94 138 DH. Ce sont des prévisions, pas des réalisés.",
     notes: "Si question sur la marge : la récurrence Care est le moteur.",
   },
   {
+    id: "financement",
+    kicker: "05 · Le financement",
+    title: "212 000 DH de besoin, sans emprunt.",
+    accent: "212 000",
+    body: "Fondateurs : 72 000 DH, soit 12 000 DH chacun (72 %). Investisseur associé à trouver en 2027 : 140 000 DH (28 %). Une aide de l'État est une option non demandée et non comptée.",
+    notes: "Ne pas présenter l'investisseur comme trouvé : il est à trouver en 2027.",
+  },
+  {
     id: "proof",
-    kicker: "05 · Preuve d'exécution",
+    kicker: "06 · Preuve d'exécution",
     title: "Six associés, une méthode, des livrables.",
     accent: "méthode,",
-    body: "Une fiche de cadrage, un indice de résilience /100, un synthèse sous 48 h ouvrées, une recette signée, un rapport mensuel. Six étudiants de l'EST Sidi Bennour encadrés par Pr Mehdi GHARRAFI.",
+    body: "Une fiche de cadrage, un indice de résilience /100 (sauvegardes 20, comptes 20, postes 15, réseau 15, messagerie 15, données 15), une synthèse de 2 pages sous 48 h ouvrées, une recette signée, un rapport mensuel. Six étudiants de l'EST Sidi Bennour encadrés par Pr Mehdi GHARRAFI.",
     notes: "Ne revendiquer aucune certification ni partenariat.",
   },
   {
     id: "roadmap",
-    kicker: "06 · Feuille de route",
-    title: "De la préparation au 160+ projets par an.",
-    accent: "160+",
-    body: "2027 : lancement et 696 kDH. N+2 : AGDAL Academy. N+3 : couverture nationale à distance, prévue. N+4 (2031) : 160+ projets par an et 7 380 kDH, objectifs.",
+    kicker: "07 · Feuille de route",
+    title: "De la salle de classe aux premiers clients.",
+    accent: "premiers clients.",
+    body: "2027 : préparation sans vente, 20 à 25 entretiens prévus, décision en décembre. 2028 : 45 BabScan, 10 projets, 5 abonnés (objectifs). 2030 : 28 projets et 25 abonnés (objectifs). Agence Casablanca étudiée après 2030.",
     notes: "La feuille de route est un scénario, pas une garantie.",
   },
   {
     id: "ask",
-    kicker: "07 · L'échange",
-    title: "Commencez par un Scan gratuit de 60 minutes.",
-    accent: "Scan gratuit",
-    body: "Aucun engagement. Un rapport clair sous 48 h ouvrées. Si aucune action critique n'est nécessaire, nous vous le dirons.",
+    kicker: "08 · L'échange",
+    title: "Inscrivez-vous pour le lancement, échangeons en 2027.",
+    accent: "lancement,",
+    body: "Les BabScan commenceront en 2028. En 2027, nous invitons les entreprises à un entretien pour comprendre leurs besoins, sans vente.",
     notes: "Appel à l'action : contact@agdal-it.ma ou formulaire de contact.",
   },
 ];

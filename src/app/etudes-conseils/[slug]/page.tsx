@@ -114,11 +114,11 @@ export default async function ArticleDetailPage({
                 Besoin d&apos;évaluer votre environnement informatique ?
               </h2>
               <p className="mt-2 text-[13px] leading-relaxed text-[#B9C5E3]">
-                Le Scan BabScan dure 60 minutes, sans engagement. Vous recevez un rapport clair sous
+                Le BabScan durera 60 minutes, à partir de 2028. Vous recevrez une synthèse de 2 pages sous
                 48 h ouvrées.
               </p>
               <GoldButton href="/contact?solution=BabScan" className="mt-4">
-                Réserver mon Scan gratuit
+                M&apos;inscrire pour le lancement
               </GoldButton>
             </div>
 

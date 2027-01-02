@@ -53,7 +53,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     headline: "Voir clair en 60 minutes, sans rien casser.",
     highlightWords: ["60", "minutes,"],
     summary:
-      "Un état des lieux non intrusif de votre socle informatique : sauvegardes, accès, réseau et pratiques de l'équipe. Vous recevez un indice de résilience sur 100 et un rapport lisible, même si aucune action critique n'est nécessaire.",
+      "À partir de 2028 : un état des lieux non intrusif de votre socle informatique. Vous recevez un indice de résilience sur 100 et une synthèse de 2 pages sous 48 h ouvrées, même si aucune action critique n'est nécessaire.",
     cardDescription:
       "Un scan non intrusif de 60 minutes pour identifier vos angles morts et prioriser trois actions concrètes.",
     image: "/assets/real/bureau-pme-maroc.webp",
@@ -63,8 +63,8 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     videoBackground: true,
     price: "Gratuit · 60 min",
     priceNote:
-      "Sans engagement. À distance ou sur site, à El Jadida, et à Casablanca dès l'ouverture de la première agence prévue. Synthèse remise sous 48 h ouvrées.",
-    bullets: ["Non intrusif", "Indice de résilience /100", "Synthèse sous 48 h ouvrées"],
+      "Gratuit, à partir de 2028. À distance ou sur site, sur l'axe Tanger–Casablanca–El Jadida (siège envisagé à El Jadida). Synthèse de 2 pages remise sous 48 h ouvrées.",
+    bullets: ["Gratuit dès 2028", "Indice de résilience /100", "Synthèse de 2 pages sous 48 h ouvrées"],
     includes: [
       {
         title: "Cadrage de 30 minutes",
@@ -72,19 +72,19 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       },
       {
         title: "Observation de 60 minutes",
-        text: "Sauvegardes, comptes et droits, double authentification, mises à jour, réseau, Wi-Fi et réflexes de l'équipe.",
+        text: "Sauvegardes, comptes, postes, réseau, messagerie et données.",
       },
       {
         title: "Indice de résilience /100",
-        text: "Note /100 calculée sur des domaines pondérés (sauvegardes, accès et authentification, mises à jour, réseau, pratiques de l'équipe). Même grille pour tous, pour suivre l'évolution chez un même client. Limites : périmètre d'une heure, aucun test d'intrusion, note dépendante des informations fournies — ce n'est ni un audit complet ni une garantie de sécurité.",
+        text: "Note /100 : sauvegardes 20 points, comptes 20, postes 15, réseau 15, messagerie 15, données 15. Même grille pour tous. Limites : périmètre d'une heure, aucun test d'intrusion, note dépendante des informations fournies — ce n'est ni un audit complet ni une garantie de sécurité.",
       },
       {
         title: "Trois priorités classées",
-        text: "Un rapport d'une page avec les actions les plus utiles à 30 et 90 jours, sans jargon inutile.",
+        text: "Une synthèse de 2 pages avec les actions les plus utiles à 30 et 90 jours, sans jargon inutile.",
       },
       {
         title: "Restitution orale",
-        text: "Nous prenons le temps de vous expliquer le rapport et de répondre à vos questions avant toute décision.",
+        text: "Nous prenons le temps de vous expliquer la synthèse et de répondre à vos questions avant toute décision.",
       },
       {
         title: "Zéro modification sans accord",
@@ -108,17 +108,17 @@ export const SOLUTIONS_V2: SolutionV2[] = [
         number: "03",
         title: "Restituer",
         duration: "Sous 48 h ouvrées",
-        text: "Vous recevez votre indice /100, trois priorités et une estimation d'ordre de grandeur des coûts.",
+        text: "Vous recevez votre indice /100, une synthèse de 2 pages, trois priorités et une estimation d'ordre de grandeur des coûts.",
       },
     ],
     deliverables: [
-      "Indice de résilience sur 100, détaillé par axe (sauvegardes, accès, réseau, réponse)",
-      "Rapport d'une page avec trois actions priorisées à 30 et 90 jours",
-      "Synthèse du périmètre observé et des limites du diagnostic",
+      "Indice de résilience sur 100 : sauvegardes 20, comptes 20, postes 15, réseau 15, messagerie 15, données 15",
+      "Synthèse de 2 pages avec trois actions priorisées à 30 et 90 jours, sous 48 h ouvrées",
+      "Périmètre observé et limites du diagnostic",
     ],
     scopeNote:
-      "BabScan est un diagnostic non intrusif, pas un audit de sécurité formel ni un test d'intrusion. Un test d'intrusion relève d'une prestation distincte, uniquement sur autorisation écrite et périmètre défini.",
-    ctaLabel: "Réserver mon Scan gratuit",
+      "BabScan est un diagnostic non intrusif, pas un audit approfondi ni un test d'intrusion. Ces prestations, comme le câblage, la fibre, la téléphonie IP et le conseil juridique (dont la loi 09-08), sont externes et ne sont proposées qu'avec l'accord du client.",
+    ctaLabel: "M'inscrire pour le lancement",
     contactSolution: "BabScan",
   },
   {
@@ -130,7 +130,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     headline: "Un socle solide, documenté, prêt à grandir.",
     highlightWords: ["documenté,", "grandir."],
     summary:
-      "Postes, réseau, serveurs, stockage et sauvegardes : nous fournissons, préparons, installons et documentons votre infrastructure. Devis ferme après diagnostic, acompte de 50 % à la commande et solde à la recette signée.",
+      "Postes, réseau, serveurs, stockage et sauvegardes : nous fournissons, préparons, installons et documentons votre infrastructure. Projets de 6 000 à 40 000 DH HT sur devis après diagnostic, acompte de 50 % à la commande et solde à la recette signée. AGDAL Lab est inclus.",
     cardDescription:
       "Postes, réseau, serveurs et sauvegardes : un socle préparé, installé, testé et documenté, prêt pour la suite.",
     image: "/assets/real/reseau-serveur.webp",
@@ -138,10 +138,10 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     video: "/assets/real/babinfra-ayoub.mp4",
     videoPoster: "/assets/real/babinfra-ayoub-poster.jpg",
     videoBackground: true,
-    price: "Sur devis après diagnostic",
+    price: "6 000 à 40 000 DH HT, sur devis",
     priceNote:
       "Commande ferme · acompte de 50 % à la commande · solde à la recette signée. Matériel et prestation détaillés séparément.",
-    bullets: ["Packs Sour, Borj, Qasr", "Matériel fourni et installé", "Recette signée"],
+    bullets: ["Sour 1–5 · Borj 6–19 · Qasr 20+ postes", "AGDAL Lab inclus", "Acompte 50 %, recette signée"],
     includes: [
       {
         title: "Architecture sur mesure",
@@ -157,7 +157,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       },
       {
         title: "Installation sur site",
-        text: "Câblage, commutation, Wi-Fi professionnel, pare-feu, serveurs et sauvegardes sont installés proprement.",
+        text: "Commutation, Wi-Fi professionnel, pare-feu, serveurs et sauvegardes sont installés proprement. Le câblage, la fibre et la téléphonie IP sont externes, avec l'accord du client.",
       },
       {
         title: "Recette signée",
@@ -218,7 +218,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     videoBackground: true,
     price: "Inclus dans les projets BabInfra",
     priceNote:
-      "AGDAL Lab n'est pas vendu séparément au lancement : sa préparation est intégrée au devis BabInfra, matériel et prestation détaillés séparément.",
+      "AGDAL Lab n'est pas vendu séparément : sa préparation est incluse dans les projets BabInfra, matériel et prestation détaillés séparément au devis.",
     bullets: ["Pré-configuration", "Tests de bascule", "Contrôle qualité"],
     includes: [
       { title: "Pré-configuration", text: "Postes, serveurs, réseau et pare-feu sont configurés et durcis selon le dossier d'architecture validé." },
@@ -247,14 +247,14 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     slug: "agdal-care",
     code: "04",
     name: "AGDAL Care",
-    kicker: "Suivi contractuel",
-    tagline: "Un socle maintenu, des délais écrits",
-    headline: "Un socle maintenu, des délais écrits.",
-    highlightWords: ["maintenu,", "écrits."],
+    kicker: "Suivi mensuel",
+    tagline: "Un socle maintenu, lundi–vendredi 9 h – 18 h",
+    headline: "Un socle maintenu, des règles écrites.",
+    highlightWords: ["maintenu,", "écrites."],
     summary:
-      "Un abonnement mensuel pour garder le socle à jour, vérifier les sauvegardes et répondre dans un délai contractuel. Support du lundi au vendredi, de 9 h à 18 h — sans promesse de support permanent.",
+      "Un abonnement mensuel pour garder le socle à jour et vérifier les sauvegardes. Support du lundi au vendredi, de 9 h à 18 h. Pas de support 24/24. Prise en charge visée : 8 h ouvrées (Essentiel), 4 h (Pro), 2 h (Premium, dès 2029 sous conditions).",
     cardDescription:
-      "Un abonnement mensuel pour garder le socle à jour, vérifier les sauvegardes et répondre dans un délai écrit.",
+      "Un abonnement mensuel pour garder le socle à jour et vérifier les sauvegardes, dès 1 200 DH HT/mois.",
     image: "/assets/real/confiance-partenariat.webp",
     imageAlt: "Illustration : une poignée de main entre un dirigeant et un consultant devant une baie vitrée sur une ville côtière marocaine",
     video: "/assets/real/agdal-care-ayoub.mp4",
@@ -262,12 +262,12 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     videoBackground: true,
     price: "Dès 1 200 DH HT / mois",
     priceNote:
-      "Montants indicatifs : Essentiel 1 200 DH, Pro 2 500 DH, Premium 5 000 DH HT/mois, à confirmer au devis.",
-    bullets: ["Essentiel, Pro, Premium", "SLA 4 h ouvrées, 1 h en Premium", "Rapport mensuel lisible"],
+      "Essentiel dès 1 200 DH HT/mois, Pro dès 1 800 DH, Premium dès 2 900 DH (disponible à partir de 2029 sous conditions). Prix selon le nombre de postes, voir la grille sur la page Tarifs.",
+    bullets: ["Essentiel, Pro, Premium (dès 2029)", "Prise en charge visée 8 h / 4 h / 2 h ouvrées", "Rapport mensuel et alerte sauvegarde quotidienne"],
     includes: [
       {
         title: "Supervision du socle",
-        text: "Postes, sauvegardes, comptes et équipements réseau sont suivis selon la formule choisie.",
+        text: "Essentiel : postes. Pro : postes et réseau, 1 serveur inclus. Premium : postes, réseau et serveurs, 2 serveurs inclus.",
       },
       {
         title: "Mises à jour accompagnées",
@@ -275,19 +275,19 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       },
       {
         title: "Sauvegardes vérifiées",
-        text: "Les copies sont contrôlées et les restaurations sont testées à intervalle régulier, avec traçabilité.",
+        text: "Contrôle des sauvegardes 1 fois par mois (Essentiel), par semaine (Pro) ou par jour ouvré (Premium) ; test de restauration 1 fois par an, par trimestre ou par mois. Alerte quotidienne en cas d'échec, dans toutes les formules.",
       },
       {
-        title: "Délai de prise en charge écrit",
-        text: "Essentiel et Pro : 4 h ouvrées. Premium : 1 h ouvrée. Lundi au vendredi, 9 h – 18 h.",
+        title: "Prise en charge visée",
+        text: "Essentiel : 8 h ouvrées. Pro : 4 h ouvrées. Premium : 2 h ouvrées. Lundi au vendredi, 9 h – 18 h. Délais visés, mesurés pendant 3 mois puis écrits dans les contrats.",
       },
       {
         title: "Rapport mensuel",
         text: "Un résumé lisible par le dirigeant : état du socle, actions réalisées et priorités du mois.",
       },
       {
-        title: "Revue de contrat",
-        text: "Un point régulier pour ajuster le périmètre et vérifier que la formule reste adaptée.",
+        title: "Visites et tickets",
+        text: "Visites : 1 par trimestre (Essentiel), 1 par mois (Pro), 2 par mois (Premium). Tickets : 0,4 / 0,6 / 1 par poste et par mois, minimum 3 / 4 / 8.",
       },
     ],
     steps: [
@@ -301,7 +301,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
         number: "02",
         title: "Superviser",
         duration: "Chaque mois",
-        text: "Mises à jour, sauvegardes et alertes sont suivies selon le niveau de formule.",
+        text: "Mises à jour, sauvegardes et alertes sont suivies selon la formule, du lundi au vendredi de 9 h à 18 h.",
       },
       {
         number: "03",
@@ -313,11 +313,11 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     deliverables: [
       "Rapport mensuel : état du socle, incidents, actions réalisées et priorités",
       "Historique des vérifications de sauvegarde et des restaurations testées",
-      "Canal de prise en charge défini au contrat et délai écrit associé",
+      "Canal de prise en charge et délai visé associés à la formule"
     ],
     scopeNote:
-      "Les délais s'appliquent sur les heures ouvrées (lundi au vendredi, 9 h – 18 h). Il n'y a pas de support 24/7. La formule Pro inclut un délai de 4 h ouvrées, comme Essentiel ; Premium passe à 1 h ouvrée.",
-    ctaLabel: "Choisir ma formule Care",
+      "Support du lundi au vendredi, 9 h – 18 h, pas de support 24/24. Prise en charge visée : 8 h ouvrées (Essentiel), 4 h (Pro), 2 h (Premium). Ce sont des délais visés, pas contractuels : mesurés pendant 3 mois, puis écrits dans les contrats. Engagement de 12 mois, préavis de 2 mois. Mise en service 100 DH HT/poste (minimum 500), hors tickets 300 DH HT/h, déplacement 150 DH HT, serveur supplémentaire 500 DH HT/mois. Premium et plus de 50 postes : à partir de 2029 sous conditions.",
+    ctaLabel: "M'inscrire pour le lancement",
     contactSolution: "AGDAL Care",
   },
   {
@@ -329,7 +329,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     headline: "Des réflexes simples, ancrés dans l'équipe.",
     highlightWords: ["réflexes", "simples,"],
     summary:
-      "Des formats courts et concrets pour que vos équipes reconnaissent une fraude, réagissent vite et alertent le bon interlocuteur. Lancement prévu à l'horizon N+2 (objectif), sans certification.",
+      "Des formats courts et concrets pour que vos équipes reconnaissent une fraude, réagissent vite et alertent le bon interlocuteur. Ateliers inclus dans AGDAL Care Pro et Premium, sans certification.",
     cardDescription:
       "Des formats courts pour que les équipes reconnaissent une fraude, réagissent vite et alertent le bon interlocuteur.",
     image: "/assets/real/bureau-pme-maroc.webp",
@@ -337,9 +337,9 @@ export const SOLUTIONS_V2: SolutionV2[] = [
     video: "/assets/real/agdal-academy-ayoub.mp4",
     videoPoster: "/assets/real/agdal-academy-ayoub-poster.jpg",
     videoBackground: true,
-    price: "Sur devis · lancement N+2 (objectif)",
+    price: "Inclus dans Care Pro et Premium",
     priceNote:
-      "Tarification sur devis selon le format, le nombre de participants et le lieu. AGDAL Academy ne délivre pas de certification.",
+      "1 atelier en ligne par an inclus en Pro, 1 atelier sur site par an inclus en Premium. Offre Academy payante séparée envisagée en 2031, prix non fixé. Sans certification.",
     bullets: ["Sensibilisation phishing", "Hygiène numérique", "Atelier de crise"],
     includes: [
       {
@@ -394,7 +394,7 @@ export const SOLUTIONS_V2: SolutionV2[] = [
       "Évaluation simple avant / après la session",
     ],
     scopeNote:
-      "AGDAL Academy est un programme de sensibilisation et de formation pratique. Il ne délivre pas de certification professionnelle et son lancement est prévu à l'horizon N+2 (objectif).",
+      "AGDAL Academy est un programme de sensibilisation et de formation pratique, sans certification professionnelle. Les ateliers sont inclus dans Care Pro et Premium ; une offre payante séparée est envisagée en 2031, prix non fixé.",
     ctaLabel: "Parler d'un atelier Academy",
     contactSolution: "AGDAL Academy",
   },

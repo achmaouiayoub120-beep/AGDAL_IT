@@ -8,7 +8,7 @@ import { METHOD_STEPS } from "@/content/v2";
 export const metadata: Metadata = {
   title: "Notre méthode en 5 étapes",
   description:
-    "Écouter, diagnostiquer sans intrusif, prioriser sous 48 h ouvrées, intégrer avec une recette signée, transmettre et suivre : la méthode AGDAL IT.",
+    "Écouter, diagnostiquer sans intrusif (BabScan dès 2028), prioriser sous 48 h ouvrées, intégrer avec une recette signée, transmettre et suivre : la méthode AGDAL IT.",
   alternates: { canonical: "/methode" },
 };
 
@@ -57,10 +57,10 @@ export default function MethodePage() {
         eyebrow="Méthode"
         title="Un parcours clair, du premier échange à la recette signée."
         highlightWords={["clair,", "signée."]}
-        description="Cinq étapes, des livrables nommés, des délais écrits. Vous savez toujours où vous en êtes et ce que vous recevez."
-        meta="Les durées et délais sont ceux de l'offre standard. Le périmètre précis figure dans le devis."
+        description="Cinq étapes, des livrables nommés. Vous savez toujours où vous en êtes et ce que vous recevez. Les BabScan commenceront en 2028."
+        meta="Projet en pré-création : préparation en 2027 sans vente, lancement envisagé en 2028. Le périmètre précis figure dans le devis."
       >
-        <GoldButton href="/contact?solution=BabScan">Commencer par un Scan gratuit</GoldButton>
+        <GoldButton href="/contact?solution=BabScan">M&apos;inscrire pour le lancement</GoldButton>
         <OutlineGoldButton href="/tarifs">Voir les tarifs</OutlineGoldButton>
       </PageHero>
 
@@ -110,7 +110,7 @@ export default function MethodePage() {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <GoldButton href="/contact?solution=BabScan">Réserver mon Scan gratuit</GoldButton>
+            <GoldButton href="/contact?solution=BabScan">M&apos;inscrire pour le lancement</GoldButton>
             <OutlineGoldButton href="/trust-center">Consulter le Trust Center</OutlineGoldButton>
           </div>
           <p className="mt-6 text-xs text-[#B9C5E3]/70">

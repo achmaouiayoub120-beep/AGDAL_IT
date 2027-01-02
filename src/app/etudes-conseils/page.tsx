@@ -82,10 +82,10 @@ export default function EtudesConseilsPage() {
           />
           <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#B9C5E3]">
             Vous voulez savoir où se situent vos priorités ? Commencez par un Scan gratuit de 60
-            minutes, sans engagement.
+            minutes, à partir de 2028.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <GoldButton href="/contact?solution=BabScan">Réserver mon Scan gratuit</GoldButton>
+            <GoldButton href="/contact?solution=BabScan">M&apos;inscrire pour le lancement</GoldButton>
             <OutlineGoldButton href="/faq">Lire la FAQ</OutlineGoldButton>
           </div>
           <p className="mt-6 text-xs text-[#B9C5E3]/65">

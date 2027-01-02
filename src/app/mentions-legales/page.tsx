@@ -31,7 +31,7 @@ export default function MentionsLegalesPage() {
                 <a href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, "")}`} className="text-[#FFD879] hover:underline">
                   {SITE_CONFIG.contact.phone}
                 </a>{" "}
-                (téléphone et WhatsApp). Siège envisagé à El Jadida ; Casablanca, première agence prévue.
+                (téléphone et WhatsApp). Projet en pré-création, validation académique. Siège envisagé à El Jadida, axe Tanger–Casablanca–El Jadida ; agence à Casablanca étudiée après 2030.
               </p>
             </div>
 
@@ -39,8 +39,9 @@ export default function MentionsLegalesPage() {
               <h2 className="text-base font-semibold text-[#FFD879] mb-1">2. Sources des chiffres & projections</h2>
               <ul className="list-disc pl-5 space-y-1">
                 <li><strong>380K+ entreprises au Maroc</strong> : Observatoire marocain de la TPME (380 230 personnes morales actives, 2024).</li>
-                <li><strong>144M$ Marché Cyber (2025)</strong> : estimation sectorielle rapportée par la presse spécialisée (ordre de grandeur).</li>
-                <li><strong>160+ projets annuels (2031)</strong> : objectif prévisionnel à l&apos;horizon N+4 issu du Business Plan, et non un chiffre réalisé.</li>
+                <li><strong>144,6 M$ de marché cyber (2025)</strong> : estimation Mordor Intelligence, 238,1 M$ visés en 2031.</li>
+                <li><strong>Prévisions 2028–2030</strong> : objectifs du rapport de projet 2026–2027 (238 000 DH de CA visés en 2028, 568 000 DH en 2029, 1 014 000 DH en 2030), et non des chiffres réalisés. 2027 est une année de préparation sans vente.</li>
+                <li><strong>Appels d&apos;offres</strong> : 3 393 avis d&apos;information informatique sur 12 mois relevés sur BidTender au 1er janvier 2027, surtout publics, sans preuve de la demande des PME privées.</li>
               </ul>
             </div>
 

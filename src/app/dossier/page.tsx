@@ -6,9 +6,9 @@ import { GoldButton, OutlineGoldButton } from "@/components/ui/Primitives";
 import { DOSSIER_CARDS } from "@/content/v2";
 
 export const metadata: Metadata = {
-  title: "Dossier & Business Plan",
+  title: "Dossier & rapport de projet",
   description:
-    "Lecture guidée du Business Plan AGDAL IT 2026–2027 : offre, marché, modèle, équipe, objectifs financiers et risques.",
+    "Lecture guidée du rapport de projet AGDAL IT 2026–2027 : offre, marché, modèle, équipe, financement, prévisions 2028–2030 et risques.",
   alternates: { canonical: "/dossier" },
 };
 
@@ -19,11 +19,11 @@ export default function DossierPage() {
         eyebrow="Dossier"
         title="Le projet, sans filtre."
         highlightWords={["filtre."]}
-        description="Huit fiches pour comprendre AGDAL IT en cinq minutes. Le business plan complet est transmis sur demande, dans sa version académique à jour."
-        meta="Document de travail. Les prévisions sont des objectifs, pas des garanties. Les données de marché non vérifiées sont signalées."
+        description="Huit fiches pour comprendre AGDAL IT en cinq minutes. Projet en pré-création, validation académique. Le rapport complet est transmis sur demande, dans sa version académique à jour."
+        meta="Document de travail. Préparation en 2027 sans vente, lancement envisagé en 2028. Les prévisions 2028–2030 sont des objectifs, pas des garanties."
       >
         <GoldButton href="/contact" icon={<FileText className="w-4 h-4" />}>
-          Demander le business plan
+          Demander le rapport de projet
         </GoldButton>
         <OutlineGoldButton href="/presentation">Ouvrir le mode jury</OutlineGoldButton>
       </PageHero>
@@ -49,9 +49,9 @@ export default function DossierPage() {
 
           <div className="mt-12 max-w-[760px]">
             <p className="mono-label text-[#F2B544]">Document complet</p>
-            <h2 className="mt-3 text-2xl md:text-3xl font-bold text-white">Business plan sur demande</h2>
+            <h2 className="mt-3 text-2xl md:text-3xl font-bold text-white">Rapport de projet sur demande</h2>
             <p className="mt-3 text-sm leading-relaxed text-[#B9C5E3]">
-              L&apos;ancienne version publique du PDF a été retirée : elle ne reflétait plus les décisions à jour (implantation, délais BabScan, horizon financier). La version académique corrigée est transmise sur demande à contact@agdal-it.ma, pour le jury et les partenaires qui en ont besoin.
+              L&apos;ancienne version publique du PDF a été retirée : elle ne reflétait plus les décisions à jour (calendrier 2027–2028, tarifs Care, prévisions 2028–2030). La version académique corrigée est transmise sur demande à contact@agdal-it.ma, pour le jury et les partenaires qui en ont besoin. Le financement y est détaillé : besoin de 212 000 DH sans emprunt, 72 000 DH des fondateurs (12 000 DH chacun, 72 %) et 140 000 DH d&apos;un investisseur associé à trouver en 2027 (28 %).
             </p>
           </div>
         </div>

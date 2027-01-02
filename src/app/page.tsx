@@ -13,12 +13,12 @@ import { TRUST_ITEMS } from "@/content/v2";
 export const metadata: Metadata = {
   title: "AGDAL IT — La confiance comme infrastructure.",
   description:
-    "AGDAL IT diagnostique, protège et accompagne les PME marocaines de 5 à 100 postes : BabScan gratuit de 60 minutes, BabInfra, AGDAL Lab, AGDAL Care et AGDAL Academy. Siège envisagé à El Jadida, Casablanca première agence prévue.",
+    "AGDAL IT, projet en pré-création et validation académique : préparation en 2027 sans vente, création et lancement envisagés en 2028. BabScan gratuit, BabInfra, AGDAL Lab, AGDAL Care et AGDAL Academy. Siège envisagé à El Jadida, axe Tanger–Casablanca–El Jadida.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "AGDAL IT — Votre entreprise a un angle mort. Nous l'éclairons.",
     description:
-      "Diagnostic non intrusif de 60 minutes, synthèse sous 48 h ouvrées, intégration et suivi documentés.",
+      "Diagnostic non intrusif de 60 minutes dès 2028, synthèse de 2 pages sous 48 h ouvrées, intégration et suivi documentés.",
     url: "/",
   },
 };
@@ -28,17 +28,17 @@ const OFFERS = [
     num: "01",
     name: "BabScan",
     role: "Le passage du diagnostic",
-    text: "60 minutes d'observation non intrusive : sauvegardes, accès, réseau, pratiques. Vous recevez un indice de résilience sur 100, sa méthode de calcul, ses limites, et trois actions classées par urgence.",
-    price: "Gratuit · synthèse sous 48 h ouvrées",
+    text: "Dès 2028 : 60 minutes d'observation non intrusive. Indice de résilience sur 100 (sauvegardes 20, comptes 20, postes 15, réseau 15, messagerie 15, données 15) et trois actions classées par urgence.",
+    price: "Gratuit dès 2028",
     href: "/solutions/babscan",
-    cta: "Réserver mon BabScan gratuit",
+    cta: "M'inscrire pour le lancement",
   },
   {
     num: "02",
     name: "BabInfra",
     role: "Équiper et intégrer",
     text: "Postes, réseau, serveurs, pare-feu, Cloud : nous fournissons l'équipement des constructeurs, nous l'installons, nous le documentons. Commande ferme, recette signée.",
-    price: "Sur devis après diagnostic",
+    price: "6 000 à 40 000 DH HT, sur devis",
     href: "/solutions/babinfra",
     cta: "Voir BabInfra",
   },
@@ -55,7 +55,7 @@ const OFFERS = [
     num: "04",
     name: "AGDAL Care",
     role: "Garder le socle à jour",
-    text: "Supervision, maintenance, inventaire et suivi des sauvegardes, avec des délais écrits sur les heures ouvrées. Support du lundi au vendredi, 9 h – 18 h.",
+    text: "Supervision, maintenance et suivi des sauvegardes. Support du lundi au vendredi, 9 h – 18 h, prise en charge visée de 8 h, 4 h ou 2 h ouvrées selon la formule.",
     price: "Dès 1 200 DH HT / mois",
     href: "/solutions/agdal-care",
     cta: "Comparer les formules",
@@ -64,8 +64,8 @@ const OFFERS = [
     num: "05",
     name: "AGDAL Academy",
     role: "Transmettre les réflexes",
-    text: "Des formats courts pour reconnaître une fraude, réagir vite et alerter le bon interlocuteur. Sensibilisation et hygiène numérique, sans certification revendiquée.",
-    price: "Sur devis",
+    text: "Des formats courts pour reconnaître une fraude, réagir vite et alerter le bon interlocuteur. Ateliers inclus dans Care Pro et Premium, sans certification revendiquée.",
+    price: "Inclus dans Care Pro et Premium",
     href: "/solutions/agdal-academy",
     cta: "Découvrir Academy",
   },
@@ -74,14 +74,14 @@ const OFFERS = [
 const METHOD = [
   { when: "30 minutes", title: "Écouter", text: "Votre activité, vos contraintes, le périmètre à observer. Aucun prérequis technique." },
   { when: "60 minutes", title: "Diagnostiquer", text: "BabScan observe sans bloquer ni modifier : sauvegardes, comptes, mises à jour, réseau, pratiques." },
-  { when: "Sous 48 h ouvrées", title: "Prioriser", text: "Une synthèse lisible, un indice sur 100 et trois actions classées par urgence. Vous décidez ensuite, y compris de ne rien nous confier." },
-  { when: "En continu", title: "Garder", text: "BabInfra et AGDAL Lab installent, AGDAL Care maintient, AGDAL Academy transmet. Chaque étape laisse une trace écrite." },
+  { when: "Sous 48 h ouvrées", title: "Prioriser", text: "Une synthèse de 2 pages, un indice sur 100 et trois actions classées par urgence. Vous décidez ensuite, y compris de ne rien nous confier." },
+  { when: "Chaque mois", title: "Garder", text: "BabInfra et AGDAL Lab installent, AGDAL Care maintient, AGDAL Academy transmet. Chaque étape laisse une trace écrite." },
 ];
 
 const CARE = [
-  { name: "Essentiel", scope: "Jusqu'à 10 postes", price: "1 200 DH HT / mois", detail: "Assistance, supervision, vérification des sauvegardes, délai écrit 4 h ouvrées." },
-  { name: "Pro", scope: "Jusqu'à 30 postes", price: "2 500 DH HT / mois", detail: "Essentiel, plus inventaire du parc et rapport mensuel." },
-  { name: "Premium", scope: "Jusqu'à 100 postes, sur devis", price: "5 000 DH HT / mois", detail: "Pro, plus délai écrit 1 h ouvrée et revue trimestrielle." },
+  { name: "Essentiel", scope: "1 à 50 postes maximum", price: "Dès 1 200 DH HT / mois", detail: "1 200 DH jusqu'à 5 postes, +110 DH/poste de 6 à 20, +105 DH/poste de 21 à 50. Prise en charge visée : 8 h ouvrées." },
+  { name: "Pro", scope: "Dès 1 poste", price: "Dès 1 800 DH HT / mois", detail: "1 800 DH jusqu'à 5 postes, +140 / +125 / +115 DH par poste selon la tranche. Prise en charge visée : 4 h ouvrées." },
+  { name: "Premium", scope: "Disponible à partir de 2029 sous conditions", price: "Dès 2 900 DH HT / mois", detail: "2 900 DH jusqu'à 5 postes, +220 / +190 / +170 DH par poste selon la tranche. Prise en charge visée : 2 h ouvrées." },
 ];
 
 export default function HomePage() {
@@ -110,7 +110,7 @@ export default function HomePage() {
         <div className="hero-content relative z-10 mx-auto w-full max-w-[1240px] px-6 pb-28 pt-6 md:px-10">
           <div className="max-w-[720px]">
             <p className="text-sm font-medium text-[#F2B544]">
-              Cybersécurité et Cloud pour PME de 5 à 100 postes
+              Cybersécurité et Cloud pour les PME marocaines
             </p>
             <h1 className="hero-title mt-6 font-bold tracking-[-0.04em] text-white">
               <span className="hero-line"><span>Votre entreprise a</span></span>
@@ -120,20 +120,20 @@ export default function HomePage() {
             <p className="gate-signature hero-signature mt-5">La confiance comme infrastructure.</p>
             <p className="hero-fade mt-5 max-w-[560px] text-base leading-relaxed text-[#D7E0F1] md:text-lg">
               AGDAL IT diagnostique, protège et accompagne les PME marocaines.
-              Un scan non intrusif de 60 minutes, des délais écrits, zéro jargon inutile.
+              Projet en pré-création, validation académique. Préparation en 2027, lancement envisagé en 2028 : BabScan gratuit de 60 minutes, zéro jargon inutile.
             </p>
             <div className="hero-fade mt-9 flex flex-wrap items-center gap-3">
-              <Magnetic><GoldButton href="/contact?solution=BabScan">Réserver mon BabScan gratuit</GoldButton></Magnetic>
-              <OutlineGoldButton href="/solutions">Voir les cinq offres</OutlineGoldButton>
+              <Magnetic><GoldButton href="/contact?solution=BabScan">M&apos;inscrire pour le lancement</GoldButton></Magnetic>
+              <OutlineGoldButton href="/contact">Échanger avec l&apos;équipe — entretien 2027</OutlineGoldButton>
             </div>
             <ul className="hero-proofs mt-9" aria-label="Ce qui est écrit, noir sur blanc">
-              <li className="hero-proof">BabScan gratuit · 60 minutes</li>
-              <li className="hero-proof">Synthèse sous 48 h ouvrées</li>
-              <li className="hero-proof">El Jadida, siège envisagé · Casablanca, première agence prévue</li>
+              <li className="hero-proof">BabScan gratuit dès 2028 · 60 minutes</li>
+              <li className="hero-proof">Synthèse de 2 pages sous 48 h ouvrées</li>
+              <li className="hero-proof">Siège envisagé à El Jadida · axe Tanger–Casablanca–El Jadida</li>
             </ul>
             <p className="mt-5 text-sm leading-relaxed text-[#B9C5E3]">
-              Sans engagement, à distance ou sur site. Projet en pré-création,
-              en validation académique — aucun client revendiqué.
+              Projet en pré-création, validation académique — aucun client revendiqué,
+              aucune vente en 2027. Les BabScan commenceront en 2028.
             </p>
           </div>
         </div>
@@ -195,7 +195,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1240px] px-6 md:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="display-section max-w-2xl font-bold text-white">
-              Cinq offres, un parcours, un seul interlocuteur.
+              Cinq offres, un parcours lisible.
             </h2>
             <Link href="/tarifs" className="editorial-link">Tous les tarifs →</Link>
           </div>
@@ -268,9 +268,9 @@ export default function HomePage() {
               Nous construisons AGDAL IT en public, sans faux-semblants.
             </h2>
             <p className="mt-5 max-w-[66ch] text-[15px] leading-relaxed text-[#B9C5E3]">
-              Projet en pré-création et validation académique, porté par six associés
+              Projet en pré-création, validation académique, porté par six associés
               du Bachelor CSTC de l&apos;EST Sidi Bennour. Aucune certification ISO 27001,
-              aucun partenariat officiel, aucun support 24/7 ne sont revendiqués.
+              aucun partenariat officiel, aucun support 24/24 ne sont revendiqués.
               Notre Trust Center distingue ce qui est en place, en cours et planifié.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -291,8 +291,8 @@ export default function HomePage() {
             ))}
           </dl>
           <p className="mt-4 text-left text-xs leading-relaxed text-[#B9C5E3]">
-            Les délais sont écrits et s&apos;appliquent sur les heures ouvrées,
-            du lundi au vendredi, 9 h – 18 h.
+            Support du lundi au vendredi, 9 h – 18 h. Les délais de prise en charge
+            sont des délais visés, mesurés pendant 3 mois puis écrits dans les contrats.
           </p>
         </div>
       </section>
@@ -323,7 +323,7 @@ export default function HomePage() {
             </tbody>
           </table>
           <p className="mt-5 text-sm text-[#B9C5E3]">
-            BabScan est gratuit. BabInfra et AGDAL Academy sont sur devis, périmètre écrit avant tout engagement.
+            BabScan est gratuit à partir de 2028. BabInfra : projets de 6 000 à 40 000 DH HT sur devis, AGDAL Lab inclus. Academy : ateliers inclus dans Care Pro et Premium.
           </p>
         </div>
       </section>
@@ -347,15 +347,15 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto max-w-[820px] px-6 pt-14 text-center md:px-10">
           <div className="mx-auto w-24 opacity-90"><GateArch /></div>
           <h2 className="display-section mt-8 font-bold text-white">
-            Commencez par franchir le seuil : un BabScan gratuit de 60 minutes.
+            Inscrivez-vous pour le lancement, échangeons en 2027.
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#B9C5E3] md:text-base">
-            Aucun engagement. Une synthèse claire sous 48 h ouvrées.
-            Si tout va bien, nous vous le dirons aussi.
+            Les BabScan commenceront en 2028. En 2027, nous invitons les entreprises
+            à un entretien pour comprendre leurs besoins, sans vente.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Magnetic><GoldButton href="/contact?solution=BabScan">Réserver mon BabScan gratuit</GoldButton></Magnetic>
-            <OutlineGoldButton href="/contact">Écrire à l&apos;équipe</OutlineGoldButton>
+            <Magnetic><GoldButton href="/contact?solution=BabScan">M&apos;inscrire pour le lancement</GoldButton></Magnetic>
+            <OutlineGoldButton href="/contact">Échanger avec l&apos;équipe — entretien 2027</OutlineGoldButton>
           </div>
           <p className="mt-7 text-sm text-[#B9C5E3]">
             <a href="tel:+212629149533" className="editorial-link">+212 6 29 14 95 33</a>

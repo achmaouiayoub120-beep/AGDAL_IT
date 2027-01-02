@@ -280,7 +280,7 @@ export function DemoSimulator() {
             )}
 
             <Link href="/contact?solution=BabScan" className="btn-gold mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm">
-              Réserver mon Scan gratuit <ArrowRight className="w-4 h-4" />
+              M&apos;inscrire pour le lancement <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         )}

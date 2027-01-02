@@ -8,7 +8,7 @@ import { FAQ_ITEMS } from "@/content/v2";
 export const metadata: Metadata = {
   title: "Questions fréquentes",
   description:
-    "Scan gratuit, délais de support, traitement des données, paiement BabInfra, certifications : les réponses claires aux questions fréquentes.",
+    "Calendrier 2027–2028, BabScan gratuit, prix AGDAL Care, délais de support, données, paiement BabInfra : les réponses claires aux questions fréquentes.",
   alternates: { canonical: "/faq" },
 };
 
@@ -30,7 +30,7 @@ export default function FaqPage() {
         eyebrow="Questions fréquentes"
         title="Des réponses directes, sans jargon."
         highlightWords={["directes,", "jargon."]}
-        description="Nous préférons dire ce que nous faisons, ce que nous ne faisons pas encore et ce qui reste à confirmer. Si votre question n'est pas ici, écrivez-nous."
+        description="Nous préférons dire ce que nous faisons, ce que nous ne faisons pas encore et ce qui reste à préparer. Projet en pré-création, validation académique."
       >
         <GoldButton href="/contact">Poser une question</GoldButton>
         <OutlineGoldButton href="/sources">Voir nos sources</OutlineGoldButton>
@@ -62,7 +62,7 @@ export default function FaqPage() {
           <div className="mt-10 card-bento p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-lg font-semibold text-white">Votre situation est particulière ?</h2>
-              <p className="mt-1 text-sm text-[#B9C5E3]">Parlons-en 30 minutes, sans engagement.</p>
+              <p className="mt-1 text-sm text-[#B9C5E3]">Échangeons lors d&apos;un entretien en 2027, sans vente.</p>
             </div>
             <GoldButton href="/contact">Nous écrire</GoldButton>
           </div>

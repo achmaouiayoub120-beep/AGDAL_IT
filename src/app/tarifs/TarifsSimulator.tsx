@@ -3,27 +3,21 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Calculator } from "lucide-react";
-import { CARE_TIERS } from "@/content/v2";
+import { CARE_TIERS, carePrice } from "@/content/v2";
 
 function formatDh(value: number) {
   return new Intl.NumberFormat("fr-MA", { maximumFractionDigits: 0 }).format(value);
 }
 
+const GRID_POSTS = [5, 10, 12, 20, 30, 50, 100];
+
 export function TarifsSimulator() {
   const [posts, setPosts] = useState(12);
+  const [tierName, setTierName] = useState("Pro");
 
-  const result = useMemo(() => {
-    if (posts > 100) {
-      return {
-        tier: null,
-        monthly: null,
-        note: "Au-delà de 100 postes, le périmètre est étudié sur devis après diagnostic.",
-      };
-    }
-    const tier = CARE_TIERS.find((item) => posts <= item.maxPosts) ?? null;
-    const monthly = tier ? Number(tier.price.replace(/\s/g, "")) : null;
-    return { tier, monthly, note: tier ? `Formule recommandée pour ${posts} poste${posts > 1 ? "s" : ""}.` : "" };
-  }, [posts]);
+  const tier = CARE_TIERS.find((item) => item.name === tierName) ?? CARE_TIERS[1];
+  const monthly = useMemo(() => carePrice(tierName, posts), [tierName, posts]);
+  const from2029 = tierName === "Premium" || posts > 50;
 
   return (
     <div className="card-bento p-6 md:p-8">
@@ -32,12 +26,32 @@ export function TarifsSimulator() {
           <Calculator className="w-5 h-5" />
         </span>
         <div>
-          <h2 className="text-lg md:text-xl font-semibold text-white">Estimer mon budget Care</h2>
-          <p className="text-xs text-[#B9C5E3] mt-0.5">Estimation indicative, sans engagement.</p>
+          <h2 className="text-lg md:text-xl font-semibold text-white">Calculer mon prix AGDAL Care</h2>
+          <p className="text-xs text-[#B9C5E3] mt-0.5">Grille par poste, en DH HT par mois. Lancement envisagé en 2028.</p>
         </div>
       </div>
 
-      <label htmlFor="posts-range" className="block text-sm text-white font-medium">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Choisir une formule">
+        {CARE_TIERS.map((item) => (
+          <button
+            key={item.name}
+            type="button"
+            onClick={() => setTierName(item.name)}
+            aria-pressed={tierName === item.name}
+            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879] ${
+              tierName === item.name
+                ? "bg-[#F2B544] text-[#021328]"
+                : "border border-white/15 text-white hover:border-[#F2B544]/60"
+            }`}
+          >
+            {item.name}
+            {item.badge ? " · dès 2029" : ""}
+          </button>
+        ))}
+      </div>
+      <p className="mt-3 text-xs leading-relaxed text-[#B9C5E3]">{tier.formula}</p>
+
+      <label htmlFor="posts-range" className="mt-5 block text-sm text-white font-medium">
         Nombre de postes à couvrir
       </label>
       <div className="mt-2 flex items-center gap-4">
@@ -70,39 +84,79 @@ export function TarifsSimulator() {
       </div>
 
       <div className="mt-6 rounded-2xl border border-[#F2B544]/35 bg-[#03102A]/80 p-5" aria-live="polite">
-        {result.tier ? (
+        {monthly !== null ? (
           <>
             <div className="flex items-end justify-between gap-4 flex-wrap">
               <div>
-                <p className="mono-label text-[#F2B544]">AGDAL Care · {result.tier.name}</p>
+                <p className="mono-label text-[#F2B544]">AGDAL Care · {tier.name} · {posts} poste{posts > 1 ? "s" : ""}</p>
                 <p className="mt-1 text-3xl md:text-4xl font-bold text-white tabular-nums">
-                  {formatDh(result.monthly ?? 0)} <span className="text-base font-medium text-[#B9C5E3]">DH HT / mois</span>
+                  {formatDh(monthly)} <span className="text-base font-medium text-[#B9C5E3]">DH HT / mois</span>
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-xs text-[#B9C5E3]">{result.tier.sla}</p>
-                <p className="text-xs text-[#B9C5E3]">{result.tier.posts}</p>
+                <p className="text-xs text-[#B9C5E3]">{tier.sla}</p>
+                <p className="text-xs text-[#B9C5E3]">{tier.posts}</p>
               </div>
             </div>
             <p className="mt-3 text-xs text-[#B9C5E3]">
-              {result.note} Soit un ordre de grandeur de {formatDh((result.monthly ?? 0) * 12)} DH HT par an.
+              Soit {formatDh(monthly * 12)} DH HT par an. Mise en service : 100 DH HT par poste, minimum 500 DH HT.
+              Engagement de 12 mois, préavis de 2 mois.
             </p>
+            {from2029 && (
+              <p className="mt-3 inline-block rounded-full bg-[#F2B544] px-3 py-1 text-[11px] font-semibold text-[#021328]">
+                Disponible à partir de 2029 sous conditions
+              </p>
+            )}
           </>
         ) : (
           <div>
-            <p className="mono-label text-[#F2B544]">AGDAL Care · Sur devis</p>
-            <p className="mt-2 text-sm text-[#B9C5E3]">{result.note}</p>
+            <p className="mono-label text-[#F2B544]">AGDAL Care · Essentiel</p>
+            <p className="mt-2 text-sm text-[#B9C5E3]">
+              Essentiel est limité à 50 postes maximum. Au-delà, regardez la formule Pro
+              (plus de 50 postes : à partir de 2029 sous conditions).
+            </p>
           </div>
         )}
       </div>
 
+      <div className="mt-5 overflow-x-auto">
+        <table className="w-full text-left text-xs text-[#B9C5E3]">
+          <caption className="pb-2 text-left text-xs font-medium text-white">
+            Grille {tier.name} — exemples de prix DH HT / mois
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" className="py-1 pr-3 font-medium">Postes</th>
+              {GRID_POSTS.map((n) => (
+                <th key={n} scope="col" className="py-1 pr-3 font-medium tabular-nums">{n}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" className="py-1 pr-3 font-medium">DH HT/mois</th>
+              {GRID_POSTS.map((n) => {
+                const value = carePrice(tierName, n);
+                return (
+                  <td key={n} className="py-1 pr-3 tabular-nums">
+                    {value === null ? "—" : formatDh(value)}
+                  </td>
+                );
+              })}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <div className="mt-5 flex flex-wrap gap-3">
-        <Link
-          href="/contact?solution=AGDAL%20Care"
-          className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 text-sm focus-visible:outline-none"
-        >
-          Demander un devis <ArrowRight className="w-4 h-4" />
-        </Link>
+        {!from2029 && monthly !== null && (
+          <Link
+            href="/contact?solution=AGDAL%20Care"
+            className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 text-sm focus-visible:outline-none"
+          >
+            M&apos;inscrire pour le lancement <ArrowRight className="w-4 h-4" />
+          </Link>
+        )}
         <Link
           href="/solutions/agdal-care"
           className="btn-gold-outline inline-flex items-center gap-2 px-5 py-2.5 text-sm"
@@ -112,7 +166,9 @@ export function TarifsSimulator() {
       </div>
 
       <p className="mt-4 text-[11px] leading-relaxed text-[#B9C5E3]/75">
-        Tarifs indicatifs du Business Plan AGDAL IT, en dirhams hors taxes. Le devis définitif dépend du périmètre, du matériel et des options. TVA en sus le cas échéant.
+        Prix en dirhams hors taxes, selon la grille par poste ci-dessus. Support du lundi au vendredi,
+        9 h – 18 h, pas de support 24/24. Les délais de prise en charge sont des délais visés, mesurés
+        pendant 3 mois puis écrits dans les contrats. TVA en sus le cas échéant.
       </p>
     </div>
   );

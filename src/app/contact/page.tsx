@@ -24,7 +24,7 @@ import { CONTACT_CONTENT, SITE_CONFIG } from "@/content/site";
 export const metadata: Metadata = {
   title: "Contact & demande de devis",
   description:
-    "Contactez AGDAL IT à El Jadida, et à Casablanca dès l'ouverture de la première agence prévue, ou à distance partout au Maroc, pour un diagnostic BabScan, une infrastructure BabInfra ou un accompagnement AGDAL Care.",
+    "Projet en pré-création : inscrivez-vous pour le lancement envisagé en 2028, ou échangez avec l'équipe lors d'un entretien en 2027. Siège envisagé à El Jadida, axe Tanger–Casablanca–El Jadida.",
   alternates: { canonical: "/contact" },
 };
 
@@ -35,7 +35,7 @@ export default async function ContactPage({
 }) {
   const { solution, formule } = await searchParams;
   const defaultMessage = formule
-    ? `Bonjour, je souhaite un devis pour la formule AGDAL Care ${formule}.`
+    ? `Bonjour, je souhaite m'inscrire pour le lancement (formule AGDAL Care ${formule} envisagée).`
     : undefined;
   const { hero } = CONTACT_CONTENT;
   const { contact } = SITE_CONFIG;
@@ -81,7 +81,7 @@ export default async function ContactPage({
                 <OutlineGoldButton href="/demo">Estimer ma résilience</OutlineGoldButton>
               </div>
               <p className="mt-8 max-w-2xl border-l-2 border-[#F2B544]/60 pl-3.5 text-[13px] font-medium leading-relaxed text-[#D7E0F1]">
-                Réponse sous 48 h ouvrées · À distance ou sur site · El Jadida et Casablanca
+                Projet en pré-création · préparation en 2027 · lancement envisagé en 2028
               </p>
               <p className="mt-4 text-xs leading-relaxed text-[#B9C5E3]">
                 Visuel d&apos;illustration — projet en pré-création, aucun client réel représenté.
@@ -111,7 +111,7 @@ export default async function ContactPage({
               </div>
               <div className="flex gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B544]" aria-hidden="true" />
-                <div><dt className="font-semibold text-white">Implantation envisagée</dt><dd>El Jadida, siège envisagé · Casablanca, première agence prévue</dd></div>
+                <div><dt className="font-semibold text-white">Implantation envisagée</dt><dd>Siège envisagé à El Jadida · axe Tanger–Casablanca–El Jadida · agence à Casablanca étudiée après 2030</dd></div>
               </div>
             </dl>
             <p className="mt-5 text-xs leading-relaxed text-[#B9C5E3]">Projet en pré-création — validation académique.</p>
@@ -200,7 +200,7 @@ export default async function ContactPage({
                   </p>
                   <p>{contact.hours}</p>
                   <p className="mt-1 text-[11.5px] leading-relaxed text-[#B9C5E3]/65">
-                    Les délais de réponse et les SLA s&apos;appliquent sur ces heures ouvrées.
+                    Le support est prévu sur ces heures ouvrées, du lundi au vendredi. Pas de support 24/24.
                   </p>
                 </div>
               </div>
@@ -215,11 +215,11 @@ export default async function ContactPage({
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-mono text-[10px] text-[#FFD879]">02</span>
-                  Échange de cadrage de 30 minutes, à distance ou sur site.
+                  En 2027 : entretien pour comprendre vos besoins, sans vente.
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-mono text-[10px] text-[#FFD879]">03</span>
-                  Scan gratuit de 60 minutes ou devis clair selon votre demande.
+                  À partir de 2028 : BabScan gratuit de 60 minutes, synthèse de 2 pages sous 48 h ouvrées.
                 </li>
               </ol>
             </div>
@@ -240,8 +240,7 @@ export default async function ContactPage({
               </div>
             </div>
             <p className="mt-4 text-[13px] leading-relaxed text-[#B9C5E3]">
-              Plus votre message est précis, plus notre réponse sera utile. Aucun engagement avant le
-              diagnostic.
+              Les BabScan commenceront en 2028. En attendant, inscrivez-vous pour le lancement ou demandez un entretien en 2027 : plus votre message est précis, plus notre réponse sera utile.
             </p>
             <div className="mt-5">
               <ContactForm defaultSolution={solution} defaultMessage={defaultMessage} />
@@ -276,11 +275,11 @@ export default async function ContactPage({
 
             <div className="mt-6 space-y-2 border-t border-white/10 pt-5 text-[12.5px] leading-relaxed text-[#B9C5E3]">
               <p>
-                <span className="font-medium text-white">Sur site :</span> El Jadida (siège envisagé) ; Casablanca, première agence prévue.
+                <span className="font-medium text-white">Sur site :</span> axe Tanger–Casablanca–El Jadida, siège envisagé à El Jadida. Agence à Casablanca étudiée après 2030.
               </p>
               <p>
-                <span className="font-medium text-white">À distance :</span> partout au Maroc pour le
-                diagnostic et le suivi.
+                <span className="font-medium text-white">Calendrier :</span> préparation en 2027 sans
+                vente, création et lancement envisagés en 2028.
               </p>
             </div>
 
@@ -310,18 +309,17 @@ export default async function ContactPage({
         <div className="relative z-10 mx-auto flex max-w-[1000px] flex-col items-center gap-6 px-6 text-center md:px-10">
           <p className="mono-label inline-flex items-center gap-2 text-[#F2B544]">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            Ou commencez simplement par un Scan
+            Ou inscrivez-vous pour le lancement
           </p>
           <h2 className="display-section font-bold text-white">
-            60 minutes pour voir <span className="font-serif-editorial font-normal dawn-text">clair.</span>
+            Échangeons en 2027, <span className="font-serif-editorial font-normal dawn-text">démarrons en 2028.</span>
           </h2>
           <p className="max-w-xl text-[14.5px] leading-relaxed text-[#B9C5E3]">
-            Le diagnostic BabScan est gratuit, non intrusif et sans engagement. Vous repartez avec un
-            indice de résilience et trois priorités concrètes.
+            Les BabScan commenceront en 2028 : gratuits, non intrusifs, 60 minutes, synthèse de 2 pages sous 48 h ouvrées. En 2027, nous invitons les entreprises à un entretien, sans vente.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <GoldButton href="/contact?solution=BabScan">Réserver mon Scan gratuit</GoldButton>
-            <OutlineGoldButton href="/solutions">Voir les solutions</OutlineGoldButton>
+            <GoldButton href="/contact?solution=BabScan">M&apos;inscrire pour le lancement</GoldButton>
+            <OutlineGoldButton href="#formulaire">Échanger avec l&apos;équipe — entretien 2027</OutlineGoldButton>
           </div>
         </div>
       </section>

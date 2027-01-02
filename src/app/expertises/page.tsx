@@ -31,7 +31,7 @@ const PILLAR_ICONS = {
 const WHY_STATS = [
   { icon: Rocket, value: "6", label: "associés" },
   { icon: Handshake, value: "5", label: "offres" },
-  { icon: MapPin, value: "Maroc", label: "Proximité locale" },
+  { icon: MapPin, value: "El Jadida", label: "Siège envisagé" },
   { icon: Star, value: "1", label: "contrat unique" },
 ];
 
@@ -52,10 +52,10 @@ export default function ExpertisesPage() {
         eyebrow="Expertises & technologies"
         title="Une expertise complète pour un numérique sécurisé."
         highlightWords={["sécurisé."]}
-        description="AGDAL IT, projet en pré-création, prépare des infrastructures lisibles et évolutives pour les PME marocaines, en étudiant les technologies adaptées à chaque socle."
+        description="AGDAL IT, projet en pré-création et validation académique, prépare des infrastructures lisibles pour les PME de l'axe Tanger–Casablanca–El Jadida. Préparation en 2027, lancement envisagé en 2028."
         meta="Technologies étudiées ou envisagées, citées à titre indicatif — sans partenariat officiel ni certification éditeur revendiqués."
       >
-        <GoldButton href="/contact">Échanger sur votre socle</GoldButton>
+        <GoldButton href="/contact">Échanger avec l&apos;équipe — entretien 2027</GoldButton>
         <OutlineGoldButton href="#piliers">Explorer les quatre piliers</OutlineGoldButton>
       </PageHero>
 

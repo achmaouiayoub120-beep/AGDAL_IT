@@ -187,7 +187,7 @@ export function Navbar() {
             href="/contact?solution=BabScan"
             className="btn-gold hidden md:inline-flex items-center gap-1.5 px-4 py-2.5 text-[13px] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD879]"
           >
-            BabScan gratuit
+            M&apos;inscrire pour le lancement
           </Link>
           <Link prefetch={false}
             href="/espace-client/login"

@@ -179,8 +179,7 @@ export default function AboutPage() {
                 ))}
               </ul>
               <p className="mt-4 text-xs leading-relaxed text-[#B9C5E3]">
-                Rôles décidés collectivement, à confirmer par l&apos;équipe. Projet en pré-création —
-                validation académique, encadré par Pr Mehdi GHARRAFI.
+                Un seul gérant : Ayoub Achmaoui. Comptabilité confiée à un cabinet externe, à choisir. Projet en pré-création, validation académique, encadré par Pr Mehdi GHARRAFI.
               </p>
             </aside>
           </div>
@@ -290,10 +289,10 @@ export default function AboutPage() {
                 <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" /> Ancrage
               </span>
               <p className="mt-2 text-lg font-semibold leading-tight tracking-[-0.02em] text-white md:text-xl">
-                El Jadida — Casablanca
+                Tanger–Casablanca–El Jadida
               </p>
               <p className="mt-1.5 text-xs leading-snug text-[#B9C5E3]">
-                Zone de proximité, puis Maroc à distance
+                Siège envisagé à El Jadida · agence Casablanca étudiée après 2030
               </p>
             </div>
           </div>
@@ -344,7 +343,7 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="mt-5 text-[11px] leading-relaxed text-[#B9C5E3]/60">
-            Rôles décidés collectivement et écrits ici tels quels. Initiales typographiques : aucun visage inventé ; des portraits professionnels viendront après la création.
+            Rôles écrits ici tels quels, un seul gérant. Initiales typographiques : aucun visage inventé ; des portraits professionnels viendront après la création envisagée en 2028.
           </p>
         </div>
       </section>
@@ -395,7 +394,7 @@ export default function AboutPage() {
               href="/contact"
               className="inline-flex items-center gap-2 text-sm font-medium text-[#FFD879] transition-colors hover:text-white"
             >
-              Échanger avec l&apos;équipe <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Échanger avec l&apos;équipe — entretien 2027 <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

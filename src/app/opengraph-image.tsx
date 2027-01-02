@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "AGDAL IT — Votre entreprise a un angle mort. Nous l'éclairons. Scan BabScan gratuit de 60 minutes.";
+  "AGDAL IT — Projet en pré-création. BabScan gratuit de 60 minutes dès 2028.";
 export const size = {
   width: 1200,
   height: 630,
@@ -123,7 +123,7 @@ export default function OpengraphImage() {
             }}
           >
             <div style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: "#FFD879", display: "flex" }} />
-            El Jadida — Casablanca
+            Axe Tanger–Casablanca–El Jadida
           </div>
           <div
             style={{
@@ -155,7 +155,7 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", gap: 12 }}>
-            {["BabScan · Scan gratuit 60 min", "BabInfra", "AGDAL Care", "AGDAL Academy"].map((label, index) => (
+            {["BabScan gratuit dès 2028", "BabInfra", "AGDAL Care", "AGDAL Academy"].map((label, index) => (
               <div
                 key={label}
                 style={{

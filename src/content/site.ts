@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
   contact: {
     addressLines: [
       "Siège envisagé : El Jadida",
-      "Casablanca : première agence prévue",
+      "Axe Tanger–Casablanca–El Jadida · agence à Casablanca étudiée après 2030",
       "Maroc",
     ],
     phone: "+212 6 29 14 95 33",
@@ -98,11 +98,11 @@ export const SITE_CONFIG = {
         },
         {
           label: "Feuille de route",
-          description: "De 2026 à 2031 : jalons et objectifs",
+          description: "Préparation en 2027, lancement envisagé en 2028",
           href: "/feuille-de-route",
         },
         {
-          label: "Dossier & Business Plan",
+          label: "Dossier & rapport de projet",
           description: "Lecture guidée et PDF complet",
           href: "/dossier",
         },
@@ -187,21 +187,21 @@ export const HOME_CONTENT = {
       },
       {
         id: "market",
-        value: "144M$",
-        label: "Marché Cyber 2025 (ordre de grandeur)",
-        tooltip: "Estimation sectorielle du marché marocain de la cybersécurité en 2025 (ordre de grandeur).",
+        value: "144,6 M$",
+        label: "Marché cyber marocain 2025",
+        tooltip: "Estimation Mordor Intelligence : 144,6 M$ en 2025, 238,1 M$ visés en 2031.",
       },
       {
         id: "projects",
-        value: "160+",
-        label: "Projets/an — objectif 2031",
-        tooltip: "Objectif prévisionnel du Business Plan à l'horizon N+4 (2031), non un réalisé.",
+        value: "25",
+        label: "Abonnés Care visés fin 2030",
+        tooltip: "Objectif prévisionnel du rapport de projet 2026–2027, non un réalisé.",
       },
       {
         id: "quality",
-        value: "Engagement",
-        label: "de moyens et de délais",
-        tooltip: "Engagement de moyens, de rigueur documentée et de délais contractuels sur les livrables.",
+        value: "2027",
+        label: "Préparation, sans vente",
+        tooltip: "Projet en pré-création, validation académique. Création et lancement envisagés en 2028.",
       },
     ],
     scriptQuote: "Innover aujourd'hui, protéger demain.",
@@ -254,58 +254,57 @@ export const ABOUT_CONTENT = {
     description:
       "Six associés du Bachelor CSTC de l’EST Sidi Bennour, chacun responsable d’un pôle. Pas de titres inventés : des rôles écrits, assumés en public.",
     cta: "Rencontrer l'équipe",
-    // TODO(legal): Les titres de poste affichés suivent les maquettes ; selon le Business Plan, l'affectation définitive des fonctions est une décision collective de l'équipe.
     members: [
       {
         id: "p1",
         name: "Ayoub Achmaoui",
-        role: "Cybersécurité & Cloud — co-gérant technique",
+        role: "Gérant — direction et finance",
         photo: "/assets/team-01.jpg",
-        bio: "Membre fondateur — filière Cybersécurité et Technologies Cloud. Diagnostic, durcissement et architecture Cloud.",
+        bio: "Membre fondateur — filière Cybersécurité et Technologies Cloud. Direction du projet et finances. Seul gérant.",
         github: "https://github.com/achmaouiayoub120-beep",
         // linkedin: à ajouter quand l'URL réelle sera fournie (idem pour les 5 autres membres).
       },
       {
         id: "p2",
         name: "Amira Dolf",
-        role: "Commerce & Partenariats",
+        role: "Administration, contrats et factures",
         photo: "/assets/team-02.jpg",
-        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Relation PME et partenariats en cours d’évaluation.",
+        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Administration, contrats, factures et lien avec le cabinet comptable externe, à choisir.",
       },
       {
         id: "p3",
         name: "Aicha El Mahdaoui",
-        role: "Support & Parc",
+        role: "Ressources humaines et suivi client",
         photo: "/assets/team-03.jpg",
-        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Assistance, inventaire et suivi du parc.",
+        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Ressources humaines et suivi des clients.",
       },
       {
         id: "p4",
         name: "Widad El Gharzaz",
-        role: "Formation & Qualité",
+        role: "Marketing, communication et Academy",
         photo: "/assets/team-04.jpg",
-        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Sensibilisation des équipes et contrôle qualité.",
+        bio: "Membre cofondatrice — filière Cybersécurité et Technologies Cloud. Marketing, communication et ateliers AGDAL Academy.",
       },
       {
         id: "p5",
-        name: "Moadh Elkamel",
-        role: "Systèmes & Réseaux",
+        name: "Mouadh Elkamel",
+        role: "Technique et laboratoire",
         photo: "/assets/team-05.jpg",
-        bio: "Membre fondateur — filière Cybersécurité et Technologies Cloud. Réseaux, serveurs et connectivité.",
+        bio: "Membre fondateur — filière Cybersécurité et Technologies Cloud. Technique, réseaux, serveurs et laboratoire AGDAL Lab.",
       },
       {
         id: "p6",
         name: "Abdelhamid Chagdaly",
-        role: "Direction & Finance — gérant",
+        role: "Commerce et cybersécurité",
         photo: "/assets/team-06.jpg",
-        bio: "Membre fondateur — filière Cybersécurité et Technologies Cloud. Pilotage, finances et engagements écrits.",
+        bio: "Membre fondateur — filière Cybersécurité et Technologies Cloud. Commerce et cybersécurité.",
       },
     ] as TeamMember[],
   },
   story: {
     title: "Notre histoire & notre engagement",
     paragraphs: [
-      "Née à El Jadida au sein de la filière Cybersécurité et Technologies Cloud, l'initiative AGDAL IT part d'un constat concret : les PME marocaines de 5 à 100 postes utilisent des outils numériques critiques sans toujours disposer d'une équipe dédiée pour relier diagnostic, matériel, sauvegardes testées et suivi continu.",
+      "Née à El Jadida au sein de la filière Cybersécurité et Technologies Cloud, l'initiative AGDAL IT part d'un constat concret : les PME marocaines utilisent des outils numériques critiques sans toujours disposer d'une équipe dédiée pour relier diagnostic, matériel, sauvegardes testées et suivi. Projet en pré-création, validation académique : préparation en 2027 sans vente, création et lancement envisagés en 2028, siège envisagé à El Jadida sur l'axe Tanger–Casablanca–El Jadida.",
       "Notre approche repose sur un principe simple : « Le matériel ouvre la porte, l'abonnement la garde. » Nous privilégions la clarté des périmètres, les autorisations préalables écrites et la preuve régulière plutôt que les promesses irréalistes.",
     ],
   },
@@ -348,12 +347,12 @@ export const EXPERTISES_CONTENT = {
       image: "/assets/real/bureau-pme-maroc.webp",
       iconKey: "shield" as const,
       bullets: [
-        "Diagnostic non intrusif",
+        "Diagnostic non intrusif BabScan",
         "Protection des infrastructures",
-        "Conformité loi 09-08",
+        "Sensibilisation des équipes",
       ],
       detail:
-        "Évaluation des risques, durcissement des postes et serveurs, mise en place de la double authentification (MFA), tests de restauration trimestriels et alignement loi 09-08. Scan non intrusif par défaut ; tests d'intrusion uniquement sur autorisation écrite et périmètre défini.",
+        "Diagnostic non intrusif, durcissement des postes et serveurs, double authentification (MFA) et tests de restauration selon la formule Care. L'audit approfondi, le test d'intrusion et le conseil juridique (dont la loi 09-08) sont des prestations externes, uniquement avec l'accord du client.",
     },
     {
       id: "cloud",
@@ -377,25 +376,25 @@ export const EXPERTISES_CONTENT = {
       iconKey: "network" as const,
       bullets: [
         "Réseaux d'entreprise",
-        "Supervision & Monitoring",
-        "Solutions SD-WAN",
+        "Wi-Fi professionnel et pare-feu",
+        "Supervision selon la formule Care",
       ],
       detail:
-        "Segmentation LAN/VLAN, sécurisation Wi-Fi professionnel, pare-feu nouvelle génération, VPN inter-sites et supervision continue des équipements.",
+        "Segmentation LAN/VLAN, sécurisation Wi-Fi professionnel, pare-feu et VPN. Le câblage, la fibre et la téléphonie IP sont des prestations externes, uniquement avec l'accord du client.",
     },
     {
       id: "services-manages",
       title: "Services Managés",
-      tagline: "Un support fiable, en continu.",
+      tagline: "Un support du lundi au vendredi, 9 h – 18 h.",
       image: "/assets/real/confiance-partenariat.webp",
       iconKey: "settings" as const,
       bullets: [
-        "Support à délais contractuels (4 h / 1 h)",
-        "Maintenance proactive",
-        "Conseil & Accompagnement",
+        "Prise en charge visée : 8 h, 4 h ou 2 h ouvrées",
+        "Maintenance planifiée",
+        "Rapport mensuel lisible",
       ],
       detail:
-        "Suivi des tickets via votre Espace Client, maintenance préventive planifiée, mises à jour maîtrisées et rapports mensuels lisibles.",
+        "Suivi des tickets, maintenance préventive planifiée, mises à jour maîtrisées et rapport mensuel lisible. Les délais sont des délais visés, mesurés pendant 3 mois puis écrits dans les contrats. Pas de support 24/24.",
     },
   ],
   technologies: {
@@ -532,14 +531,14 @@ export const RESOURCES_CONTENT = {
   },
   academyCard: {
     title: "AGDAL Academy",
-    description: "Formations et ateliers pour renforcer vos compétences IT.",
+    description: "Ateliers de sensibilisation inclus dans AGDAL Care Pro et Premium.",
     cta: "Découvrir la formation",
   },
   benefits: [
     { icon: "book", label: "Expertise locale au Maroc" },
     { icon: "shield", label: "Conseils sourcés et vérifiables" },
     { icon: "handshake", label: "Accompagnement personnalisé" },
-    { icon: "headset", label: "Support à délais contractuels (4 h / 1 h)" },
+    { icon: "headset", label: "Support lundi–vendredi, 9 h – 18 h" },
   ],
   quote: {
     before: "« Une connaissance partagée pour une ",

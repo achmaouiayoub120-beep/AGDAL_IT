@@ -348,7 +348,7 @@ export function CostSimulator() {
               href="/contact?solution=BabScan"
               className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm"
             >
-              Réserver mon Scan gratuit <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              M&apos;inscrire pour le lancement <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               href="/tarifs"

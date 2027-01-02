@@ -56,7 +56,7 @@ export default async function ServicesPage() {
             <span className="p-ico"><ShieldCheck className="w-[18px] h-[18px]" /></span>
             <div>
               <p className="text-sm font-semibold">Aucun service actif pour le moment</p>
-              <p className="text-xs portal-muted leading-relaxed mt-0.5">AGDAL IT est en pré-création. Commencez par le BabScan gratuit : 60 minutes, synthèse sous 48 h ouvrées, indice de résilience /100 documenté.</p>
+              <p className="text-xs portal-muted leading-relaxed mt-0.5">AGDAL IT est en pré-création, validation académique. Le BabScan gratuit (60 minutes, synthèse de 2 pages sous 48 h ouvrées) commencera en 2028.</p>
               <Link href="/solutions/babscan" className="inline-flex items-center gap-1.5 mt-2 text-xs font-bold portal-accent hover:underline">Découvrir BabScan <ArrowRight className="w-3.5 h-3.5" /></Link>
             </div>
           </div>

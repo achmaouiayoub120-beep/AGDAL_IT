@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const PRINCIPLES = [
-  { title: "Diagnostic d'abord", text: "Rien n'est proposé sans comprendre votre socle. Le BabScan gratuit de 60 minutes est le point de départ, et il peut conclure qu'aucune action critique n'est nécessaire." },
+  { title: "Diagnostic d'abord", text: "Rien n'est proposé sans comprendre votre socle. Le BabScan gratuit de 60 minutes, à partir de 2028, est le point de départ, et il peut conclure qu'aucune action critique n'est nécessaire." },
   { title: "Périmètre écrit", text: "Chaque intervention repose sur un devis clair, une autorisation préalable et des livrables identifiables. Pas de régie ouverte, pas d'engagement caché." },
   { title: "Preuves, pas promesses", text: "Synthèse lisible, recette signée, rapport mensuel : nous documentons ce qui a été fait, pas ce que nous espérons." },
 ];
@@ -24,11 +24,11 @@ export default function SolutionsPage() {
     <SiteShell>
       <PageHero
         eyebrow="Nos solutions"
-        title="Cinq offres, un parcours, un seul interlocuteur."
-        description="Du premier diagnostic au suivi contractuel, une étape à la fois, sans jargon et sans engagement caché."
-        meta="Siège envisagé à El Jadida ; Casablanca, première agence prévue. Diagnostic et suivi possibles à distance partout au Maroc."
+        title="Cinq offres, un parcours lisible."
+        description="Du premier diagnostic au suivi mensuel, une étape à la fois, sans jargon. Projet en pré-création : préparation en 2027, lancement envisagé en 2028."
+        meta="Siège envisagé à El Jadida, axe Tanger–Casablanca–El Jadida. Agence à Casablanca étudiée après 2030."
       >
-        <GoldButton href="/contact?solution=BabScan">Réserver mon BabScan gratuit</GoldButton>
+        <GoldButton href="/contact?solution=BabScan">M&apos;inscrire pour le lancement</GoldButton>
         <OutlineGoldButton href="#catalogue">Explorer les cinq offres</OutlineGoldButton>
       </PageHero>
 
@@ -90,18 +90,18 @@ export default function SolutionsPage() {
         <div aria-hidden="true" className="hero-bg pointer-events-none absolute inset-0" />
         <div className="relative z-10 mx-auto max-w-[900px] px-6 text-center md:px-10">
           <h2 className="display-section font-bold text-white">
-            Commencez par un BabScan gratuit de 60 minutes.
+            Inscrivez-vous pour le lancement de 2028.
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#B9C5E3]">
-            Aucun engagement. Une synthèse claire sous 48 h ouvrées.
+            Les BabScan commenceront en 2028 : 60 minutes, synthèse de 2 pages sous 48 h ouvrées. En 2027, entretien sans vente.
             Si aucune action critique n&apos;est nécessaire, nous vous le dirons aussi.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <GoldButton href="/contact?solution=BabScan">Réserver mon BabScan gratuit</GoldButton>
+            <GoldButton href="/contact?solution=BabScan">M&apos;inscrire pour le lancement</GoldButton>
             <OutlineGoldButton href="/trust-center">Consulter le Trust Center</OutlineGoldButton>
           </div>
           <p className="mt-6 text-sm text-[#B9C5E3]">
-            Aucune certification ISO 27001, aucun partenariat officiel et aucun support 24/7 ne sont revendiqués.
+            Aucune certification ISO 27001, aucun partenariat officiel et aucun support 24/24 ne sont revendiqués.
           </p>
         </div>
       </section>

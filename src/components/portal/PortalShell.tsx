@@ -114,14 +114,14 @@ export function PortalShell({ userName, userRole, userRoleType = "client", userA
               <Headphones className="w-4 h-4" style={{ color: "#F2B544" }} /> {isAdmin ? "Supervision support" : "Besoin d\u2019aide ?"}
             </div>
             <p className="text-[11.5px] leading-relaxed" style={{ color: "#C3CFE8" }}>
-              {isAdmin ? "Traitez les tickets de tous les comptes et suivez les demandes entrantes." : "Réponse selon les délais de votre formule : 4 h ouvrées Essentiel, 1 h Premium."}
+              {isAdmin ? "Traitez les tickets de tous les comptes et suivez les demandes entrantes." : "Prise en charge visée selon votre formule : 8 h ouvrées Essentiel, 4 h Pro, 2 h Premium, lundi–vendredi 9 h – 18 h."}
             </p>
             <Link href="/espace-client/support" className="btn-gold w-full min-h-[40px] px-3 text-xs inline-flex items-center justify-center">
               {isAdmin ? "Ouvrir les actions support" : "Contacter le support"}
             </Link>
           </div>
           <p className="mt-4 text-center text-[10.5px] tracking-[.18em] uppercase" style={{ color: "#8FA3C8" }}>
-            El Jadida · Casablanca
+            Axe Tanger–Casablanca–El Jadida
           </p>
         </div>
       </aside>

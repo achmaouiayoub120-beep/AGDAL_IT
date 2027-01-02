@@ -26,7 +26,7 @@ interface DashboardProps {
 }
 
 const OFFERS = [
-  { slug: "babscan", name: "BabScan", desc: "Pré-diagnostic gratuit 60 min, synthèse 48 h ouvrées, indice /100.", icon: ShieldCheck },
+  { slug: "babscan", name: "BabScan", desc: "Diagnostic gratuit 60 min dès 2028, synthèse de 2 pages sous 48 h ouvrées, indice /100.", icon: ShieldCheck },
   { slug: "babinfra", name: "BabInfra", desc: "Équipements, réseaux, serveur, firewall et Cloud, sur devis.", icon: Cloud },
   { slug: "agdal-lab", name: "AGDAL Lab", desc: "Préparation, pré-configuration et tests avant déploiement.", icon: Layers },
   { slug: "agdal-care", name: "AGDAL Care", desc: "Assistance, supervision, maintenance et sauvegardes.", icon: Headphones },
@@ -95,7 +95,7 @@ export function DashboardClient({ user, tickets, services, invoices, notificatio
           <div className="flex flex-wrap gap-3 mt-5">
             <Link href={isAdmin ? "/espace-client/tickets" : "/solutions/babscan"}
               className="btn-gold min-h-[44px] px-5 inline-flex items-center gap-2 text-sm">
-              {isAdmin ? "Traiter les tickets" : "Demander mon BabScan gratuit"} <ArrowRight className="w-4 h-4" />
+              {isAdmin ? "Traiter les tickets" : "M'inscrire pour le lancement"} <ArrowRight className="w-4 h-4" />
             </Link>
             <Link href="/contact" className="btn-gold-outline min-h-[44px] px-5 inline-flex items-center text-sm">
               Contact direct
@@ -258,7 +258,7 @@ export function DashboardClient({ user, tickets, services, invoices, notificatio
           <div className="mt-3 rounded-2xl p-4" style={{ background: "var(--p-chip)", border: "1px solid var(--p-border)" }}>
             <p className="text-xs leading-relaxed portal-muted">
               <FileCheck2 className="w-3.5 h-3.5 inline portal-accent mr-1" />
-              AGDAL IT est en <strong>pré-création</strong> (El Jadida, première agence prévue à Casablanca).
+              AGDAL IT est en <strong>pré-création, validation académique</strong> (siège envisagé à El Jadida, axe Tanger–Casablanca–El Jadida ; lancement envisagé en 2028).
               Aucun contrat, aucune facture, aucun indice n&apos;est simulé dans cet espace.
             </p>
           </div>

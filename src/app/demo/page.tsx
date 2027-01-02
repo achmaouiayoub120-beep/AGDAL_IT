@@ -20,9 +20,9 @@ export default function DemoPage() {
         title="Quelle est votre résilience cyber aujourd'hui ?"
         highlightWords={["résilience", "cyber"]}
         description="Répondez à dix questions concrètes sur vos sauvegardes, vos accès, votre réseau et votre capacité de réaction. Le résultat reste dans votre navigateur."
-        meta="Auto-évaluation pédagogique, sans collecte de données. Pour un diagnostic complet et documenté, réservez un Scan BabScan gratuit de 60 minutes."
+        meta="Auto-évaluation pédagogique, sans collecte de données. Le BabScan gratuit de 60 minutes commencera en 2028 : inscrivez-vous pour le lancement."
       >
-        <GoldButton href="/contact?solution=BabScan">Réserver mon Scan gratuit</GoldButton>
+        <GoldButton href="/contact?solution=BabScan">M&apos;inscrire pour le lancement</GoldButton>
         <OutlineGoldButton href="/tarifs">Voir les tarifs</OutlineGoldButton>
       </PageHero>
 

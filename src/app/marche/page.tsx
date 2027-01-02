@@ -8,7 +8,7 @@ import { MARKET_FACTS, MARKET_SEGMENTS } from "@/content/v2";
 export const metadata: Metadata = {
   title: "Marché & opportunité",
   description:
-    "380 230 entreprises actives au Maroc, marché cyber estimé à 144 M$ en 2025 : lecture prudente du marché et zone de lancement El Jadida – Casablanca.",
+    "Marché total théorique d'environ 20 900 PME (501,6 M DH/an), axe Tanger–Casablanca–El Jadida d'environ 13 500 PME (324 M DH/an), objectif de 25 abonnés fin 2030.",
   alternates: { canonical: "/marche" },
 };
 
@@ -19,7 +19,7 @@ export default function MarchePage() {
         eyebrow="Marché & opportunité"
         title="Un marché immense. Une approche de proximité."
         highlightWords={["immense.", "proximité."]}
-        description="Les PME marocaines se digitalisent plus vite qu'elles ne se sécurisent. Nous commençons par une zone que nous connaissons, avec un diagnostic accessible et des preuves locales."
+        description="Les PME marocaines se digitalisent plus vite qu'elles ne se sécurisent. Nous visons l'axe Tanger–Casablanca–El Jadida, siège envisagé à El Jadida, avec un diagnostic accessible à partir de 2028."
         meta="Les données de marché sont des ordres de grandeur ou des estimations. Elles sont citées avec leur source et leur niveau de vérification."
       >
         <GoldButton href="/sources">Consulter les sources</GoldButton>
@@ -60,17 +60,17 @@ export default function MarchePage() {
                 ))}
               </div>
               <p className="mt-5 text-xs text-[#B9C5E3]/70 border-l-2 border-[#F2B544]/40 pl-3">
-                Nous ne publions pas de pourcentage de part de marché tant que l&apos;enquête terrain et le recensement des PME de la zone ne sont pas finalisés.
+                Ces montants sont théoriques : ils supposent 2 000 DH par mois et par PME. 20 à 25 entretiens avec des entreprises sont prévus en 2027 pour confronter ces hypothèses au terrain.
               </p>
             </div>
 
             <div className="card-bento p-6 md:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <h2 className="text-lg font-semibold text-white">Zone de lancement</h2>
+                <h2 className="text-lg font-semibold text-white">Axe visé</h2>
                 <span className="mono-label text-[#B9C5E3]">Schéma illustratif</span>
               </div>
               <p className="text-xs text-[#B9C5E3] mb-4">
-                El Jadida comme siège envisagé, Casablanca comme première agence prévue, puis le Maroc à distance à partir de N+3 (objectif).
+                Siège envisagé à El Jadida, sur l&apos;axe Tanger–Casablanca–El Jadida. Une agence à Casablanca serait étudiée après 2030, selon les résultats réels.
               </p>
               <svg
                 viewBox="0 0 400 420"
@@ -80,7 +80,7 @@ export default function MarchePage() {
               >
                 <title id="maroc-title">Carte illustrative du Maroc</title>
                 <desc id="maroc-desc">
-                  Schéma non cartographique montrant la zone de lancement El Jadida, puis Casablanca, et les principales villes.
+                  Schéma non cartographique montrant l&apos;axe Tanger–Casablanca–El Jadida et les principales villes.
                 </desc>
                 <defs>
                   <radialGradient id="glow" cx="50%" cy="50%" r="50%">
@@ -127,14 +127,26 @@ export default function MarchePage() {
             </div>
           </div>
 
-          <div className="mt-12 card-bento p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="mt-12 card-bento p-6 md:p-8">
+            <p className="mono-label text-[#F2B544]">Marché actif observé</p>
+            <h2 className="mt-3 text-lg md:text-xl font-bold text-white">Ce que montrent les appels d&apos;offres, et ce qu&apos;ils ne prouvent pas.</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#B9C5E3] max-w-3xl">
+              3 393 avis d&apos;information informatique au Maroc sur 12 mois, relevés sur BidTender au
+              1er janvier 2027 <SourceLink id="S17" />. Sur 104 annonces lues, 53 correspondent
+              approximativement à notre périmètre. Attention : ces avis sont surtout publics, ils ne
+              prouvent pas la demande des PME privées. Seconde source de recoupement : Marché Facile{" "}
+              <SourceLink id="S18" />.
+            </p>
+          </div>
+
+          <div className="mt-6 card-bento p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
             <div>
-              <h2 className="text-lg md:text-xl font-bold text-white">Vous êtes une PME de la zone ?</h2>
+              <h2 className="text-lg md:text-xl font-bold text-white">Vous êtes une PME de l&apos;axe Tanger–Casablanca–El Jadida ?</h2>
               <p className="mt-1.5 text-sm text-[#B9C5E3] max-w-xl">
-                Nous cherchons des entreprises pilotes pour documenter notre impact local. Le Scan est gratuit et sans engagement.
+                Nous vous invitons à un entretien en 2027 pour comprendre vos besoins, sans vente. Les BabScan commenceront en 2028.
               </p>
             </div>
-            <GoldButton href="/contact?solution=BabScan">Réserver mon Scan gratuit</GoldButton>
+            <GoldButton href="/contact?solution=BabScan">M&apos;inscrire pour le lancement</GoldButton>
           </div>
         </div>
       </section>

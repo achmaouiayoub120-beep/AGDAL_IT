@@ -56,7 +56,7 @@ export function PageHero({
               </div>
               {!aside && (
                 <span className="mono-label hidden text-[10px] text-[#B9C5E3] sm:inline">
-                  AGDAL IT · El Jadida — Casablanca
+                  AGDAL IT · Axe Tanger–Casablanca–El Jadida
                 </span>
               )}
             </div>

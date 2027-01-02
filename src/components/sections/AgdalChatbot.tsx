@@ -5,10 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 type Message = { role: "user" | "model"; text: string };
 
 const GREETING =
-  "Bonjour et bienvenue chez **AGDAL IT**. Je réponds à vos questions sur nos cinq offres — à commencer par le **BabScan gratuit de 60 minutes**, synthèse sous 48 h ouvrées. Que souhaitez-vous savoir ?";
+  "Bonjour et bienvenue chez **AGDAL IT**, projet en pré-création. Préparation en 2027 sans vente, lancement envisagé en 2028 avec le **BabScan gratuit de 60 minutes**. Que souhaitez-vous savoir ?";
 
 const SUGGESTIONS = [
-  "Le BabScan est-il vraiment gratuit ?",
+  "Quand le BabScan commencera-t-il ?",
   "Quels sont les tarifs d'AGDAL Care ?",
   "Que comprend AGDAL Lab ?",
   "Où êtes-vous implantés ?",
@@ -229,7 +229,7 @@ export function AgdalChatbot() {
                   }
                 }}
                 rows={2}
-                placeholder="Ex. : le BabScan est-il vraiment gratuit ?"
+                placeholder="Ex. : quels sont les prix AGDAL Care ?"
                 className="min-h-[48px] flex-1 resize-none rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
               />
               <button

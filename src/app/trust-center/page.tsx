@@ -32,7 +32,7 @@ export default function TrustCenterPage() {
         title="Ce que nous avons fait. Ce qu'il reste à faire."
         highlightWords={["fait.", "faire."]}
         description="La confiance ne se décrète pas : elle se documente. Voici l'état réel de nos engagements, y compris ceux qui ne sont pas encore terminés."
-        meta="Dernière revue : 19 décembre 2026. Cette page est mise à jour à chaque évolution significative."
+        meta="Dernière revue : 1er janvier 2027. HTTPS et en-têtes de sécurité vérifiés sur le site en ligne à cette date. Cette page est mise à jour à chaque évolution significative."
       >
         <GoldButton href="/contact">Poser une question</GoldButton>
       </PageHero>

@@ -150,7 +150,7 @@ export function PresentationClient() {
               Flèches ← → pour naviguer · Échap pour quitter le plein écran
             </p>
             <Link href="/contact?solution=BabScan" className="text-xs text-[#FFD879] hover:underline inline-flex items-center gap-1">
-              Réserver un Scan <X className="w-3 h-3 rotate-45" />
+              M&apos;inscrire pour le lancement <X className="w-3 h-3 rotate-45" />
             </Link>
           </div>
         </div>

@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | AGDAL IT",
   },
   description:
-    "AGDAL IT, projet marocain en pré-création (siège envisagé à El Jadida), prépare cinq offres pour les TPE/PME de 5 à 100 postes : BabScan gratuit, BabInfra, AGDAL Lab, AGDAL Care et AGDAL Academy.",
+    "AGDAL IT, projet en pré-création et validation académique (siège envisagé à El Jadida, axe Tanger–Casablanca–El Jadida) : préparation en 2027 sans vente, création et lancement envisagés en 2028. BabScan gratuit, BabInfra, AGDAL Lab, AGDAL Care, AGDAL Academy.",
   keywords: [
     "AGDAL IT",
     "cybersécurité Maroc",
@@ -57,13 +57,13 @@ export const metadata: Metadata = {
     siteName: "AGDAL IT",
     title: "AGDAL IT — La confiance comme infrastructure.",
     description:
-      "Cybersécurité, cloud et infrastructure pour les TPE/PME marocaines. BabScan : pré-diagnostic gratuit de 60 minutes, synthèse sous 48 h ouvrées.",
+      "Cybersécurité, cloud et infrastructure pour les PME marocaines. BabScan dès 2028 : diagnostic gratuit de 60 minutes, synthèse de 2 pages sous 48 h ouvrées."
   },
   twitter: {
     card: "summary_large_image",
     title: "AGDAL IT — La confiance comme infrastructure.",
     description:
-      "BabScan gratuit, BabInfra, AGDAL Lab, AGDAL Care, AGDAL Academy : cinq offres pour les TPE/PME marocaines de 5 à 100 postes.",
+      "BabScan gratuit dès 2028, BabInfra, AGDAL Lab, AGDAL Care, AGDAL Academy : cinq offres pour les PME marocaines."
   },
   robots: {
     index: true,

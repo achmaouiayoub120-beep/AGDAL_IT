@@ -50,11 +50,11 @@ export async function generateMetadata({
 }
 
 const TRUST_LINE: Record<SolutionV2Slug, string> = {
-  babscan: "Sans engagement · Synthèse sous 48 h ouvrées · À distance ou sur site",
-  babinfra: "Devis ferme après diagnostic · Acompte 50 % · Recette signée",
+  babscan: "Gratuit dès 2028 · Synthèse de 2 pages sous 48 h ouvrées",
+  babinfra: "6 000 à 40 000 DH HT sur devis · Acompte 50 % · Lab inclus",
   "agdal-lab": "Préparation et tests inclus dans le devis BabInfra · Contrôle qualité documenté",
-  "agdal-care": "Support du lundi au vendredi, 9 h – 18 h · Délais écrits · Sans engagement de durée caché",
-  "agdal-academy": "Formats adaptés à votre équipe · Sans certification · Lancement N+2 (objectif)",
+  "agdal-care": "Support du lundi au vendredi, 9 h – 18 h · Engagement 12 mois, préavis 2 mois",
+  "agdal-academy": "Ateliers inclus dans Care Pro et Premium · Sans certification",
 };
 
 export default async function SolutionDetailPage({
@@ -189,7 +189,7 @@ export default async function SolutionDetailPage({
             <div className="bg-[#04102A]/95 p-5 md:p-6">
               <span className="mono-label text-[9.5px] text-[#F2B544]/80">Zone</span>
               <p className="mt-2 text-[15px] font-semibold leading-snug text-white md:text-[17px]">
-                El Jadida · Casablanca (agence prévue) · à distance
+                Axe Tanger–Casablanca–El Jadida
               </p>
             </div>
           </div>
@@ -250,8 +250,7 @@ export default async function SolutionDetailPage({
                   className="mt-3 display-section font-bold text-white"
                 />
                 <p className="mt-4 max-w-2xl text-[14.5px] leading-relaxed text-[#B9C5E3]">
-                  Montants indicatifs en DH HT par mois, à confirmer au devis. Le périmètre exact et les
-                  responsabilités de chacun sont écrits au contrat.
+                  Prix en DH HT par mois selon le nombre de postes (formule sous chaque prix). Support du lundi au vendredi, 9 h – 18 h. Délais de prise en charge visés, mesurés pendant 3 mois puis écrits dans les contrats. Engagement de 12 mois, préavis de 2 mois.
                 </p>
                 <div className="mt-8 grid gap-4 md:grid-cols-3">
                   {CARE_TIERS.map((tier) => (
@@ -266,6 +265,11 @@ export default async function SolutionDetailPage({
                           Formule intermédiaire
                         </span>
                       )}
+                      {tier.badge && (
+                        <span className="absolute -top-3 left-6 rounded-full bg-[#F2B544] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#021328]">
+                          {tier.badge}
+                        </span>
+                      )}
                       <h3 className="text-lg font-semibold text-white">{tier.name}</h3>
                       <p className="mt-1 text-xs text-[#B9C5E3]">{tier.summary}</p>
                       <p className="mt-5 text-3xl font-bold tracking-[-0.03em] text-white tabular-nums">
@@ -274,6 +278,7 @@ export default async function SolutionDetailPage({
                           {tier.period}
                         </span>
                       </p>
+                      <p className="mt-2 text-[11.5px] leading-relaxed text-[#B9C5E3]">{tier.formula}</p>
                       <div className="mt-4 flex flex-wrap gap-2 text-[11px]">
                         <span className="rounded-full border border-white/12 px-2.5 py-1 text-white/90">
                           {tier.posts}
@@ -290,12 +295,18 @@ export default async function SolutionDetailPage({
                           </li>
                         ))}
                       </ul>
-                      <Link
-                        href={`${contactHref}&formule=${encodeURIComponent(tier.name)}`}
-                        className="btn-gold-outline mt-6 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-medium text-white transition-colors hover:text-[#FFD879]"
-                      >
-                        Choisir {tier.name} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
+                      {tier.badge ? (
+                        <p className="mt-6 rounded-full border border-white/15 px-4 py-2.5 text-center text-[13px] text-[#B9C5E3]">
+                          {tier.badge}
+                        </p>
+                      ) : (
+                        <Link
+                          href={`${contactHref}&formule=${encodeURIComponent(tier.name)}`}
+                          className="btn-gold-outline mt-6 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-medium text-white transition-colors hover:text-[#FFD879]"
+                        >
+                          M&apos;inscrire pour le lancement <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                      )}
                     </article>
                   ))}
                 </div>
@@ -312,8 +323,7 @@ export default async function SolutionDetailPage({
                   className="mt-3 display-section font-bold text-white"
                 />
                 <p className="mt-4 max-w-2xl text-[14.5px] leading-relaxed text-[#B9C5E3]">
-                  Chaque pack est chiffré après le diagnostic. Le devis sépare le matériel, la prestation
-                  d&apos;intégration et les éventuelles licences.
+                  Sour : 1 à 5 postes. Borj : 6 à 19 postes. Qasr : 20 postes et plus. Projets de 6 000 à 40 000 DH HT sur devis après diagnostic, acompte de 50 %, AGDAL Lab inclus. Le devis sépare le matériel, la prestation d&apos;intégration et les éventuelles licences.
                 </p>
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
                   {INFRA_PACKS.map((pack) => (

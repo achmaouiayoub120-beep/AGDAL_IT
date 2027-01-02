@@ -7,7 +7,7 @@ import { SOURCES } from "@/content/sources";
 export const metadata: Metadata = {
   title: "Sources & références",
   description:
-    "Toutes les sources citées par AGDAL IT : référentiels cyber, données macroéconomiques, Business Plan et entretiens terrain.",
+    "Toutes les sources citées par AGDAL IT : référentiels cyber, données de marché, rapport de projet 2026–2027 et appels d'offres BidTender et Marché Facile.",
   alternates: { canonical: "/sources" },
 };
 
@@ -21,7 +21,7 @@ export default function SourcesPage() {
         eyebrow="Sources & références"
         title="Chaque chiffre a une origine."
         highlightWords={["origine."]}
-        description="Retrouvez ici les références utilisées sur le site et dans le Business Plan. Les références non encore vérifiées sont signalées comme telles, sans être masquées."
+        description="Retrouvez ici les références utilisées sur le site et dans le rapport de projet 2026–2027. Les références non encore vérifiées sont signalées comme telles, sans être masquées. 20 à 25 entretiens avec des entreprises sont prévus en 2027."
         meta="Les chiffres marqués « ordre de grandeur » sont des estimations, pas des données officielles. Une source non vérifiée ne doit pas être présentée comme une preuve."
       />
 
@@ -79,7 +79,7 @@ export default function SourcesPage() {
               <h2 className="text-xl md:text-2xl font-bold text-white">À confirmer avant publication</h2>
             </div>
             <p className="mt-2 text-sm text-[#B9C5E3] max-w-2xl">
-              Ces références proviennent du Business Plan ou de la presse et n&apos;ont pas encore été contre-vérifiées sur leur source primaire.
+              Ces références proviennent du rapport de projet, de la presse ou de plateformes d&apos;appels d&apos;offres et n&apos;ont pas encore été contre-vérifiées sur leur source primaire.
             </p>
             <div className="mt-4 space-y-3">
               {pending.map((source) => (

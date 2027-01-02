@@ -46,7 +46,7 @@ export function Footer() {
           <ul className="space-y-2 text-xs">
             <li><Link prefetch={false} href="/marche" className="hover:text-white transition-colors">Marché & opportunité</Link></li>
             <li><Link prefetch={false} href="/feuille-de-route" className="hover:text-white transition-colors">Feuille de route</Link></li>
-            <li><Link prefetch={false} href="/dossier" className="hover:text-white transition-colors">Dossier & Business Plan</Link></li>
+            <li><Link prefetch={false} href="/dossier" className="hover:text-white transition-colors">Dossier & rapport de projet</Link></li>
             <li><Link prefetch={false} href="/trust-center" className="hover:text-white transition-colors">Trust Center</Link></li>
             <li><Link prefetch={false} href="/presentation" className="text-[#FFD879] hover:underline">Mode jury — Présentation</Link></li>
           </ul>
@@ -102,7 +102,7 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="max-w-[1440px] mx-auto px-6 md:px-10 pt-4 pb-24 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#B9C5E3]/75">
-          <p>© {new Date().getFullYear()} AGDAL IT — Projet entrepreneurial — siège envisagé à El Jadida, première agence prévue à Casablanca.</p>
+          <p>© {new Date().getFullYear()} AGDAL IT — Projet en pré-création, validation académique — siège envisagé à El Jadida, axe Tanger–Casablanca–El Jadida. Préparation en 2027, lancement envisagé en 2028.</p>
           <div className="flex flex-wrap items-center gap-4">
             <Link prefetch={false} href="/mentions-legales" className="hover:text-white">Mentions légales</Link>
             <Link prefetch={false} href="/confidentialite" className="hover:text-white">Politique de confidentialité</Link>
